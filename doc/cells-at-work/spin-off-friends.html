@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工作细胞想交朋友：杀手T细胞社交喜剧。剖析免疫细胞分工协作、胸腺负选择与免疫刹车制动调控。">
+  <title>工作细胞想交朋友：T细胞调控与免疫协作 | 工作细胞知识手册 | ACG 知识手册库</title>
+  <link rel="stylesheet" href="_shared/style.css">
+  <!-- DYNAMIC THEME OVERRIDE -->
+  <style>
+    :root {
+      --cell-primary: #1E3A8A;
+      --cell-primary-2: #3B82F6;
+      --cell-primary-soft: #EFF6FF;
+      --cell-rule: #BFDBFE;
+    }
+    .mermaid-card {
+      background-image: linear-gradient(rgba(30, 58, 138, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 58, 138, 0.055) 1px, transparent 1px);
+    }
+  </style>
+  <script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'base', securityLevel: 'loose', themeVariables: { primaryColor: '#EFF6FF', primaryTextColor: '#102A2A', primaryBorderColor: '#3B82F6', lineColor: '#1E3A8A', secondaryColor: '#FFF7D6', tertiaryColor: '#F7FAFC' } });
+</script>
+</head><body class="specimen-body" data-page="spin-off-friends.html">
+  <header class="labbar">
+    <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
+      <span class="brand-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>工作细胞</b><em>知识手册</em></span>
+    </a>
+    <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
+  </header>
+  <div class="page-shell">
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
+    <main class="workbench">
+<section class="specimen-hero compact" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(239, 246, 255, 0.75)); border-color: #93C5FD;">
+  <div class="specimen-label"><span style="color: #2563EB;">Spin-off Cells at Work and Friends!</span><b>工作细胞想交朋友 全6卷完结：<br>杀手T细胞的社交困境与免疫协作学</b></div>
+  <p>表面粗鲁、一拳干碎病毒的黑衣大汉杀手 T 细胞，内心深处其实是一个渴望“合群、想交朋友”的傲娇。本卷以幽默轻松的日常，揭密淋巴细胞间复杂、高度特异、又必须存在制动约束（Tregs）的社交网络机制。</p>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+<section class="bench-section mechanism-section">
+  <h2>本卷淋巴免疫调节机制图</h2>
+  <figure class="mechanism-card">
+    <figcaption class="mechanism-caption"><span>Mechanism Diagram FRI-01</span><strong>杀手T细胞（效应CD8+ T）激活、增殖、靶向杀伤及调节性T细胞（Treg）刹车负反馈网络</strong></figcaption>
+    <div class="mermaid-card"><pre class="mermaid">flowchart TD
+  A[树突状细胞 DC 携抗原碎片] --&gt;|APC 抗原呈递| B[初始 T 细胞 Naive T]
+  B --&gt;|受刺激分裂分化/穿上黑衣| C[杀手 T 细胞 Killer T / CD8+]
+  D[辅助 T 细胞 Helper T] --&gt;|释放细胞因子 IL-2 传达总动员令| C
+  C --&gt;|克隆扩增/全城搜寻受染细胞| E[靶向裂解 Target cell lysis]
+  F[靶细胞表达 MHC-I 结合 TCR] --&gt; E
+  E --&gt;|穿孔素/颗粒酶 爆破凋亡| G[消灭病原异物]
+  H[调节性 T 细胞 Treg] --&gt;|分泌 IL-10/直接物理接触/按住肩膀| I[强行制动/给杀手 T 踩下免疫刹车]
+  I --&gt;|防止 T 细胞过度兴奋/避免攻击自体健康组织| C
+  J[免疫检查点通路: CTLA-4 / PD-1] --&gt;|终止免疫风暴| H</pre></div>
+    <p class="diagram-note">图示阐明了特异性细胞免疫的反馈大闭环：杀手T（CD8+ T）负责重拳出击击杀受染细胞，辅助T（CD4+ T）释放 IL-2 指挥并促使其增殖。为了防止过度暴乱攻击自体，调节性T细胞（Treg）作为“刹车闸门”，通过释放抑制因子强行按住杀手T，终止免疫大风暴。</p>
+  </figure>
+</section>
+<section class="bench-section">
+  <div class="section-head"><h2>章节速览</h2><label class="search-label">筛选本页<input class="chapter-search" type="search" placeholder="输入：交朋友 / 杀手T / 调节T…"></label></div>
+  <div class="table-wrap"><table class="atlas-table"><thead><tr><th>卷</th><th>核心章节/场景</th><th>核心生理/免疫学知识</th><th>动画映射</th><th>记忆钩子</th></tr></thead><tbody><tr><td><a href="#ch-f01">1-3</a></td><td>杀手T的社交、调节T的制约、初始T的成长<br><small>キラーTの葛藤、制御性Tの制動、ナイーブTの修行</small></td><td class="domain-cell"><span class="microtag field-immune">T 细胞受体 (TCR) 特异结合</span><span class="microtag field-immune">调节 T (Treg) 抑制</span></td><td>未动画化 (外传人气王)</td><td>满身肌肉的黑衣大汉（杀手T）在酒吧里红着脸想和普通细胞交朋友，却把人吓哭。</td></tr><tr><td><a href="#ch-f02">4-6</a></td><td>免疫突触、情绪压力、免疫系统协约<br><small>免疫シナプス、情動、ヘルパーTとの和解</small></td><td class="domain-cell"><span class="microtag field-immune">免疫突触 (Synapse) 握手</span><span class="microtag field-barrier">辅助 T/B 细胞协作</span></td><td>未动画化 (和解大圆满)</td><td>警官大汉和脑力文官（辅助T）在司令部前握手，共同派发了通缉抗体图纸。</td></tr></tbody></table></div>
+</section>
+<section class="chapter-list" aria-label="逐章知识点">
+  <div class="chapter-list__guide" aria-label="知识路径">
+    <span class="chapter-list__guide-label">结构：</span>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-story"></span>作品观察</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-mechanism"></span>机制</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-warning"></span>提醒</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-transfer"></span>迁移</span>
+  </div>
+
+<article id="ch-f01" class="chapter-card sample-record field-immune-card" data-keywords="交朋友 杀手T细胞 初始T细胞 调节T细胞 辅助T 社交 误会">
+  <div class="record-topline">
+    <span class="sample-stamp">VOL.01-03</span>
+    <span class="field-pill field-immune">T细胞协作网络</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">01</span>
+    <div><h3>傲娇黑衣大汉的社交困境与警长拉刹车<small>キラーTの葛藤、制御性Tの制動、ナイーブTの修行</small></h3><span class="microtag field-immune">效应 CD8+ T 细胞毒性</span><span class="microtag field-immune">调节性 T 细胞 (Tregs) 抑制</span><span class="microtag field-immune">初始 T 细胞受体特异结合</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>淋巴细胞发育学 / 免疫激活阈值 / 自体免疫防线</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>在清净无事的体内街角，身着黑色短袖、浑身腱子肉、帽子上写着大字“KILL”的杀手 T 细胞（警长），正一脸严肃地在细胞居酒屋里喝闷茶。它其实极度孤独、极其渴望和普通的红血球、一般细胞小人聊天交朋友。但因为它长得太 scary、满脸横肉，一上前打招呼（大声咆哮：“不准偏食！要好好锻炼！”）就把无辜的细胞直接吓得哇哇大哭、抱头逃窜。郁闷的它只能去找高大优雅的调节性 T 细胞秘书倾诉，却被秘书用马鞭和纸扇强行无情打飞，命令它“退回去！不准对市民大喊大叫！”</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>杀手 T 细胞（Killer T）被具象化为只懂“肌肉健身、大声口号、情商极低”的黑衣特种兵大汉；辅助 T 细胞是喝着高档红茶、拿着对讲机指挥全城的“傲慢高档司令官”；调节性 T 细胞（Treg）是穿着西装长裙、扎着单马尾、神情冷艳、一言不合就给杀手 T 贴胶带拉刹车的“冷酷女长官秘书”，将淋巴防御表现得极其诙谐人情化。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>杀手 T 细胞（即效应 CD8+ 细胞毒性 T 细胞, CTL）是体内主要的特异性杀伤力量，通过其表面的 TCR（T细胞受体）特异性结合靶细胞上的 MHC-Ⅰ 类分子进行识别。一旦被激活（需经辅助 CD4+ T 细胞释放 IL-2 及 APC 提呈共同刺激），CTL 会释放 <strong>穿孔素（Perforin）和颗粒酶（Granzyme）</strong>，在靶细胞膜上穿孔并启动 caspase 凋亡通路。由于 CTL 威力过大，必须有 <strong>调节性 T 细胞（Tregs，表面标记为CD4+CD25+Foxp3+）</strong> 在局部释放 IL-10、TGF-β 或通过 CTLA-4 进行物理制动。Tregs 就像是“免疫刹车阀门”，能强烈抑制 CTL 的过度克隆增殖和分泌活性，防止其对自体正常细胞造成误伤（引发自身免疫性疾病）。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p>有些人觉得“提高免疫力，就要让杀手 T 细胞时刻处于最强最敏感状态”。这在医学上是严重的误区！<strong>如果杀手 T 细胞没有了调节性 T 细胞（Tregs）拉紧刹车限制，它们就会彻底暴走，将自体正常的肾小球、关节滑膜、心肌或胃粘膜当成敌人发起疯狂的大清洗攻击，导致严重的自身免疫病，甚至诱发极度致命的“细胞因子风暴（SIRS）”。</strong> 免疫的最高境界是“中庸和平衡（Equilibrium）”。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>杀手 T 细胞就像是全城最强、一拳能打碎巨石的“武装警察大汉”。因为它们脾气太暴躁，警署特意给它们配备了温和高智商的“大政委兼秘书（调节T细胞）”。每当警察情绪失控、想去砸毁可疑民房（一般细胞）时，秘书就当头一棒（释放抑炎因子），强迫警察坐下冷静，死守城市平衡。</p></article>
+
+<article id="ch-f02" class="chapter-card sample-record field-immune-card" data-keywords="B细胞 抗体 辅助T细胞 T细胞 B细胞 协作 通缉令 疫苗">
+  <div class="record-topline">
+    <span class="sample-stamp">VOL.06</span>
+    <span class="field-pill field-immune">免疫生化协作</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">06</span>
+    <div><h3>司令官的沙盘总动员与特异性抗体兵工厂<small>免疫シナプス、情動、ヘルパーTとの和解</small></h3><span class="microtag field-immune">免疫突触 (Immunological Synapse) 形成</span><span class="microtag field-immune">B 细胞克隆选择与分化</span><span class="microtag field-barrier">中和抗体 IgG 精准印制</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>免疫分子生物学 / 突触信号传递 / 浆细胞抗体高产</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>当真正的流感病毒来袭时，全城拉响防空警报。眼镜司令官辅助 T 细胞在高科技沙盘大厅疯狂发布指令，调兵遣将。初始 T 细胞和杀手 T 细胞拉紧绳索，与前来送情报的树突状细胞（DC）进行手拉手连接。在一轮精密的信息交流后，B 细胞（抗体高产厂）开启了印制车间。数以万计的特异性抗体飞弹呼啸冲向高空，将隐藏在暗处的病毒精准拦截爆炸，杀手 T 细胞和辅助 T 细胞在废墟上握手言和。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>抗原呈递和识别被极其精妙地画成：白细胞小人与树突状细胞进行“物理手拉手连接（即形成免疫突触）”；B 细胞被画成手持大型水力高能喷枪、身穿机械蓝灰色军服、能用喷枪发射特异性抗体网的“高科技炮兵”；它与T细胞的配合，犹如步兵与炮兵的协同大决战。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>在特异性免疫反应中，抗原呈递细胞（APC）与 T 细胞的直接接触，会在界面发生极其复杂的受体重排和蛋白质集聚，临床上称为 <strong>“免疫突触（Immunological Synapse）”</strong>，用以确保 TCR 与抗原肽-MHC 复合物特异、高效结合，传递激活电信号。辅助 T 细胞（Helper T）在识别抗原后，分泌白介素等细胞因子（如IL-4、IL-5），协助并激活 B 细胞。被激活的 B 细胞进行克隆扩增（Clonal expansion），分化为大量的 <strong>浆细胞（Plasma Cells，即B细胞效应态）</strong>。浆细胞是体内的“抗体高产兵工厂”，能以每秒数千个的速度高速合成并分泌特异性 <strong>中和抗体（Antibodies, IgG/IgM）</strong>，抗体特异结合病毒中和其毒性，辅助吞噬细胞将其彻底清除。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p>抗体不是活的“噬菌怪兽”，<strong>抗体本身是无生命的蛋白质大分子。</strong> 它杀死病毒和细菌的办法不是把它“吃掉”，而是通过物理性“包裹和粘合”（中和作用和调理作用），把病毒的毒性爪子死死卡住、或者把大批细菌粘成一团动弹不得，让白细胞能够一网打尽。打疫苗的目的就是为了让 B 细胞提前分化出记忆 B 细胞，省去战时的情报拉锯时间。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>免疫大决战就像是步炮大协同。树突状侦察兵送来敌情，总司令（辅助T）研究完沙盘，对全军发布 Il-2 扩音广播。前线突击兵（杀手T）负责上去顶盾牌肉搏。后方的炮兵师（B细胞）在收到特异定位图纸后，齐射万发追踪飞弹（抗体），将全城的病毒当场炸得烟消云散。</p></article>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+
+    <footer class="lab-footer">
+    <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗 or 公共卫生建议. 作品版权归原作者与出版社所有。</p>
+  </footer>
+</main>
+  </div>
+  
+  <script src="_shared/script.js"></script>
+</body>
+</html>

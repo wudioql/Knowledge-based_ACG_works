@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工作细胞BLACK第7卷：胃壁原位癌突变、淋巴浸润转移、肿瘤外科整块切除、高能射线放疗、细胞毒性化疗及前沿抗PD-1免疫检查点抗体药理。">
+  <title>BLACK 第7卷：肿瘤暗影、化疗毒雨与解除刹车 | 工作细胞知识手册 | ACG 知识手册库</title>
+  <link rel="stylesheet" href="_shared/style.css">
+  <!-- DYNAMIC THEME OVERRIDE -->
+  <style>
+    :root {
+      --cell-primary: #B91C1C;
+      --cell-primary-2: #EF4444;
+      --cell-primary-soft: #FEF2F2;
+      --cell-rule: #FCA5A5;
+    }
+    .mermaid-card {
+      background-image: linear-gradient(rgba(185, 28, 28, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(185, 28, 28, 0.055) 1px, transparent 1px);
+    }
+  </style>
+  <script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'base', securityLevel: 'loose', themeVariables: { primaryColor: '#F3E8FF', primaryTextColor: '#102A2A', primaryBorderColor: '#7C3AED', lineColor: '#5B21B6', secondaryColor: '#FFF7D6', tertiaryColor: '#F7FAFC' } });
+</script>
+</head><body class="specimen-body" data-page="black-vol-07.html">
+  <header class="labbar">
+    <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
+      <span class="brand-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>工作细胞</b><em>知识手册</em></span>
+    </a>
+    <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
+  </header>
+  <div class="page-shell">
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
+    <main class="workbench">
+<section class="specimen-hero compact" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(243, 232, 255, 0.75)); border-color: #C084FC;">
+  <div class="specimen-label"><span style="color: #7C3AED;">Spin-off BLACK Vol.07</span><b>工作细胞BLACK 第7卷：<br>肿瘤王国的暴政与临床多模态联合大歼灭战</b></div>
+  <p>本卷是肿瘤学最杰出的数字科普标杆。它全景式地描绘了癌细胞如何由单细胞突变、浸润淋巴结转移、并详述了手术、放疗、化疗以及诺奖级PD-1检查点免疫抗体药物的联合攻坚原理。</p>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+<section class="bench-section mechanism-section">
+  <h2>本卷病理机制图</h2>
+  <figure class="mechanism-card">
+    <figcaption class="mechanism-caption"><span>Mechanism Diagram B07</span><strong>癌症多模态临床治疗（手术/化疗/放疗/免疫检查点）综合机制图</strong></figcaption>
+    <div class="mermaid-card"><pre class="mermaid">flowchart TD
+  A[基因突变/抑癌基因失活] --&gt; B[癌细胞恶性增殖]
+  B --&gt; C[分泌血管内皮生长因子 VEGF/建立独立补给线]
+  B --&gt; D[淋巴管/血管局部浸润转移 Metastasis]
+  B --&gt; E[通过 PD-1/PD-L1 伪装蒙蔽杀手T细胞]
+  F[治疗1: 手术切除] --&gt;|直接清除| B
+  G[治疗2: 局部放射治疗 Radiotherapy] --&gt;|离子高能射线电击/打断癌细胞 DNA| B
+  H[治疗3: 化学药物疗法 Chemotherapy] --&gt;|强力毒性物质/阻断有丝分裂| B
+  H --&gt;|毒副反应/误杀快速分裂细胞| I[红细胞急坠/毛囊死灭/骨髓抑制]
+  J[治疗4: PD-1/PD-L1 免疫疗法] --&gt;|输入抗PD-1抗体药| K[强行取下杀手 T 细胞的蒙眼布/精准狙杀癌细胞]</pre></div>
+    <p class="diagram-note">图示深度解析了癌症多模态临床干预手段的组合原理：手术和放疗注重物理清除，化疗是全军轰炸（伴随严重骨髓毒性），免疫疗法则重塑体内自身杀手 T 细胞的免疫战斗力。</p>
+  </figure>
+</section>
+<section class="bench-section">
+  <div class="section-head"><h2>章节速览</h2><label class="search-label">筛选本页<input class="chapter-search" type="search" placeholder="输入：癌症 / 化疗 / 免疫疗法…"></label></div>
+  <div class="table-wrap"><table class="atlas-table"><thead><tr><th>话</th><th>标题</th><th>核心病理</th><th>动画映射</th><th>记忆钩子</th></tr></thead><tbody><tr><td><a href="#ch-37">37</a></td><td>不败、否定、凶变<br><small>不敗、否定、凶変</small></td><td class="domain-cell"><span class="microtag field-cancer">体细胞恶性突变</span><span class="microtag field-cancer">原位癌生成</span></td><td>未动画化 (漫画高燃肿瘤序幕)</td><td>一个老实的一般细胞突然撕碎上衣露出狰狞肌肉，自称“不死不败之王”开始无限繁殖。</td></tr><tr><td><a href="#ch-38">38</a></td><td>残酷、一败、挺身<br><small>残酷、一敗、挺身</small></td><td class="domain-cell"><span class="microtag field-cancer">淋巴管壁局部浸润</span><span class="microtag field-cancer">胃周区域淋巴结转移</span></td><td>未动画化</td><td>异变怪物挖开了通往免疫哨卡（淋巴结）的地下暗道，免疫警卫大败失守。</td></tr><tr><td><a href="#ch-39">39</a></td><td>残酷、切除、强大<br><small>残酷、切除、強大</small></td><td class="domain-cell"><span class="microtag field-medicine">肿瘤外科广泛切除</span><span class="microtag field-medicine">淋巴结清扫术</span></td><td>未动画化</td><td>天裂开大口，一把寒光神刀横扫，将肿瘤高塔及附近受污染的大地整体切除挖去。</td></tr><tr><td><a href="#ch-40">40</a></td><td>转移、放射线、抗癌药<br><small>転移、放射線、抗がん剤</small></td><td class="domain-cell"><span class="microtag field-medicine">电离辐射打断双链</span><span class="microtag field-medicine">细胞毒性烷化剂化疗</span></td><td>未动画化</td><td>天降高能惩戒极光电碎癌细胞，随之降下黄色浓酸毒雨（化疗药）进行地毯式无差别大清洗。</td></tr><tr><td><a href="#ch-41">41</a></td><td>免疫疗法、存在、受托之物<br><small>免疫療法、存在、託されたもの</small></td><td class="domain-cell"><span class="microtag field-cancer">PD-L1 伪装免逃</span><span class="microtag field-medicine">抗 PD-1 单抗药效</span></td><td>未动画化 (完美完结高潮)</td><td>神准抗体狙击飞弹打碎了蒙蔽杀手T细胞眼睛的黑布，重获理智的T细胞将癌细胞撕成碎片。</td></tr></tbody></table></div>
+</section>
+<section class="chapter-list" aria-label="逐章知识点">
+  <div class="chapter-list__guide" aria-label="知识路径">
+    <span class="chapter-list__guide-label">结构：</span>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-story"></span>作品观察</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-mechanism"></span>机制</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-warning"></span>提醒</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-transfer"></span>迁移</span>
+  </div>
+
+<article id="ch-37" class="chapter-card sample-record field-cancer-card" data-keywords="癌细胞 突变 抑癌基因 增殖 原位癌 消化道">
+  <div class="record-topline">
+    <span class="sample-stamp">CH-37</span>
+    <span class="field-pill field-cancer">原位恶性癌变</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">37</span>
+    <div><h3>异变细胞的暴政与胃粘膜壁的原位癌变<small>不敗、否定、凶変</small></h3><span class="microtag field-cancer">抑癌基因 (p53) 失活失控</span><span class="microtag field-cancer">无限复制分裂 (Somatic Mutation)</span><span class="microtag field-barrier">黏膜原位癌 (Carcinoma in situ)</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>分子肿瘤学 / 原癌基因激活 / 免疫逃逸发生</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>在长期受烟毒和高糖焦糖化折磨的胃壁粘膜深处，一个原本温和老实的一般市民细胞突然发生恐怖变异。它撕毁了T恤，身体暴胀成肌肉狰狞、能不断无限分裂增殖的“暴君巨人”（癌细胞）。它自称拥有“不死不灭的特权”，彻底摆脱了细胞寿命的束缚，开始疯狂侵占周围细胞的生活领地。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>癌细胞（Cancer Cell）被具象化为外表霸道、能无限分化分身、眼神里充满了对体内秩序嘲弄与毁灭欲的“黑化恶魔君主”；一般市民细胞在突变时，其内部用来控制生长的“复印机（DNA）”发生错乱喷吐火花，生动展现了原癌基因的异常激活。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>原位癌（Carcinoma in situ）是由于胃粘膜上皮细胞在长期致癌物（香烟中的焦油、高糖、Hp毒素）刺激下，发生 <strong>体细胞克隆突变（Somatic Mutation）</strong>：原癌基因（如 Ras）异常激活，抑癌基因（如 p53）突变失活。这导致细胞彻底丧失了生长抑制接触、摆脱了 <strong>海弗里克极限（Heiflick Limit）</strong> 的分裂次数限制，逃避了程序性细胞死亡（Apoptosis）。它能无限制合成 DNA 进行有丝分裂，构成恶性肿瘤原发病灶。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p>单次体检“肿瘤标志物正常”绝对不代表100%没有癌症！许多原位癌和早癌患者的血清学标志物（如 CEA、CA199）指标完全正常。<strong>内镜镜下病理活检（Biopsy）是诊断消化道癌症的唯一终极金标准！</strong></p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>癌细胞就像是城市里发生脑电脑主板烧毁变异、彻底疯掉的“变异市民”。它强行抢占周围平民的资源，还抢劫工厂源源不断复制出无数个和自己一样的“黑帮士兵”，在胃底建立起了非法的黑帮国度（肿瘤病灶）。</p></article>
+
+<article id="ch-38" class="chapter-card sample-record field-cancer-card" data-keywords="癌转移 淋巴转移 浸润 淋巴结 转移 侵袭 血管生成">
+  <div class="record-topline">
+    <span class="sample-stamp">CH-38</span>
+    <span class="field-pill field-cancer">局部淋巴转移</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">38</span>
+    <div><h3>暗黑触手的侵袭与边防淋巴结的大溃败<small>残酷、一敗、挺身</small></h3><span class="microtag field-cancer">内皮生长因子 (VEGF) 血管生成</span><span class="microtag field-cancer">淋巴管壁基底膜浸润 (Invasion)</span><span class="microtag field-barrier">区域淋巴结转移 (N-Metastasis)</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>肿瘤转移学 / 上皮-间质转化 (EMT) / 免疫屏障失守</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>癌细胞巨人并不满足于胃壁。它们开始主动挖通前往附近“边防淋巴哨卡”（淋巴结）的地下秘密过道。大批黑衣癌细胞如蝗虫般顺着下水道爬进淋巴结，将这里的淋巴细胞警卫打得大败失守、血流成河。癌细胞霸占了淋巴结，并以此为跳板，开始利用新生血管疯狂抢夺全身红血球运送的能量。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>癌细胞扩散被画成它们利用带有倒钩利爪的“钻地机”强行钻破血管和淋巴管外墙；淋巴结是一个半透明的水泥堡垒，被黑衣癌细胞大军用炸药攻破；血管新生（Angiogenesis）被具象化为肿瘤高塔疯狂私接血管管线，形象极具力学冲击感。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>肿瘤在变大过程中，会释放大量的 <strong>血管内皮生长因子（VEGF）</strong>，招募并生成扭曲的新生毛细血管以窃取机体养分。随后，癌细胞发生 <strong>上皮-间质转化（EMT）</strong>，获得极强的游走和变形能力。它们通过释放基质金属蛋白酶（MMPs），溶解降解基底膜和细胞外基质，强行穿透通透性极高、基底膜不完善的 <strong>淋巴管壁（Lymphatic Invasion）</strong>，顺着淋巴液回流侵入并定植于区域淋巴结，形成转移灶，这也是癌细胞向远处器官大范围血行转移的必经跳板。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p>癌症之所以极其难治，核心危害就在于其 <strong>转移性（Metastasis）</strong>。一旦发生局部淋巴结转移（临床上称为N1以上阶段），代表癌症已经脱离了原位早癌阶段，单纯的手术局部切除已经很难完全清除干净，必须配合全身系统的化疗和放疗进行联合围剿。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>肿瘤转移就像是黑帮嫌原有的碉堡（胃原发灶）太小，用炸药（蛋白酶）强行炸开了通往下水道（淋巴管）的安全网。黑帮分子顺着下水道爬进了城市的“边防警察局分局（淋巴结）”，把里面的警察全部击杀抢占，在警察局里盖起黑帮的“分部（转移灶）”。</p></article>
+
+<article id="ch-39" class="chapter-card sample-record field-medicine-card" data-keywords="肿瘤手术 切除 手术刀 清创 淋巴结清扫 无瘤原则">
+  <div class="record-topline">
+    <span class="sample-stamp">CH-39</span>
+    <span class="field-pill field-medicine">肿瘤整块切除</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">39</span>
+    <div><h3>天崩地裂的手术刀与肿瘤王国的肉体大割舍<small>残酷、切除、強大</small></h3><span class="microtag field-medicine">根治性实体瘤切除 (Resection)</span><span class="microtag field-medicine">R0 阴性安全切缘原则</span><span class="microtag field-medicine">局灶性区域淋巴结清扫</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>肿瘤外科学 / 无瘤原则 / 扩大切除范围</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>就在转移的癌细胞大范围扩建、体内陷入大崩溃边缘时，天空突然裂开了一道极长的深渊巨口。一把寒光闪烁、巨大如摩天大厦的“柳叶手术刀”轰然劈下。神刀极其利落、无情地将整个原发肿瘤神殿高塔、连同被污染的淋巴结堡垒、以及周围大片健康的上皮土地整体挖走！断裂处被强行缝线闭合。虽然身体残破，但最主要的癌细胞主力被这一斩彻底歼灭。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>外科手术被具象化为“天外降下的柳叶神刃大整肃”；神刀极其精准地在健康的细胞大地上画线，将所有的“肿瘤黑恶建筑群”整块端走，展现了外科医生在手术台上的雷厉风行。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>对于早中期局限性实体瘤，<strong>外科根治性手术切除（Resection）</strong> 是争取临床治愈的最关键手段。为了防范癌细胞局部浸润残留，手术必须遵循 <strong>“无瘤原则”与“R0切除原则”</strong>：切除范围必须包括肿瘤本体以及周围 2-5cm 宽的正常组织作为“安全切缘（Margin）”（确保边缘病理检查为阴性）；同时，必须行 <strong>区域淋巴结清扫术（Lymphadenectomy）</strong>，将受侵犯的淋巴引流链整块连根拔除，以斩断局部转移和复发的火种。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p><strong>手术切除干净绝对不代表高枕无忧、彻底痊愈！</strong> 肿瘤细胞极度微小，手术只能做到“肉眼及影像学上的物理完全清除”（大体干净），但血管和淋巴中极可能已经残留了处于休眠状态的“微小残留病灶（MRD）”，这就是术后数月或数年后发生远端复发和转移的罪魁祸首。术后必须根据病理分期，安全接受后续的辅助化疗和放疗。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>外科手术就像是城市里由于黑帮占领了大片区（肿瘤及淋巴结），城主被迫使用“终极毁灭大钢铲（手术刀）”，把整片黑帮碉堡区、连带碉堡周围完好的五百米居民区（安全切缘）整体一铲铲除，强行把大地缺口缝死，以绝后患。</p></article>
+
+<article id="ch-40" class="chapter-card sample-record field-medicine-card" data-keywords="放射线 化疗 抗癌药 骨髓抑制 毒雨 DNA断裂 贫血 误伤">
+  <div class="record-topline">
+    <span class="sample-stamp">CH-40</span>
+    <span class="field-pill field-medicine">放化疗联合夹击</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">40</span>
+    <div><h3>极光高能射线与无差别毒气酸雨的清洗<small>転移、放射線、抗がん剤</small></h3><span class="microtag field-medicine">高能电离辐射 DNA 双链断裂</span><span class="microtag field-medicine">细胞毒性化疗药有丝分裂抑制</span><span class="microtag field-blood">化疗副作用/骨髓造血停摆</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>放射物理学 / 烷化剂细胞动力学 / 系统性骨髓毒性</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>手术虽然切除了主病灶，但散落在血管角落的癌细胞余孽试图卷土重来。突然，宇宙降下滋滋作响的高能深蓝色极光束（放疗），在大地上精准爆破残留的癌细胞。紧接着，天空中降下了滚滚黄雾和腐蚀性的“无差别大酸雨”（化学抗癌药）。毒雨将癌细胞大量溶解杀死，但同时也无情毒害了无辜的正常细胞：骨髓造血工厂生锈彻底停产，全身爆发极其惨烈的红细胞急坠贫血，头皮毛囊死绝，全城尸横遍野。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>放疗被画成高空降下的“高能雷击极光”；化疗被具象化为天空中无差别洒下的“黄色浓酸大毒雨”；红细胞小人们抱着箱子被毒雨淋得大批吐血溶解、大批倒卧在铁轨上，头发生发厂变成干枯的荒地，悲壮刻画了化疗的骨髓抑制（Bone Marrow Suppression）毒性。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>为了消灭微小残留病灶，患者必须接受放疗和化疗的系统治疗：
+    1.  <strong>放射治疗（Radiotherapy）</strong> 利用高能射线电离细胞内水分子产生 ROS 自由基，<strong>打断癌细胞的 DNA 双链</strong>，导致分裂期细胞发生灾难性凋亡。
+    2.  <strong>化学治疗（Chemotherapy）</strong> 使用的是细胞毒性化学药物，通过干扰 DNA 合成或破坏纺锤体以杀死快速分裂的癌细胞。但化疗<strong>缺乏特异靶向性</strong>，会无差别误杀体内同样处于快速增殖期的正常健康细胞，这会造成严重的 <strong>骨髓抑制</strong>（造血祖细胞死灭，红白细胞、血小板断崖式下跌，引发严重失氧性贫血及重度免疫低下）和毛囊坏死（脱发）。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p><strong>化疗引起的骨髓抑制期是极度危险的“免疫真空期”！</strong> 此时患者血液中的白细胞数极低，任何外界无害的微小细菌吸入都可能引发致命的败血症。化疗期间患者必须<strong>严格入住无菌层流病房、佩戴医用口罩、杜绝食用任何生冷不洁食物，并按医嘱打升白针和输血纠正。</strong></p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>放化疗就像是城市为了清剿零星散落的黑帮余孽，被迫开启了“高空雷电狙击（放疗）”和“全城无差别百草枯化学毒气酸雨大空投（化疗）”。毒气除掉了黑帮，但也把城市里最辛勤的快递工厂（骨髓造血）和绿化局（毛囊）给无情熏死大半，全城陷入极端萧条。</p></article>
+
+<article id="ch-41" class="chapter-card sample-record field-cancer-card" data-keywords="免疫疗法 尼伏单抗 抗PD-1 抗体 免疫检查点 解除刹车">
+  <div class="record-topline">
+    <span class="sample-stamp">CH-41</span>
+    <span class="field-pill field-cancer">免疫检查点阻断</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">41</span>
+    <div><h3>神枪飞弹的降临与杀手 T 细胞的狂暴重见天日<small>免疫療法、存在、託されたもの</small></h3><span class="microtag field-cancer">PD-1/PD-L1 免疫逃逸</span><span class="microtag field-medicine">抗 PD-1 单克隆抗体 (尼伏单抗)</span><span class="microtag field-immune">T 细胞细胞毒性复苏</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>肿瘤免疫学 / 免疫耐受机制 / 单克隆抗体疗法</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>在经过前期的艰难治疗后，极其狡猾的残余癌细胞依然伪装，试图苟延残喘。它们使用一种长着多根欺骗性手臂（PD-L1）的触手，强行将周围杀手 T 细胞（CD8+）的眼睛蒙住，让 T 细胞以为它是“好市民”。就在防线即将失守、T 细胞被强行刹车时，天降无数长着两只小翅膀的 Y 字形神枪抗 PD-1 单抗。它们精准地扣在 T 细胞身上的眼罩上，阻断了蒙蔽。重见天日的杀手 T 细胞爆发出极其冲天的愤怒，瞬间恢复了惊人的破坏力，咆哮着冲向癌细胞残部，将它们彻底碎尸万断！</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>PD-1 被表现为系在杀手 T 细胞头上的“黑色盲眼布”，而癌细胞的 PD-L1 则是专门去物住盲眼布的“伪装手套”；抗 PD-1 药物（Opdivo）被画成神准无比、从天而降的“金色狙击神枪”，直接击碎了盲眼布上的手套结合点。T 细胞“解除刹车、重获理智”大杀特杀的画面，堪称现代免疫科普最顶级的史诗时刻。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>肿瘤细胞具有免疫逃逸能力，它们能高表达配体 PD-L1。当 PD-L1 结合在 T 细胞表面的免疫检查点受体 PD-1 上时，会向 T 细胞内传导一条强大的抑制性电信号，从而强行“关闭/刹住” T 细胞的活化功能，使 T 细胞无法识别和攻击癌细胞。抗 PD-1 单克隆抗体是一类前沿抗体药物。它们能精准地特异性结合 T 细胞上的 PD-1 受体，通过物理占位，彻底阻断了癌细胞 PD-L1 的结合企图（即“解除免疫刹车”），重新激活受体受阻的 T 细胞使其恢复强大的抗肿瘤活性。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p>抗 PD-1 免疫药并不是一种“可以直接杀死癌细胞的抗癌毒药”，它的角色是 “借刀杀人”——唤醒你身体里被蒙蔽的杀手T细胞去杀癌。它是获得诺贝尔医学奖的现代革命性治疗方案。但免疫疗法绝非“万能神药”，它也有特定的适用谱，并且如果 T 细胞过度兴奋攻击自体健康器官，会引发严重的自身免疫性心肌炎、肺炎或肠炎，必须由专业医生评估安全性。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>癌细胞为了逃跑，会强行拿一块“黑布”（PD-L1）把警察（T细胞）的眼睛（PD-1）蒙上，让警察看不见。免疫抗体药物就像是射速极高的“神枪子弹”（抗PD-1单抗），隔空射碎了这块黑布，让重获光明的警察恢复狂暴战力，当场逮捕暴徒。</p></article>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+
+    <footer class="lab-footer">
+    <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗 or 公共卫生建议. 作品版权归原作者与出版社所有。</p>
+  </footer>
+</main>
+  </div>
+  
+  <script src="_shared/script.js"></script>
+</body>
+</html>

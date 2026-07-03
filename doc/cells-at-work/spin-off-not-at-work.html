@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="不工作细胞：骨髓赤芽球宿舍喜剧。剖析未成熟红细胞成熟、脱核发育与骨髓造血微环境。">
+  <title>不工作细胞：红细胞成熟与骨髓造血 | 工作细胞知识手册 | ACG 知识手册库</title>
+  <link rel="stylesheet" href="_shared/style.css">
+  <!-- DYNAMIC THEME OVERRIDE -->
+  <style>
+    :root {
+      --cell-primary: #C2410C;
+      --cell-primary-2: #F97316;
+      --cell-primary-soft: #FFF7ED;
+      --cell-rule: #FED7AA;
+    }
+    .mermaid-card {
+      background-image: linear-gradient(rgba(194, 65, 12, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(194, 65, 12, 0.055) 1px, transparent 1px);
+    }
+  </style>
+  <script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'base', securityLevel: 'loose', themeVariables: { primaryColor: '#FFF7ED', primaryTextColor: '#102A2A', primaryBorderColor: '#F97316', lineColor: '#C2410C', secondaryColor: '#FFF7D6', tertiaryColor: '#F7FAFC' } });
+</script>
+</head><body class="specimen-body" data-page="spin-off-not-at-work.html">
+  <header class="labbar">
+    <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
+      <span class="brand-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>工作细胞</b><em>知识手册</em></span>
+    </a>
+    <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
+  </header>
+  <div class="page-shell">
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
+    <main class="workbench">
+<section class="specimen-hero compact" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 247, 237, 0.75)); border-color: #FDBA74;">
+  <div class="specimen-label"><span style="color: #EA580C;">Spin-off Cells NOT at Work!</span><b>不工作细胞 全5卷完结：<br>骨髓赤芽球的拖延日常与未成熟之歌</b></div>
+  <p>俗话说不工作者不得食，然而在我们体内这个残酷的业界中，也依然有着一群任性的新人细胞拒绝着分化成熟、赖在骨髓宿舍里悠闲拖延。本卷深度拆解骨髓红细胞的发育转换、脱核机制及造血岛微环境。</p>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+<section class="bench-section mechanism-section">
+  <h2>本卷红细胞造血发育机制图</h2>
+  <figure class="mechanism-card">
+    <figcaption class="mechanism-caption"><span>Mechanism Diagram NAW-01</span><strong>骨髓造血红细胞生成、脱核成熟与巨噬细胞保育微生态模型</strong></figcaption>
+    <div class="mermaid-card"><pre class="mermaid">flowchart TD
+  A[多能造血干细胞 HSC] --&gt; B[红系祖细胞 BFU-E/CFU-E]
+  B --&gt; C[原始红细胞 Proerythroblast]
+  C --&gt; D[早幼红细胞 Basophilic]
+  D --&gt; E[中幼红细胞 Polychromatic/开始合成血红蛋白]
+  E --&gt; F[晚幼红细胞 Orthochromatic/核固缩/停止分裂]
+  G[骨髓造血岛核心: 巨噬细胞 Macrophage] --&gt;|分泌生长因子/哺育滋养| F
+  F --&gt;|排出细胞核/脱核 Enucleation| H[网织红细胞 Reticulocyte]
+  G --&gt;|吞噬并消化排出的细胞核| H
+  H --&gt;|穿过骨髓窦内皮/进入血液循环| I[成熟红细胞 Mature RBC/开始运氧]
+  J[赤芽球懒汉/拒绝丢弃细胞核] --&gt;|赖在骨髓宿舍| F</pre></div>
+    <p class="diagram-note">图示细致整理了红细胞在骨髓中的造血分化演变通路：在巨噬细胞妈妈的抚育下，晚幼红细胞将细胞核排出（脱核），由巨噬细胞吞噬消化，无核红细胞进入血液成熟干活。本作品将这一过程喜剧化为不愿脱核毕业的赤芽球宿舍喜剧。</p>
+  </figure>
+</section>
+<section class="bench-section">
+  <div class="section-head"><h2>章节速览</h2><label class="search-label">筛选本页<input class="chapter-search" type="search" placeholder="输入：赤芽球 / 脱核 / 造血岛…"></label></div>
+  <div class="table-wrap"><table class="atlas-table"><thead><tr><th>卷</th><th>核心章节/场景</th><th>核心生理/学知识</th><th>动画映射</th><th>记忆钩子</th></tr></thead><tbody><tr><td><a href="#ch-n01">1-2</a></td><td>赤芽球宿舍、脱核恐惧、巨噬细胞妈妈<br><small>赤芽球寄宿舎、脱核への恐怖、マクロファージの保育</small></td><td class="domain-cell"><span class="microtag field-regeneration">红系分化与晚幼红</span><span class="microtag field-blood">骨髓造血岛 (Erythroblastic Island)</span></td><td>未动画化 (外传高人气)</td><td>含着奶嘴（细胞核）的婴儿红细胞赖在幼儿园不肯摘奶嘴（脱核），害怕毕业。</td></tr><tr><td><a href="#ch-n02">3-5</a></td><td>网织红细胞、分化压力、走向工作岗位<br><small>網赤血球、分化ストレス、血液循環へ</small></td><td class="domain-cell"><span class="microtag field-blood">网织红细胞 Reticulocyte</span><span class="microtag field-blood">促红细胞生成素 EPO 反馈</span></td><td>未动画化 (励志结局)</td><td>在巨噬细胞妈妈温柔的皮鞭下，红细胞终于丢掉核包，穿上红装奔向供氧大动脉。</td></tr></tbody></table></div>
+</section>
+<section class="chapter-list" aria-label="逐卷知识点">
+  <div class="chapter-list__guide" aria-label="知识路径">
+    <span class="chapter-list__guide-label">结构：</span>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-story"></span>作品观察</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-mechanism"></span>机制</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-warning"></span>提醒</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-transfer"></span>迁移</span>
+  </div>
+
+<article id="ch-n01" class="chapter-card sample-record field-blood-card" data-keywords="不工作细胞 杉本萌 赤芽球 巨噬细胞 脱核 骨髓 宿舍 拒绝">
+  <div class="record-topline">
+    <span class="sample-stamp">VOL.01-02</span>
+    <span class="field-pill field-blood">红细胞成熟分化</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">01</span>
+    <div><h3>红衣新兵宿舍的赖床日常与脱核恐惧<small>赤芽球寄宿舎、脱核への恐怖、マクロファージの保育</small></h3><span class="microtag field-regeneration">骨髓红细胞生成 (Erythropoiesis)</span><span class="microtag field-blood">骨髓造血岛 (Erythroblastic Island)</span><span class="microtag field-blood">幼红细胞排核机制</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>骨髓组织学 / 细胞核固缩 / 巨噬细胞保育</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>在昏暗温暖的骨髓宿舍中，住着大批穿着粉红连帽卫衣、头上顶着一个巨大黑色保龄球（细胞核）的“懒汉赤芽球”。它们整天看电视、打游戏、摆烂，对巨噬细胞老师举起的“毕业脱核手术剪”极其恐惧，四处躲藏逃避，高呼着“一脱核就会死，我才不要脱核变成红血球社畜！”</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>骨髓造血微环境被画成一间温馨的“红细胞新兵寄宿学校”；未成熟的晚幼红细胞是留着鼻涕、头上顶着核球不放的“懒鬼赤芽球”；巨噬细胞是穿着女仆装、手拿大汤勺和剪刀、既温柔又绝对严厉的“宿管阿姨/保育员妈妈”；脱核过程被具象化为强行摘掉帽子和核球（毕业典礼），脑洞大开且极其精确。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>红细胞在骨髓中生成。在 <strong>骨髓造血岛（Erythroblastic Island）</strong> 结构中，中央由一个 <strong>巨噬细胞（Macrophage）</strong> 充当核心，周围环绕着十几至数十个发育中的红系祖细胞。巨噬细胞通过分泌促红素类似因子、结合蛋白（如整合素）为幼红细胞提供生长因子和局部铁，并物理支撑其成长。随着细胞成熟，中、晚幼红细胞的细胞核发生高度固缩（Heterochromatin condensation）并失去活性。最终，晚幼红细胞在骨髓基质的物理挤压下，将其 <strong>细胞核（Nucleus）挤压排出（脱核 Enucleation）</strong>。排出后的裸核迅速被中央巨噬细胞吞噬、降解。无核红细胞进入毛细血管窦，成为独立运行的红细胞。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p><strong>红细胞脱核绝对不是细胞的“死亡”，而是高度精炼的生理进化！</strong> 成人红细胞之所以没有细胞核和线粒体，是为了腾出所有的细胞空间来塞满血红蛋白，从而最大化运氧效能。无核红细胞无法分裂、无法合成新蛋白，其寿命也因此锁死在固定的 <strong>120天</strong> 左右。这是舍弃基因图谱以换取极致运输性能的高级演化。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>赤芽球就像是躺在骨髓幼儿园里的“赖皮宝宝”。细胞核是它们含在嘴里的“奶嘴（核）”。保育员巨噬细胞妈妈每天盯着它们，一旦发育成熟（晚幼红阶段），就狠心把它们嘴里的奶嘴（核）硬生生扯掉（脱核）。失去奶嘴的宝宝哭着穿上红雨衣（网织红细胞），终于长成大人走上运氧工作岗位。</p></article>
+
+<article id="ch-n02" class="chapter-card sample-record field-blood-card" data-keywords="网织红细胞 骨髓 血管 运氧 分化 巨噬 毕业 杉本萌">
+  <div class="record-topline">
+    <span class="sample-stamp">VOL.03-05</span>
+    <span class="field-pill field-blood">红细胞成熟大通车</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">02</span>
+    <div><h3>网织红装小人的成人礼与大动脉的呼啸<small>網赤血球、分化ストレス、血液循環へ</small></h3><span class="microtag field-blood">网织红细胞 (Reticulocyte) 转换</span><span class="microtag field-blood">骨髓窦内皮细胞穿移 (Transendothelial)</span><span class="microtag field-regeneration">促红素 (EPO) 生理轴</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>临床血液学 / 外周网织红细胞比例 / 骨髓通透性</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>在经过一系列逃跑和闹剧后，懒汉赤芽球们终于认清了现实。在一次体内失氧大危机的警报下拉响下，它们在巨噬细胞妈妈的温柔注视下，勇敢地摘下了头上的大保龄球（脱核）。脱核后的它们穿上了崭新帅气的正红色外套（网织红细胞），穿过了狭窄的骨髓大门，呼啸着冲进了滚滚流淌的红血球大动脉，开始履行神圣的运氧使命，走向成熟。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>红细胞跨出骨髓进入血管的过程被画成红装小人穿过一道写有“血管大动脉”字样的狭窄金属旋转闸门；巨噬细胞女仆在门外含泪挥手帕告别，象征着细胞从骨髓向外周血液的释放和成人礼，寓意深刻，画面极其催泪。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>脱核后的幼红细胞被称为 <strong>网织红细胞（Reticulocyte）</strong>。网织红细胞内仍残留有少量核糖体、线粒体和 RNA 废墟网。它们需要通过高度的主动变形，穿过 <strong>骨髓窦壁内皮细胞之间的狭窄缝隙（孔径仅约 2-3 微米）</strong> 挤入外周血流。进入外周血 1-2 天内，细胞内的残留细胞器被彻底清除完毕，完全分化为双凹圆盘状的成熟红细胞。临床上，<strong>外周血网织红细胞计数（Reticulocyte count，正常比例约为0.5%-1.5%）</strong> 是评估骨髓造血活跃程度（如溶血性贫血时代偿性急升）的核心指标。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p>虽然《不工作细胞》是一个搞笑拖延喜剧，但在临床上，<strong>如果红细胞“真的不工作、不分化成熟”滞留在骨髓内，那就是极其严重的骨髓造血障碍！</strong> 例如 <strong>再生障碍性贫血（AAA）</strong> 或红白血病，会导致外周血红细胞断崖式下跌，人体会迅速缺氧死灭。常驻益生习惯、远离高强度辐射是保护骨髓造血工厂的重中之重。</p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>红细胞毕业礼就像是新兵（脱核红细胞）穿过了极其狭窄的“边防铁丝网（骨髓窦壁）”挤进外周公路。新兵虽然身上还留着一些背包垃圾（网织废墟），但在公路上跑了一天（1-2天）后就彻底蜕变成老练的“成熟卡车（红血球）”，载满煤炭（氧气）高速飞驰。</p></article>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+
+    <footer class="lab-footer">
+    <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗 or 公共卫生建议. 作品版权归原作者与出版社所有。</p>
+  </footer>
+</main>
+  </div>
+  
+  <script src="_shared/script.js"></script>
+</body>
+</html>

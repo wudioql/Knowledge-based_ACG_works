@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工作细胞药：分子药理拟人化。剖析药物体内代谢过程(ADME)、解热镇痛药NSAIDs阻断COX受体靶点、抗生素细胞壁破坏与耐药菌产生机制。">
+  <title>工作细胞 药：药物代谢与药理学常识 | 工作细胞知识手册 | ACG 知识手册库</title>
+  <link rel="stylesheet" href="_shared/style.css">
+  <!-- DYNAMIC THEME OVERRIDE -->
+  <style>
+    :root {
+      --cell-primary: #4338CA;
+      --cell-primary-2: #6366F1;
+      --cell-primary-soft: #EEF2FF;
+      --cell-rule: #C7D2FE;
+    }
+    .mermaid-card {
+      background-image: linear-gradient(rgba(67, 56, 202, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(67, 56, 202, 0.055) 1px, transparent 1px);
+    }
+  </style>
+  <script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'base', securityLevel: 'loose', themeVariables: { primaryColor: '#EEF2FF', primaryTextColor: '#102A2A', primaryBorderColor: '#6366F1', lineColor: '#4338CA', secondaryColor: '#FFF7D6', tertiaryColor: '#F7FAFC' } });
+</script>
+</head><body class="specimen-body" data-page="spin-off-medicine.html">
+  <header class="labbar">
+    <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
+      <span class="brand-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>工作细胞</b><em>知识手册</em></span>
+    </a>
+    <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
+  </header>
+  <div class="page-shell">
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
+    <main class="workbench">
+<section class="specimen-hero compact" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(238, 242, 255, 0.75)); border-color: #C7D2FE;">
+  <div class="specimen-label"><span style="color: #4F46E5;">Spin-off Cells at Work!: Medicine</span><b>工作细胞 药 全4卷完结：<br>药物代谢动力学(ADME)、靶位抑制与耐药性防范</b></div>
+  <p>药物不是魔法，而是精准结合生理靶位的特异性化学大分子。本卷通过进入体内的药物分子拟人，深度剖析药物吸收/分布/解毒/排泄、非甾体消炎药阻断环氧化酶、抗生素穿透细菌细胞壁、以及滥用抗生素导致的耐药性危机。</p>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+<section class="bench-section mechanism-section">
+  <h2>本卷药物体循环（ADME）药理机制图</h2>
+  <figure class="mechanism-card">
+    <figcaption class="mechanism-caption"><span>Mechanism Diagram MED-01</span><strong>口服药物体内代谢动力学（ADME）与肝脏首过效应生理回路</strong></figcaption>
+    <div class="mermaid-card"><pre class="mermaid">flowchart TD
+  A[口服口入药片 Tablet] --&gt;|消化道 1. 吸收 Absorption| B[胃肠道粘膜毛细血管]
+  B --&gt;|经门静脉 Hepatic Portal Vein| C[肝脏解毒大总厂]
+  C --&gt;|CYP450 酶系大范围氧化分解: 2. 首过效应 First-pass| D[部分药效丧失/活化药效]
+  D --&gt;|随血液循环: 3. 分布 Distribution| E[结合全身靶器官受体 Receptor]
+  E --&gt; F[发挥抗炎/抗过敏/镇痛等靶向药理作用]
+  E --&gt;|随血液流经肝肾: 4. 代谢与排泄 Elimination| G[肝脏二次降解 / 肾小球过滤]
+  G --&gt;|随尿液/胆汁排出体外 Excretion| H[药效彻底终止/药物代谢结束]</pre></div>
+    <p class="diagram-note">图示深度整理了药物分子进入体内的核心药代动力学（Pharmacokinetics）闭环：历经吸收、首过效应、系统分布结合受体靶点，最终经肝肾代谢排泄的生化级流体力学循环。</p>
+  </figure>
+</section>
+<section class="bench-section">
+  <div class="section-head"><h2>章节速览</h2><label class="search-label">筛选本页<input class="chapter-search" type="search" placeholder="输入：对乙酰氨基酚 / 抗菌药 / 耐药菌…"></label></div>
+  <div class="table-wrap"><table class="atlas-table"><thead><tr><th>卷</th><th>核心章节/场景</th><th>核心药理/生理学知识</th><th>动画映射</th><th>记忆钩子</th></tr></thead><tbody><tr><td><a href="#ch-md01">1-2</a></td><td>解热镇痛药、退热反应、抗组胺、胃粘膜屏障<br><small>解熱鎮痛薬、アスピリン、抗ヒスタミン薬、胃粘膜保護</small></td><td class="domain-cell"><span class="microtag field-medicine">NSAIDs 阻断 COX-1/2 靶点</span><span class="microtag field-barrier">抗组胺 H1 受体拮抗</span></td><td>未动画化</td><td>布洛芬小人化身“临时消防员”，用高强度盖子把过热警报器（COX受体）强行封死。</td></tr><tr><td><a href="#ch-md02">3-4</a></td><td>抗生素杀菌、细菌壁爆裂、抗药性细菌危机<br><small>抗菌薬、ペニシリン、耐性菌、薬物耐性</small></td><td class="domain-cell"><span class="microtag field-pathogen">抗生素阻断肽聚糖合成</span><span class="microtag field-medicine">超级耐药菌 (MRSA) 变异</span></td><td>未动画化 (极其重要的抗药科普)</td><td>青霉素化身“巨大大摆锤”把正在砌墙的细菌细胞壁砸成碎片，但滥用药会让细菌进化出钢甲不坏身。</td></tr></tbody></table></div>
+</section>
+<section class="chapter-list" aria-label="逐章知识点">
+  <div class="chapter-list__guide" aria-label="知识路径">
+    <span class="chapter-list__guide-label">结构：</span>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-story"></span>作品观察</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-mechanism"></span>机制</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-warning"></span>提醒</span><i>→</i>
+    <span class="chapter-list__guide-step"><span class="guide-dot dot-transfer"></span>迁移</span>
+  </div>
+
+<article id="ch-md01" class="chapter-card sample-record field-medicine-card" data-keywords="药物 布洛芬 阿司匹林 解热镇痛 NSAIDs 环氧化酶 抗组胺 过敏 H1">
+  <div class="record-topline">
+    <span class="sample-stamp">VOL.01-02</span>
+    <span class="field-pill field-medicine">非甾体抗炎药理</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">01</span>
+    <div><h3>布洛芬消防员与前列腺素警报器的熄灭<small>解熱鎮痛薬、アスピリン、抗ヒスタミン薬、胃粘膜保護</small></h3><span class="microtag field-medicine">NSAIDs 抑制环氧化酶 (COX)</span><span class="microtag field-barrier">胃粘膜 PG 生理保护丧失</span><span class="microtag field-medicine">第一/二代抗组胺 H1 阻断</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>突触生化传导 / 环氧化酶双重活性 / 血管通透性阻断</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>体内世界由于擦伤急性发炎，肥大细胞疯狂释放组织胺引发化学大水灾，痛觉警报器（前列腺素 PGE2）尖叫不断。此时，外界吞下了解热镇痛药布洛芬。大批身穿高科技机甲的“布洛芬防化消防员”降落。它们迅速奔向正在疯狂开工的“前列腺素加工厂”（环氧化酶 COX 受体），用特制金属盖板将加工厂烟囱死死扣上封死。发炎和剧痛警报瞬间平息。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>布洛芬和阿司匹林被画成身穿高科技蓝色钢甲、手持扣盖阻断器的“特种化学消防士兵”；环氧化酶（COX-1/COX-2）被具象化为胃壁和真皮层下疯狂冒黑烟制造“痛感警报器”的“生化烟囱”；消防兵用盖板死死闷住烟囱，表现了特异性阻断的硬核药理。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p><strong>非甾体抗炎药（NSAIDs，如布洛芬、阿司匹林、双氯芬酸）</strong> 的作用靶点是 <strong>环氧化酶（Cyclooxygenase, COX）</strong>。当组织损伤时，细胞膜磷脂释放花生四烯酸，经 COX-2 催化合成前列腺素（PGs），PGs 扩张血管并强烈致痛。NSAIDs 通过竞争性抑制 COX 酶活性，阻断前列腺素的合成，从而发挥强效退热、镇痛和抗炎作用。然而，传统的非选择性 NSAIDs 同样会抑制 <strong>COX-1</strong>。COX-1 是维持胃粘膜屏障（促进胃粘膜血流、合成粘液及碳酸氢盐）的核心保护酶。因此，滥用阿司匹林/布洛芬会导致胃粘膜丧失前列腺素保护，胃酸长驱直入，引发急性胃粘膜糜烂出血甚至胃溃疡。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p><strong>空腹大剂量服用普通感冒止痛药、布洛芬会极度伤胃，甚至诱发严重胃出血！</strong> 尤其是患有慢性胃炎、胃溃疡的患者。<strong>安全用药建议：必须随餐或饭后立即服用布洛芬，以利用食物稀释胃酸、保护胃壁；或者选用特异性阻断 COX-2 的新型抗炎药（如塞来昔布），其对胃粘膜的损伤极低。</strong></p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>布洛芬就像是空降的“生化消防兵”。它们降落后，一言不发地把体内疯狂开工的“火警发报机烟囱（COX酶）”强行用钢板（物理占位结合）死死焊死扣上，让全城无法再印发“痛觉传单（前列腺素）”，强行掐灭警报。但由于防化兵做事太糙，把胃壁炉里的“耐火保护石棉服发报机（COX-1）”也一并焊死了，导致胃壁很容易被胃酸（强酸）烧穿漏水。</p></article>
+
+<article id="ch-md02" class="chapter-card sample-record field-medicine-card" data-keywords="抗生素 青霉素 细胞壁 肽聚糖 耐药 变异 超级细菌 MRSA 抗菌">
+  <div class="record-topline">
+    <span class="sample-stamp">VOL.03-04</span>
+    <span class="field-pill field-medicine">抗菌药理与耐药性</span>
+  </div>
+  <div class="chapter-head">
+    <span class="chapter-no">02</span>
+    <div><h3>青霉素神锤的爆破拆城与超级耐药巨魔的变异<small>抗菌薬、ペニシリン、耐性菌、薬物耐性</small></h3><span class="microtag field-pathogen">青霉素结合蛋白 (PBPs) 阻断</span><span class="microtag field-pathogen">细菌细胞壁肽聚糖 (Peptidoglycan) 爆裂</span><span class="microtag field-medicine">β-内酰胺酶耐药变异 (MRSA)</span></div>
+  </div>
+  <p class="sample-location"><strong>观察域：</strong>微生物生化 / 细胞壁裂解力学 / 耐药基因水平转移</p>
+  <div class="record-grid">
+    <section class="record-row record-story"><h4>作品观察</h4><p>在伤口溃破前线，无数金黄色葡萄球菌土匪正在利用砖块（肽聚糖）玩命修筑它们的防御城堡。突然，天降高科技药物青霉素。青霉素化身巨大的“激光能量神锤”，疯狂砸向正在砌墙的细菌，直接阻止了城墙水泥的凝固。细菌在极高的自身压力下，脆弱的细胞外壳瞬间“爆裂、汁液四溅”大面积死亡。然而，由于主人频繁滥用头孢抗生素，残存的一只金葡菌在血泊中发生了恐怖异变，长出了厚重不侵的“黄金钢甲”（β-内酰胺酶），对神锤物理免疫，蜕变成了刀枪不入的“超级耐药魔王”，横扫千军。</p></section>
+    <section class="record-row record-fiction"><h4>拟人化解释</h4><p>青霉素（Penicillin）等β-内酰胺类抗生素被画成巨大的“半透明激光工程大锤”；细菌细胞壁合成被形象画成：细菌小人用铁锹把“肽聚糖红砖”一块块砌成城墙；抗生素神锤砸碎了砌砖脚手架，让城墙变成豆腐渣工程瞬间爆开。而超级耐药菌（MRSA）则被画成全身披挂合金铠甲、手里拿着“剪药钳”的暴虐金色巨人，将抗药性演变表现得入木三分。</p></section>
+    <section class="record-row record-mechanism"><h4>现实机制</h4><p>1.  <strong>抗菌药理</strong>：青霉素等β-内酰胺类（β-lactam）抗生素的分子结构与细菌合成细胞壁的底物极为相似。它特异性结合并灭活细菌的 <strong>青霉素结合蛋白（PBPs，即转肽酶）</strong>，强力阻断了细菌细胞壁 <strong>肽聚糖（Peptidoglycan）</strong> 骨架的交叉联结。失去了细胞壁这一坚硬的物理钢装（高渗透压保护），细菌在体内极高的高渗压下会发生急性溶水膨胀，最终 <strong>细胞壁破裂、主动溶菌死亡</strong>。
+    2.  <strong>抗药性进化</strong>：如果抗生素使用剂量不足或频繁滥用，会强力筛选出体内发生耐药变异的突变菌。这些细菌能合成并释放 <strong>β-内酰胺酶（Penicillinase）</strong>，像剪刀一样将抗生素核心的β-内酰胺环彻底剪碎水解，使其丧失杀菌效能。甚至会通过基因突变产生低亲和力的 PBP2a 蛋白（如耐甲氧西林金黄色葡萄球菌 MRSA），对所有常规头孢及青霉素类药物产生毁灭性抗药免疫。</p></section>
+    <section class="record-row record-warning"><h4>易误解点 / 安全提醒</h4><p><strong>“一感冒发烧就赶紧吃点阿莫西林、头孢消炎药”是现代医学上最严重的用药罪恶，是亲手在体内培养超级耐药菌！</strong> 八成以上的感冒发热是由<strong>病毒</strong>（流感、鼻病毒、腺病毒）引起的，而抗生素（消炎药）<strong>只能杀死细菌，对病毒完全是零作用！</strong> 滥用抗生素不仅治不好感冒，还会彻底杀光肠道益生菌、并促使体内常驻菌突变进化为“超级不坏身耐药巨魔”。<strong>一旦使用抗生素，必须遵循“足量、足疗程”的医嘱（严禁自行提前停药，防止残留细菌发生耐药复燃）。</strong></p></section>
+  </div>
+  <p class="transfer-note"><span>◎ 迁移记忆</span>青霉素等抗生素就像是天降的“强力拆墙重锤”。重锤直接把细菌土匪正在砌的“护身铁甲城墙（细胞壁）”给生生砸得稀烂，让光屁股的细菌在高压下爆裂汁液四溅死亡。但如果不按疗程滥用药物，就会促使幸存的土匪进化出“剪锤钢钳（耐药酶）”，剪碎所有重锤，升级为刀枪不入的“超级耐药大魔王（超级细菌）”，横扫全城防线。</p></article>
+</section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+
+    <footer class="lab-footer">
+    <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗 or 公共卫生建议. 作品版权归原作者与出版社所有。</p>
+  </footer>
+</main>
+  </div>
+  
+  <script src="_shared/script.js"></script>
+</body>
+</html>

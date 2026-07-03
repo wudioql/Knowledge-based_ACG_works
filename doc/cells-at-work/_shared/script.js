@@ -2,15 +2,218 @@
   'use strict';
   function $(sel, root){ return (root || document).querySelector(sel); }
   function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function initActiveTopNav(){
-    var page = document.body.getAttribute('data-page') || '';
-    var target = page;
-    if(page.indexOf('vol-') === 0) target = 'vol-01-basic-defense.html';
-    if(page.indexOf('spin-offs-') === 0) target = 'spin-offs-microbiome.html';
-    $all('.lablinks a').forEach(function(a){
-      a.classList.toggle('active', a.getAttribute('href') === target);
-    });
+
+  var navGroups = [
+    {
+      title: "主线原作 (6卷完结)",
+      links: [
+        { path: "vol-01-basic-defense.html", label: "第1卷：屏障入侵" },
+        { path: "vol-02-crisis-lineage.html", label: "第2卷：造血危机" },
+        { path: "vol-03-adaptive-immunity.html", label: "第3卷：获得免疫" },
+        { path: "vol-04-barrier-circulation.html", label: "第4卷：大出血休克" },
+        { path: "vol-05-microbiome-cancer.html", label: "第5卷 : 肠群癌变" },
+        { path: "vol-06-modern-medicine.html", label: "第6卷：现代医学" },
+        { path: "specials.html", label: "特别篇：干癣/感冒" }
+      ]
+    },
+    {
+      title: "核心外传·BLACK (8卷完结)",
+      links: [
+        { path: "black-vol-01.html", label: "BLACK 第1卷：抽烟缺氧" },
+        { path: "black-vol-02.html", label: "BLACK 第2卷：足癣心梗" },
+        { path: "black-vol-03.html", label: "BLACK 第3卷：失血休克" },
+        { path: "black-vol-04.html", label: "BLACK 第4卷：糖尿病痔" },
+        { path: "black-vol-05.html", label: "BLACK 第5卷：胰腺坏疽" },
+        { path: "black-vol-06.html", label: "BLACK 第6卷：洗胃抑郁" },
+        { path: "black-vol-07.html", label: "BLACK 第7卷：癌症化疗" },
+        { path: "black-vol-08.html", label: "BLACK 第8卷：终极稳态" }
+      ]
+    },
+    {
+      title: "核心外传·BABY (4卷完结)",
+      links: [
+        { path: "baby-vol-01.html", label: "BABY 第1卷：母胎羊水" },
+        { path: "baby-vol-02.html", label: "BABY 第2卷：黄疸疫苗" },
+        { path: "baby-vol-03.html", label: "BABY 第3卷：过敏窒息" },
+        { path: "baby-vol-04.html", label: "BABY 第4卷：流感抗体" }
+      ]
+    },
+    {
+      title: "核心外传·LADY (5卷完结)",
+      links: [
+        { path: "lady-vol-01.html", label: "LADY 第1卷：痛经贫血" },
+        { path: "lady-vol-02.html", label: "LADY 第2卷：雌雄激素" },
+        { path: "lady-vol-03.html", label: "LADY 第3卷：妊娠免疫" },
+        { path: "lady-vol-04.html", label: "LADY 第4卷：分娩乳汁" },
+        { path: "lady-vol-05.html", label: "LADY 第5卷：更年稳态" }
+      ]
+    },
+    {
+      title: "常驻菌群系列 (工作细菌)",
+      links: [
+        { path: "bacteria-vol-01-04.html", label: "工作细菌 1-4卷" },
+        { path: "bacteria-vol-05-07.html", label: "工作细菌 5-7卷" },
+        { path: "spin-off-bacteria-neo.html", label: "工作细菌Neo" }
+      ]
+    },
+    {
+      title: "人气外传 (血液/特种)",
+      links: [
+        { path: "platelets-vol-01-02.html", label: "血小板 1-2卷" },
+        { path: "platelets-vol-03-04.html", label: "血小板 3-4卷" },
+        { path: "white-vol-01-02.html", label: "WHITE 1-2卷" },
+        { path: "white-vol-03-04.html", label: "WHITE 3-4卷" },
+        { path: "illegal-vol-01-02.html", label: "ILLEGAL 1-2卷" },
+        { path: "illegal-vol-03-04.html", label: "ILLEGAL 3-4卷" }
+      ]
+    },
+    {
+      title: "轻量科普外传系列",
+      links: [
+        { path: "spin-off-not-at-work.html", label: "不工作细胞 (5卷)" },
+        { path: "spin-off-friends.html", label: "想交朋友 (6卷)" },
+        { path: "spin-off-cat.html", label: "工作细胞 猫 (5卷)" },
+        { path: "spin-off-muscle.html", label: "工作细胞Muscle (5卷)" },
+        { path: "spin-off-medicine.html", label: "工作细胞 药 (4卷)" }
+      ]
+    },
+    {
+      title: "官方参考与实用工具",
+      links: [
+        { path: "guidebooks.html", label: "官方参考书库" },
+        { path: "glossary.html", label: "专业术语表" },
+        { path: "references.html", label: "文献参考自检" }
+      ]
+    }
+  ];
+
+  function initHeaderHeight(){
+    var header = $('.labbar');
+    if (header) {
+      var h = header.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--header-height', h + 'px');
+    }
   }
+
+  function initDynamicNavigation() {
+    var page = document.body.getAttribute('data-page') || '';
+    if (!page) {
+      var segments = window.location.pathname.split('/');
+      page = segments[segments.length - 1] || 'index.html';
+    }
+    if (page === '') page = 'index.html';
+
+    var flatLinks = [];
+    navGroups.forEach(function(group) {
+      group.links.forEach(function(link) {
+        flatLinks.push(link);
+      });
+    });
+
+    var currentIndex = -1;
+    for (var i = 0; i < flatLinks.length; i++) {
+      if (flatLinks[i].path === page) {
+        currentIndex = i;
+        break;
+      }
+    }
+
+    // 1. Rebuild #lablinks (Top Nav)
+    var topLinks = [
+      { path: "index.html", label: "总览", activeKey: "index" },
+      { path: "vol-01-basic-defense.html", label: "原作漫画", activeKey: "vol-|specials" },
+      { path: "black-vol-01.html", label: "核心外传", activeKey: "black-|baby-|lady-" },
+      { path: "bacteria-vol-01-04.html", label: "扩展外传", activeKey: "bacteria-|spin-off-|platelets-|white-|illegal-" },
+      { path: "guidebooks.html", label: "官方书库", activeKey: "guidebooks" },
+      { path: "glossary.html", label: "术语表", activeKey: "glossary" },
+      { path: "references.html", label: "参考自检", activeKey: "references" }
+    ];
+
+    var topNavHTML = '';
+    topLinks.forEach(function(link) {
+      var isActive = false;
+      var keys = link.activeKey.split('|');
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        if (key === 'index') {
+          if (page === 'index.html') isActive = true;
+        } else {
+          if (page.indexOf(key) === 0) isActive = true;
+        }
+      }
+      var activeClass = isActive ? ' class="active"' : '';
+      topNavHTML += '<a' + activeClass + ' href="' + link.path + '">' + link.label + '</a>\n';
+    });
+
+    var lablinks = $('#lablinks') || $('.lablinks');
+    if (lablinks) {
+      lablinks.innerHTML = topNavHTML;
+    }
+
+    // 2. Rebuild .slide-rail (Sidebar) wrapping with .slide-rail-inner for robust sticky grid
+    var sidebar = $('.slide-rail');
+    if (sidebar) {
+      var sidebarHTML = '<div class="slide-rail-inner">\n<div class="rail-card rail-card-title"><span class="rail-kicker">Specimen Index</span><strong>手册切片</strong></div>\n';
+      
+      navGroups.forEach(function(group) {
+        // Check if group contains current active page
+        var hasActivePage = false;
+        group.links.forEach(function(link) {
+          if (link.path === page) {
+            hasActivePage = true;
+          }
+        });
+
+        // Add class to collapse non-active groups (if on index.html, all groups will collapse!)
+        var groupClass = hasActivePage ? 'rail-group' : 'rail-group is-collapsed';
+        
+        sidebarHTML += '<div class="' + groupClass + '">\n<h2>' + group.title + '</h2>\n';
+        group.links.forEach(function(link) {
+          var isCurrent = (link.path === page);
+          var activeClass = isCurrent ? 'rail-link is-current' : 'rail-link';
+          sidebarHTML += '<a class="' + activeClass + '" href="' + link.path + '"><span>' + link.label + '</span></a>\n';
+        });
+        sidebarHTML += '</div>\n';
+      });
+      sidebarHTML += '</div>\n'; // Close slide-rail-inner
+      sidebar.innerHTML = sidebarHTML;
+
+      // Bind manual expansion/collapse click event to h2 elements
+      var headers = $all('.rail-group h2', sidebar);
+      headers.forEach(function(h2) {
+        h2.addEventListener('click', function() {
+          var group = h2.parentNode;
+          group.classList.toggle('is-collapsed');
+        });
+      });
+    }
+
+    // 3. Rebuild .page-turner (Bottom Navigation)
+    var turners = $all('.page-turner');
+    if (turners.length > 0 && currentIndex !== -1) {
+      var prevLink = flatLinks[currentIndex - 1];
+      var nextLink = flatLinks[currentIndex + 1];
+
+      turners.forEach(function(turner) {
+        var turnerHTML = '';
+        if (prevLink) {
+          turnerHTML += '<a href="' + prevLink.path + '">← 上一页：' + prevLink.label + '</a>\n';
+        } else {
+          turnerHTML += '<a href="index.html" class="disabled" style="opacity: 0.5; pointer-events: none;">已是第一页</a>\n';
+        }
+
+        turnerHTML += '<a href="index.html">回到手册总览</a>\n';
+
+        if (nextLink) {
+          turnerHTML += '<a href="' + nextLink.path + '">下一页：' + nextLink.label + ' →</a>\n';
+        } else {
+          turnerHTML += '<a href="index.html" class="disabled" style="opacity: 0.5; pointer-events: none;">已是最后一页</a>\n';
+        }
+        turner.innerHTML = turnerHTML;
+      });
+    }
+  }
+
   function initMenus(){
     var btn = $('.bench-toggle'); var nav = $('#lablinks'); var rail = $('.slide-rail');
     if(!btn || !nav) return;
@@ -19,17 +222,17 @@
       btn.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
       if(rail) rail.classList.toggle('is-open', !open);
+
+      // 在触控栏展开折叠后，延迟 50 毫秒等待 DOM 重绘并重新测量、校准顶栏实际高度
+      setTimeout(initHeaderHeight, 50);
     });
   }
-
 
   function initPageOutline(){
     var main = $('.workbench');
     if(!main || document.querySelector('.page-outline')) return;
     var selectors = [
-      '.workbench > section > h2',
-      '.workbench .section-head > h2',
-      '.workbench .mechanism-section > h2',
+      '.workbench h2',
       '.workbench .chapter-card h3',
       '.workbench .series-panel h3',
       '.workbench .special-card h3',
@@ -56,6 +259,22 @@
       var target = getTarget(el, index + 1);
       if(seen[target.id]) return;
       seen[target.id] = true;
+
+      // 自适应标本标签注入：直接调用卡片现有的 sample-stamp，展示章节或卷别话数
+      var card = el.closest('.chapter-card');
+      if (card) {
+        var stampEl = $('.sample-stamp', card);
+        if (stampEl) {
+          var stampStr = stampEl.textContent.trim();
+          if (stampStr) {
+            // 去除 Sample 前缀使大纲更为精炼紧凑
+            stampStr = stampStr.replace(/^Sample\s+/i, '');
+            // 采用极简中点“ · ”替代突兀的中括号，让整体阅读更富高级感、简洁大方
+            label = stampStr + ' · ' + label;
+          }
+        }
+      }
+
       items.push({ id: target.id, label: label, level: el.tagName.toLowerCase() === 'h3' ? 3 : 2 });
     });
     if(items.length < 2) return;
@@ -146,6 +365,7 @@
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
   }
+
   function initChapterSearch(){
     $all('.chapter-search').forEach(function(input){
       input.addEventListener('input', function(){
@@ -157,6 +377,7 @@
       });
     });
   }
+
   function initGlossarySearch(){
     var input = $('#glossarySearch'); if(!input) return;
     input.addEventListener('input', function(){
@@ -166,6 +387,7 @@
       });
     });
   }
+
   function initChart(){
     var el = $('#domainChart'); if(!el) return;
     if(!window.echarts){ el.innerHTML = '<p>领域分布：免疫学、微生物/病毒、血液循环、皮肤屏障、肿瘤与药物、公共卫生、发育/生殖/动物。</p>'; return; }
@@ -180,6 +402,7 @@
     });
     window.addEventListener('resize', function(){ chart.resize(); });
   }
+
   function initSvg(){
     var el = $('#cellSvg'); if(!el || !window.SVG) return;
     el.innerHTML = '';
@@ -216,5 +439,17 @@
       bad.animate(2600,0,'now').scale(1.08,1.08).loop(true,true);
     }
   }
-  document.addEventListener('DOMContentLoaded', function(){ initActiveTopNav(); initMenus(); initPageOutline(); initProgressBar(); initChapterSearch(); initGlossarySearch(); initChart(); initSvg(); });
+
+  document.addEventListener('DOMContentLoaded', function(){
+    initHeaderHeight();
+    initDynamicNavigation();
+    initMenus();
+    initPageOutline();
+    initProgressBar();
+    initChapterSearch();
+    initGlossarySearch();
+    initChart();
+    initSvg();
+  });
+  window.addEventListener('resize', initHeaderHeight);
 })();

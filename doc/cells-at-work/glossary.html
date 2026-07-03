@@ -3,10 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="《工作细胞》知识手册术语表。">
-  <title>术语表 | 工作细胞知识手册 | ACG 知识手册库</title>
+  <meta name="description" content="《工作细胞》全系列中英日医学及细胞学名词术语对照表。">
+  <title>中英日术语表 | 工作细胞知识手册 | ACG 知识手册库</title>
   <link rel="stylesheet" href="_shared/style.css">
-  
+  <style>
+    .glossary-grid {
+      grid-template-columns: repeat(3, 1fr);
+      display: grid;
+      gap: 1rem;
+    }
+    @media (max-width: 1023px) {
+      .glossary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 767px) {
+      .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head><body class="specimen-body" data-page="glossary.html">
   <header class="labbar">
     <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
@@ -14,58 +30,120 @@
       <span><b>工作细胞</b><em>知识手册</em></span>
     </a>
     <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
-    <nav id="lablinks" class="lablinks" aria-label="顶部导航">
-      <a class="" href="index.html">总览</a>
-<a class="" href="vol-01-basic-defense.html">原作</a>
-<a class="" href="specials.html">特别篇</a>
-<a class="" href="spin-offs-microbiome.html">外传</a>
-<a class="" href="guidebooks.html">指导书</a>
-<a class="active" href="glossary.html">术语</a>
-<a class="" href="references.html">参考</a>
-    </nav>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
   </header>
   <div class="page-shell">
-    <aside class="slide-rail" aria-label="作品内导航">
-<div class="rail-card rail-card-title"><span class="rail-kicker">Specimen index</span><strong>手册切片</strong></div>
-<div class="rail-group"><h2>原作分卷</h2>
-<a class="rail-link " href="vol-01-basic-defense.html"><span>第1卷</span></a>
-<a class="rail-link " href="vol-02-crisis-lineage.html"><span>第2卷</span></a>
-<a class="rail-link " href="vol-03-adaptive-immunity.html"><span>第3卷</span></a>
-<a class="rail-link " href="vol-04-barrier-circulation.html"><span>第4卷</span></a>
-<a class="rail-link " href="vol-05-microbiome-cancer.html"><span>第5卷</span></a>
-<a class="rail-link " href="vol-06-modern-medicine.html"><span>第6卷</span></a>
-</div>
-<div class="rail-group"><h2>扩展资料</h2>
-<a class="rail-link " href="specials.html"><span>特别宣传篇</span></a>
-<a class="rail-link " href="spin-offs-microbiome.html"><span>外传·菌群</span></a>
-<a class="rail-link " href="spin-offs-blood-immune.html"><span>外传·血液免疫</span></a>
-<a class="rail-link " href="spin-offs-life-stage.html"><span>外传·生命阶段</span></a>
-<a class="rail-link " href="spin-offs-risk-medicine.html"><span>外传·风险与药</span></a>
-<a class="rail-link " href="guidebooks.html"><span>公式书/指导书</span></a>
-<a class="rail-link is-current" href="glossary.html"><span>术语表</span></a>
-<a class="rail-link " href="references.html"><span>参考与自检</span></a>
-</div>
-</aside>
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
     <main class="workbench">
-<section class="specimen-hero compact"><div class="specimen-label"><span>Glossary</span><b>从角色名回到生物学名词</b></div><p>术语表按知识领域分组。可用浏览器搜索或本页筛选框快速定位。</p></section>
-<nav class="page-turner" aria-label="上一页下一页">
-  <a href="guidebooks.html">← 上一页</a>
-  <a href="index.html">回到手册总览</a>
-  <a href="references.html">下一页 →</a>
-</nav>
-<section class="bench-section"><label class="search-label wide">筛选术语<input id="glossarySearch" type="search" placeholder="输入：T细胞 / 药物 / 菌群…"></label></section>
-<section class="glossary-grid"><section class="glossary-block"><h3>免疫</h3><dl><dt>白血球</dt><dd>免疫细胞总称，包括中性粒、淋巴细胞、单核细胞、嗜酸/嗜碱粒等。</dd><dt>好中球/中性粒细胞</dt><dd>最快抵达感染现场的吞噬细胞之一，擅长杀菌但寿命短。</dd><dt>巨噬细胞</dt><dd>吞噬病原和碎片，参与抗原呈递与组织修复。</dd><dt>树突状细胞</dt><dd>专业抗原呈递细胞，连接自然免疫与获得免疫。</dd><dt>嗜酸性粒细胞</dt><dd>参与寄生虫防御和过敏炎症，颗粒蛋白毒性较强。</dd><dt>抗原</dt><dd>能被免疫系统识别的分子结构，可来自病原体、花粉或异常细胞。</dd><dt>趋化</dt><dd>细胞沿化学信号浓度梯度迁移到炎症或感染部位。</dd><dt>吞噬作用</dt><dd>细胞包裹并消化病原体或碎片的过程。</dd></dl></section><section class="glossary-block"><h3>免疫调节</h3><dl><dt>制御性T细胞/Treg</dt><dd>抑制过度免疫反应，维护耐受；肿瘤也可能利用其逃避免疫。</dd></dl></section><section class="glossary-block"><h3>免疫通讯</h3><dl><dt>细胞因子</dt><dd>免疫细胞通讯分子，如白介素、干扰素、TNF、趋化因子。</dd></dl></section><section class="glossary-block"><h3>公共卫生</h3><dl><dt>疫苗</dt><dd>以安全方式诱导免疫记忆，降低感染、重症或传播风险的预防工具。</dd><dt>公共卫生</dt><dd>通过群体层面的监测、预防、教育和政策降低疾病负担。</dd></dl></section><section class="glossary-block"><h3>再生医学</h3><dl><dt>iPS细胞</dt><dd>通过重编程获得多能性的体细胞，可用于研究和再生医学。</dd></dl></section><section class="glossary-block"><h3>循环/血液</h3><dl><dt>赤血球/红细胞</dt><dd>含血红蛋白，负责运输氧气并参与二氧化碳运输；成熟红细胞无细胞核。</dd></dl></section><section class="glossary-block"><h3>微生态</h3><dl><dt>菌群</dt><dd>生活在人体特定部位的微生物群落，参与代谢、屏障和免疫调节。</dd><dt>益生菌</dt><dd>在特定剂量和菌株条件下可能带来健康益处的活微生物。</dd></dl></section><section class="glossary-block"><h3>微生物</h3><dl><dt>荚膜</dt><dd>某些细菌外层结构，可帮助逃避吞噬和补体。</dd><dt>幽门螺杆菌</dt><dd>能定植胃黏膜的细菌，与胃炎、溃疡和部分胃癌风险相关。</dd></dl></section><section class="glossary-block"><h3>急救</h3><dl><dt>休克</dt><dd>组织灌注不足导致细胞缺氧和代谢紊乱的综合征。</dd></dl></section><section class="glossary-block"><h3>检验</h3><dl><dt>左方移动</dt><dd>外周血中未成熟中性粒细胞比例上升，常提示骨髓紧急动员。</dd></dl></section><section class="glossary-block"><h3>止血</h3><dl><dt>凝血级联</dt><dd>一系列凝血因子激活反应，最终生成纤维蛋白稳定血栓。</dd><dt>纤维蛋白</dt><dd>凝血终产物之一，形成网状结构加固血小板栓。</dd></dl></section><section class="glossary-block"><h3>病毒学</h3><dl><dt>病毒</dt><dd>依赖宿主细胞复制的感染性颗粒，抗生素无效。</dd><dt>抗原漂移/转换</dt><dd>流感抗原小幅突变积累/基因片段重配导致免疫逃逸。</dd><dt>ACE2</dt><dd>SARS-CoV-2入侵相关宿主因子之一，也参与生理调节。</dd></dl></section><section class="glossary-block"><h3>皮肤</h3><dl><dt>银屑病/干癣</dt><dd>免疫介导慢性炎症性皮肤病，不具传染性。</dd></dl></section><section class="glossary-block"><h3>肿瘤</h3><dl><dt>癌细胞</dt><dd>积累异常改变并获得增殖、逃逸和侵袭能力的自体细胞。</dd></dl></section><section class="glossary-block"><h3>肿瘤免疫</h3><dl><dt>免疫监视</dt><dd>免疫系统识别并清除异常细胞的能力。</dd><dt>免疫检查点</dt><dd>限制免疫过度活化的分子刹车，如PD-1/PD-L1通路。</dd></dl></section><section class="glossary-block"><h3>自然免疫</h3><dl><dt>NK细胞</dt><dd>自然杀伤细胞，无需预先特异致敏即可识别部分异常细胞。</dd></dl></section><section class="glossary-block"><h3>药理</h3><dl><dt>抗生素</dt><dd>针对细菌等微生物的药物，对病毒本身无效；滥用会促进耐药。</dd><dt>抗组胺药</dt><dd>阻断组胺受体，缓解部分过敏症状。</dd><dt>糖皮质激素</dt><dd>强效抗炎/免疫调节药物，需注意适应证、剂量和副作用。</dd><dt>药物代谢</dt><dd>药物在体内吸收、分布、代谢、排泄的全过程。</dd></dl></section><section class="glossary-block"><h3>获得免疫</h3><dl><dt>B细胞</dt><dd>可分化为浆细胞产生抗体，也能形成记忆B细胞。</dd><dt>杀手T细胞</dt><dd>细胞毒性T细胞，识别并杀伤被病毒感染或异常的细胞。</dd><dt>辅助T细胞</dt><dd>分泌细胞因子，帮助B细胞、巨噬细胞和细胞毒性T细胞协调应答。</dd><dt>抗体</dt><dd>B细胞/浆细胞产生的免疫球蛋白，可中和、调理或激活补体。</dd></dl></section><section class="glossary-block"><h3>血液</h3><dl><dt>血小板</dt><dd>来自巨核细胞的细胞碎片，参与止血、凝血和血管修复。</dd></dl></section><section class="glossary-block"><h3>过敏</h3><dl><dt>肥大细胞</dt><dd>含组胺等颗粒，参与过敏和寄生虫防御。</dd></dl></section></section>
-<nav class="page-turner" aria-label="上一页下一页">
-  <a href="guidebooks.html">← 上一页</a>
-  <a href="index.html">回到手册总览</a>
-  <a href="references.html">下一页 →</a>
-</nav>
+<section class="specimen-hero compact"><div class="specimen-label"><span>Glossary Library</span><b>中英日医学及细胞学：<br>全系列知识名词术语大词典</b></div><p>从动漫角色、作品拟人场景，映射回归严谨的大学医学和分子生物学名词。支持本页实时搜索过滤。</p></section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
 
-    </main>
-  </div>
-  <footer class="lab-footer">
+<section class="bench-section"><label class="search-label wide">筛选术语<input id="glossarySearch" type="search" placeholder="输入：T细胞 / 药物 / 菌群 / 受体…"></label></section>
+
+<section class="glossary-grid">
+  <section class="glossary-block">
+    <h3>一、自然免疫与体细胞</h3>
+    <dl>
+      <dt>好中球 (中性粒细胞)</dt>
+      <dd><strong>Neutrophil / 好中球</strong><br>占白细胞60%，最快抵达感染处，通过伪足趋化、吞噬，死后与细菌碎片混合形成脓液。</dd>
+      <dt>巨噬细胞</dt>
+      <dd><strong>Macrophage / マクロファージ</strong><br>吞噬大体积病原体、衰老细胞及碎屑，执行抗原呈递，并在骨髓中哺育幼稚红细胞。</dd>
+      <dt>树突状细胞</dt>
+      <dd><strong>Dendritic Cell / 樹状細胞</strong><br>最专业的抗原提呈细胞（APC），通过胞吞摄取抗原，迁移至淋巴结激活初始T细胞。</dd>
+      <dt>NK细胞 (自然杀伤细胞)</dt>
+      <dd><strong>Natural Killer Cell / NK細胞</strong><br>不需预先致敏，直接巡逻全身并识别杀伤部分缺乏MHC-I的肿瘤细胞和病毒感染细胞。</dd>
+      <dt>红细胞 (赤血球)</dt>
+      <dd><strong>Red Blood Cell / 赤血球</strong><br>无核无线粒体，内含高浓度血红蛋白，负责结合氧气并将其运送至外周毛细血管。</dd>
+    </dl>
+  </section>
+
+  <section class="glossary-block">
+    <h3>二、获得性特异免疫</h3>
+    <dl>
+      <dt>辅助T细胞 (CD4+ T)</dt>
+      <dd><strong>Helper T Cell / ヘルパーT細胞</strong><br>通过释放白介素等细胞因子（IL-2/IL-4），指挥杀手T增殖并协同B细胞分化产生抗体。</dd>
+      <dt>杀手T细胞 (CD8+ CTL)</dt>
+      <dd><strong>Cytotoxic T Lymphocyte / キラーT細胞</strong><br>识别结合靶细胞MHC-I上的特异抗原，释放穿孔素和颗粒酶，精准启动细胞凋亡程序。</dd>
+      <dt>B淋巴细胞 (浆细胞)</dt>
+      <dd><strong>B Cell / B細胞</strong><br>受抗原激活后发生克隆选择，分化为浆细胞（体液免疫兵工厂），高速合成并分泌特异性中和抗体。</dd>
+      <dt>免疫突触</dt>
+      <dd><strong>Immunological Synapse / 免疫シナプス</strong><br>APC与T/B细胞紧密物理接触界面发生的特异性受体聚集和信号传递物理通路。</dd>
+    </dl>
+  </section>
+
+  <section class="glossary-block">
+    <h3>三、儿科生殖与生理转换</h3>
+    <dl>
+      <dt>胎儿血红蛋白 (HbF)</dt>
+      <dd><strong>Fetal Hemoglobin / 胎児ヘモグロビン</strong><br>胎儿宫内特有Hb，对氧亲和力极高，能从母体强行夺氧，出生后 1 年内转为成人型 HbA。</dd>
+      <dt>肺表面活性物质 (PS)</dt>
+      <dd><strong>Pulmonary Surfactant / 肺胞表面活性物質</strong><br>由Ⅱ型肺泡细胞分泌，强力降低液-气表面张力，防止呼气末肺泡萎陷，早产儿缺乏易致NRDS。</dd>
+      <dt>卵圆孔与动脉导管</dt>
+      <dd><strong>Foramen Ovale &amp; Ductus Arteriosus</strong><br>胎儿期避开肺循环的两大生理旁路，出生后因肺充气、左房压升高及血氧上升而生理性闭锁。</dd>
+      <dt>未结合胆红素 (UCB)</dt>
+      <dd><strong>Unconjugated Bilirubin / 間接ビリルビン</strong><br>红细胞凋亡产生的脂溶性毒素，新生儿肝脏UGT1A1不成熟导致其蓄积沉积，引发生理黄疸。</dd>
+      <dt>新生儿 Fc 受体 (FcRn)</dt>
+      <dd><strong>Neonatal Fc Receptor / 新生児Fc受容体</strong><br>表达于胎盘合体滋养层，特异结合母体 IgG 恒定区，介导其免受溶酶体水解的主动跨胞转运。</dd>
+    </dl>
+  </section>
+
+  <section class="glossary-block">
+    <h3>四、生殖调控与妇科病理</h3>
+    <dl>
+      <dt>子宫内膜剥脱 (月经)</dt>
+      <dd><strong>Menstruation / 生理周期</strong><br>黄体退化、雌孕激素撤退，子宫螺旋小动脉强烈痉挛缺血，导致功能层坏死剥脱流血。</dd>
+      <dt>前列腺素 (PGs)</dt>
+      <dd><strong>Prostaglandins / プロスタグランジン</strong><br>由坏死内膜释放，强烈收缩子宫平滑肌以排经，导致局部缺血缺氧，引发原发性痛经。</dd>
+      <dt>母胎免疫耐受</dt>
+      <dd><strong>Maternal-Fetal Immunotolerance</strong><br>蜕膜 Tregs 释放 IL-10 抑制免疫，滋养层表达 HLA-G 钝化 CTL/dNK 细胞，宽容半异体胚胎着床。</dd>
+      <dt>人类胎盘催乳素 (hPL)</dt>
+      <dd><strong>Human Placental Lactogen / 胎盤性催乳ホルモン</strong><br>由胎盘分泌，具有抗胰岛素活性，引发母体外周胰岛素抵抗，确保糖分供应胎儿，易致GDM。</dd>
+      <dt>黄体支持疗法</dt>
+      <dd><strong>Luteal Phase Support / 黄体支援療法</strong><br>IVF取卵常损毁卵泡颗粒壁，导致内源孕酮严重匮乏，必须外源强补黄体酮维持内膜，防止流产。</dd>
+    </dl>
+  </section>
+
+  <section class="glossary-block">
+    <h3>五、临床慢性病与毒理病理</h3>
+    <dl>
+      <dt>晚期糖化终产物 (AGEs)</dt>
+      <dd><strong>Advanced Glycation End-products / 糖化最終生成物</strong><br>葡萄糖与血管胶原蛋白发生非酶促缩合，使血管失去弹性、变硬变脆，为糖尿病足及肾病根源。</dd>
+      <dt>气性坏疽</dt>
+      <dd><strong>Gas Gangrene / 気性壊疽</strong><br>产气荚膜梭菌等专性厌氧菌在无氧、缺血坏死组织（糖尿病足）中大范围繁殖，释放溶血毒素。</dd>
+      <dt>双氢睾酮 (DHT)</dt>
+      <dd><strong>Dihydrotestosterone / ジヒドロテストステロン</strong><br>睾酮经5α-还原酶转化而来，结合毛囊雄激素受体，强缩短生长期，导致毛囊微型化秃发（AGA）。</dd>
+      <dt>破伤风痉挛毒素</dt>
+      <dd><strong>Tetanospasmin / 破傷風毒素</strong><br>破伤风梭菌释放的强效神经外毒素，沿运动神经逆行，剪切突触囊泡蛋白，彻底阻断抑制性递质（GABA）释放。</dd>
+      <dt>双硫仑样反应</dt>
+      <dd><strong>Disulfiram-like Reaction / ジスルフィラム様反応</strong><br>头孢等药物抑制乙醛脱氢酶（ALDH）活性，导致体内高毒性乙醛浓度暴增，引发休克致死。</dd>
+    </dl>
+  </section>
+
+  <section class="glossary-block">
+    <h3>六、药理学与微生态学</h3>
+    <dl>
+      <dt>定植抵抗</dt>
+      <dd><strong>Colonization Resistance / 定着抵抗</strong><br>高度多样性的共共生菌群通过饱和占领物理生态位、消耗养料，使外来病原菌完全无法定植繁殖。</dd>
+      <dt>脑-肠轴 (迷走脑肠反射)</dt>
+      <dd><strong>Gut-Brain Axis / 脳腸相関</strong><br>中枢神经与肠道菌群双向生化反馈，肠壁嗜铬细胞在共生菌刺激下合成体内90%的快乐5-HT递质。</dd>
+      <dt>茶多酚 (儿茶素)</dt>
+      <dd><strong>Catechin / 茶カテキン</strong><br>茶多酚（EGCG）具极强天然抗菌性，直接破坏细菌细胞膜，并强烈抑制旋转酶。防止绿脓菌。</dd>
+      <dt>NETosis (中性粒细胞胞外死)</dt>
+      <dd><strong>NETosis / ネトーシス</strong><br>好中球在重压下，选择主动解开 DNA 链并负载杀菌酶，化为粘网（NETs）射向胞外捕菌自爆。</dd>
+      <dt>首过效应 (第一关解毒)</dt>
+      <dd><strong>First-pass Effect / 初回通過効果</strong><br>口服药物经消化道吸收后，必须顺门静脉流经肝脏，被肝药酶（CYP450）大范围降解，使进入体循环药效骤降。</dd>
+    </dl>
+  </section>
+</section>
+
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+
+    <footer class="lab-footer">
     <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗或公共卫生建议。作品版权归原作者与出版社所有。</p>
   </footer>
+</main>
+  </div>
+  
   <script src="_shared/script.js"></script>
 </body>
 </html>

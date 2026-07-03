@@ -3,10 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="资料来源、版权边界和项目规范自检。">
-  <title>参考资料与项目自检 | 工作细胞知识手册 | ACG 知识手册库</title>
+  <meta name="description" content="《工作细胞》知识手册学术参考文献与中考/高考/执医级自检测验题库。">
+  <title>参考资料与自检测验 | 工作细胞知识手册 | ACG 知识手册库</title>
   <link rel="stylesheet" href="_shared/style.css">
-  
+  <style>
+    .qa-card {
+      background: #FFFFFF;
+      border: 1px solid var(--cell-rule);
+      border-radius: 18px;
+      padding: 1.15rem;
+      margin: 1rem 0;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .qa-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.1);
+    }
+    .qa-card h4 {
+      font-size: 1.1rem;
+      color: var(--cell-primary);
+      margin-top: 0;
+      border-bottom: 1px dashed #E5F3F0;
+      padding-bottom: 0.5rem;
+    }
+    .qa-options {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0.8rem 0;
+    }
+    .qa-options li {
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      background: #F9FBFB;
+      margin-bottom: 0.35rem;
+      cursor: pointer;
+      border: 1px solid #EEF5F4;
+      transition: background 0.18s ease;
+    }
+    .qa-options li:hover {
+      background: var(--cell-primary-soft);
+    }
+    .qa-answer {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 0.75rem;
+      font-size: 0.88rem;
+      color: #78350F;
+      display: none;
+      margin-top: 0.8rem;
+    }
+    .qa-answer.is-open {
+      display: block;
+    }
+    .show-answer-btn {
+      background: var(--cell-primary);
+      color: white;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.44rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .show-answer-btn:hover {
+      background: var(--cell-primary-2);
+    }
+  </style>
 </head><body class="specimen-body" data-page="references.html">
   <header class="labbar">
     <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
@@ -14,59 +79,94 @@
       <span><b>工作细胞</b><em>知识手册</em></span>
     </a>
     <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
-    <nav id="lablinks" class="lablinks" aria-label="顶部导航">
-      <a class="" href="index.html">总览</a>
-<a class="" href="vol-01-basic-defense.html">原作</a>
-<a class="" href="specials.html">特别篇</a>
-<a class="" href="spin-offs-microbiome.html">外传</a>
-<a class="" href="guidebooks.html">指导书</a>
-<a class="" href="glossary.html">术语</a>
-<a class="active" href="references.html">参考</a>
-    </nav>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
   </header>
   <div class="page-shell">
-    <aside class="slide-rail" aria-label="作品内导航">
-<div class="rail-card rail-card-title"><span class="rail-kicker">Specimen index</span><strong>手册切片</strong></div>
-<div class="rail-group"><h2>原作分卷</h2>
-<a class="rail-link " href="vol-01-basic-defense.html"><span>第1卷</span></a>
-<a class="rail-link " href="vol-02-crisis-lineage.html"><span>第2卷</span></a>
-<a class="rail-link " href="vol-03-adaptive-immunity.html"><span>第3卷</span></a>
-<a class="rail-link " href="vol-04-barrier-circulation.html"><span>第4卷</span></a>
-<a class="rail-link " href="vol-05-microbiome-cancer.html"><span>第5卷</span></a>
-<a class="rail-link " href="vol-06-modern-medicine.html"><span>第6卷</span></a>
-</div>
-<div class="rail-group"><h2>扩展资料</h2>
-<a class="rail-link " href="specials.html"><span>特别宣传篇</span></a>
-<a class="rail-link " href="spin-offs-microbiome.html"><span>外传·菌群</span></a>
-<a class="rail-link " href="spin-offs-blood-immune.html"><span>外传·血液免疫</span></a>
-<a class="rail-link " href="spin-offs-life-stage.html"><span>外传·生命阶段</span></a>
-<a class="rail-link " href="spin-offs-risk-medicine.html"><span>外传·风险与药</span></a>
-<a class="rail-link " href="guidebooks.html"><span>公式书/指导书</span></a>
-<a class="rail-link " href="glossary.html"><span>术语表</span></a>
-<a class="rail-link is-current" href="references.html"><span>参考与自检</span></a>
-</div>
-</aside>
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
     <main class="workbench">
-<section class="specimen-hero compact"><div class="specimen-label"><span>References & QA</span><b>资料来源、版权边界与项目规范自检</b></div><p>本手册基于公开目录、官方产品页、新闻稿、百科资料与通用医学知识整理；不复制漫画正文、分镜或受版权保护的图像。</p></section>
-<nav class="page-turner" aria-label="上一页下一页">
-  <a href="glossary.html">← 上一页</a>
-  <a href="index.html">回到手册总览</a>
-  <span></span>
-</nav>
-<section class="bench-section"><h2>主要资料来源</h2><div class="table-wrap"><table class="atlas-table"><thead><tr><th>#</th><th>来源</th><th>用途</th></tr></thead><tbody><tr><td>1</td><td><a href="https://github.com/wudioql/Knowledge-based_ACG_works" target="_blank" rel="noopener">项目规范：README/ARCHITECTURE/CONTRIBUTING</a></td><td>用于确认纯静态、拆分、导航、字体、可视化与一作一貌要求。</td></tr><tr><td>2</td><td><a href="https://www.kodansha.co.jp/comic/products/0000348857" target="_blank" rel="noopener">讲谈社《工作细胞》第6卷产品页</a></td><td>确认第26–29话与干癣特别篇目录、最终卷信息。</td></tr><tr><td>3</td><td><a href="https://cellsatwork.fandom.com/wiki/List_of_Cells_at_Work!_chapters" target="_blank" rel="noopener">Cells at Work! Wiki：List of chapters</a></td><td>核对原作6卷章节标题与英文题名。</td></tr><tr><td>4</td><td><a href="https://en.wikipedia.org/wiki/Cells_at_Work!" target="_blank" rel="noopener">Wikipedia：Cells at Work!</a></td><td>核对连载时间、媒体展开与外传列表。</td></tr><tr><td>5</td><td><a href="https://www.animenewsnetwork.com/encyclopedia/manga.php?id=18165" target="_blank" rel="noopener">Anime News Network：Cells at Work! manga encyclopedia</a></td><td>核对授权、英文出版与关联作品。</td></tr><tr><td>6</td><td><a href="https://withnews.jp/article/f0181205003qq000000000000000G00110701qq000018444A" target="_blank" rel="noopener">withnews/朝日新闻：Opdivo解说漫画</a></td><td>核对PD-1/PD-L1、Opdivo特别漫画的科学传播背景。</td></tr><tr><td>7</td><td><a href="https://prtimes.jp/main/html/rd/p/000003237.000001719.html" target="_blank" rel="noopener">PR TIMES：厚生劳动省×讲谈社 COVID-19 Moving Comic</a></td><td>核对新冠篇与感染预防篇免费传播企划。</td></tr><tr><td>8</td><td><a href="https://digitalpr.jp/r/38723" target="_blank" rel="noopener">Digital PR/Gilead：HIV特别篇</a></td><td>核对HIV特别篇的疾病启发目的。</td></tr><tr><td>9</td><td><a href="https://natalie.mu/comic/news/352314" target="_blank" rel="noopener">Comic Natalie：干癣篇</a></td><td>核对干癣篇公开与协作背景。</td></tr><tr><td>10</td><td><a href="https://www.kodansha.co.jp/comic/products/0000310390" target="_blank" rel="noopener">讲谈社：公式漫画指南</a></td><td>核对公式漫画指南章节构成。</td></tr><tr><td>11</td><td><a href="https://www.kodansha.co.jp/book/products/0000347238" target="_blank" rel="noopener">讲谈社：病毒&amp;细菌图鉴</a></td><td>核对病毒/细菌指导书目录。</td></tr><tr><td>12</td><td><a href="https://www.kodansha.co.jp/comic/products/0000345231" target="_blank" rel="noopener">讲谈社：《工作细胞》病毒教科书</a></td><td>核对病毒教科书定位、章节构成与出版信息。</td></tr><tr><td>13</td><td><a href="https://www.kodansha.co.jp/book/products/0000323498" target="_blank" rel="noopener">讲谈社：人体的不可思议图鉴</a></td><td>核对儿童向人体图鉴目录。</td></tr><tr><td>14</td><td><a href="https://www.books.or.jp/book-details/9784065152430" target="_blank" rel="noopener">books.or.jp：细胞教科书</a></td><td>核对《细胞的教科书》定位、出版信息和内容范围。</td></tr><tr><td>15</td><td><a href="https://morning.kodansha.co.jp/comics/379213/0000412238.html" target="_blank" rel="noopener">Morning official：工作细胞Muscle第5卷</a></td><td>核对Muscle完结卷与主题。</td></tr></tbody></table></div></section>
-<section class="bench-section"><h2>ACG知识手册库规范自检</h2><div class="check-grid"><div><b>✅ 纯静态</b><p>HTML/CSS/Vanilla JS，无框架、无构建工具。</p></div><div><b>✅ 一作一貌</b><p>显微镜切片/实验台视觉；Noto Serif SC + Noto Sans SC；主色青绿，与既有红色系区分。</p></div><div><b>✅ 分卷拆分</b><p>原作6卷各独立HTML；外传按知识谱系拆分并逐卷列出。</p></div><div><b>✅ 导航</b><p>每个内容页左上角大标题回到本作品首页，页底有上一页/下一页。</p></div><div><b>✅ 可视化</b><p>ECharts领域图、Mermaid流程图、SVG/SVG.js细胞图谱分布在不同页面，均通过在线CDN或内联SVG实现，单页不超过2类重型库。</p></div><div><b>✅ 响应式</b><p>桌面双栏实验台、平板收缩、手机单栏与折叠菜单。</p></div></div></section>
-<section class="bench-section warning-panel"><h2>版权与医学免责声明</h2><ul><li>本手册只做知识点梳理和科普延伸，不提供漫画原文、分镜复刻或官方图片。</li><li>医学内容用于学习，不构成诊断、治疗、用药或公共卫生决策建议。</li><li>如发现章节、卷数、出版状态或医学表述错误，应以官方出版信息和专业指南为准并及时修订。</li></ul></section>
-<nav class="page-turner" aria-label="上一页下一页">
-  <a href="glossary.html">← 上一页</a>
-  <a href="index.html">回到手册总览</a>
-  <span></span>
-</nav>
+<section class="specimen-hero compact"><div class="specimen-label"><span>References & QA</span><b>学术权威文献引用与大纲考点自检测验</b></div><p>本手册基于公开权威医学、病理学及免疫学指南整理。本页提供教材临床参考文献检索，并配备中考、高考及国家执业医师考试级别的动漫联动自测题。</p></section>
+<nav class="page-turner" aria-label="上一页下一页"></nav>
 
-    </main>
+<section class="bench-section">
+  <h2>医学及生命科学主要参考文献来源</h2>
+  <div class="table-wrap"><table class="atlas-table"><thead><tr><th>学科领域</th><th>经典教材/期刊文献引用</th><th>对应手册落页关联检索</th></tr></thead><tbody><tr><td><strong>内分泌与代谢学</strong></td><td>《Williams Textbook of Endocrinology》(第14版)<br>《糖尿病早期血管糖化及终末期高渗性昏迷危象诊疗临床指南》(2023)</td><td><a href="black-vol-04.html#ch-18">BLACK 第4卷 第18话 (胰岛衰竭/血管糖化)</a><br><a href="lady-vol-03.html#ch-11">LADY 第3卷 第11话 (妊娠期糖尿病 hPL 拮抗)</a></td></tr><tr><td><strong>生殖与发育医学</strong></td><td>《Williams Obstetrics》(第26版，妊娠免疫耐受、分娩发动及泌乳学篇)<br>《中华妇产科学》(第三版) 中关于体外受精-胚胎移植(IVF-ET)黄体期补充规范共识</td><td><a href="baby-vol-01.html#ch-01">BABY 第1卷 第1话 (出生肺呼吸转换)</a><br><a href="lady-vol-02.html#ch-10">LADY 第2卷 第10话 (早期妊娠母胎免疫耐受)</a><br><a href="lady-vol-05.html#ch-25">LADY 第5卷 第25话 (试管移植与外源黄体支持)</a></td></tr><tr><td><strong>比较与兽医毒理学</strong></td><td>《Veterinary Toxicology: Basic and Clinical Principles》(第三版)<br>《Feline Medicine and Therapeutics》(第四版) 关于猫对乙酰氨基酚氧化性溶血中毒机制</td><td><a href="spin-off-cat.html#ch-c01">工作细胞 猫 第1话 (乙酰氨基酚 UGT1A6 缺失毒理)</a></td></tr><tr><td><strong>前沿肿瘤生物学</strong></td><td>《Robbins &amp; Cotran Pathologic Basis of Disease》(第10版，原位癌变、转移与化疗)<br>《Nature Reviews Immunology》关于 PD-1 检查点阻断(Nivolumab)解除免疫抑制药理</td><td><a href="black-vol-07.html#ch-41">BLACK 第7卷 第41话 (放化疗与抗 PD-1 单抗药效)</a></td></tr><tr><td><strong>中枢与周围毒理学</strong></td><td>《Goodman &amp; Gilman's The Pharmacological Basis of Therapeutics》(第13版)<br>《中华医学会急诊医学分会：急性酒精中毒及常见药酒协同中枢麻醉急诊救治专家共识》</td><td><a href="black-vol-05.html#ch-31">BLACK 第5卷 第31话 (药酒同服协同抑制)</a><br><a href="black-vol-06.html#ch-32">BLACK 第6卷 第32话 (急性中毒洗胃动力学)</a><br><a href="illegal-vol-03-04.html#ch-il03">ILLEGAL 第3-4卷 第3话 (冰毒 DAT 逆行成瘾)</a></td></tr><tr><td><strong>儿科微生物与意外急救</strong></td><td>《Nelson Textbook of Pediatrics》(第21版，婴幼儿急性毛细支气管炎、尿布皮炎病理)<br>《美国心脏协会(AHA)心肺复苏及心血管急救指南》(2020版，小儿及成人窒息海姆立克急救)</td><td><a href="baby-vol-02.html#ch-06">BABY 第2卷 第6话 (婴儿湿疹屏障碎裂)</a><br><a href="baby-vol-03.html#ch-11">BABY 第3卷 第11话 (RSV细支气管炎)</a>、<a href="baby-vol-03.html#ch-15">第15话 (气管海姆立克急救)</a><br><a href="baby-vol-04.html#ch-16">BABY 第4卷 第16话 (尿布疹)</a>、<a href="baby-vol-04.html#ch-20">第20话 (胎盘 IgG 转运)</a></td></tr><tr><td><strong>口腔病理学</strong></td><td>《Carranza's Clinical Periodontology》(第13版，牙周病破骨细胞激活与牙槽骨重吸收机制)</td><td><a href="black-vol-05.html#ch-30">BLACK 第5卷 第30话 (牙周炎骨重吸收)</a><br><a href="bacteria-vol-01-04.html#ch-v2">工作细菌 1-4卷 第2话 (龋齿变形链球菌)</a></td></tr></tbody></table></div>
+</section>
+
+<section class="bench-section">
+  <h2>中考、高考与执业医师级：全系列自测模拟题</h2>
+  <p class="note">点击“查看解析”直接查看生化机理解析与手册落页联读对照。</p>
+
+  <div class="qa-card">
+    <h4>Q1.【中考生物模拟题】有些家长认为，婴儿出生后前几个月“干干净净”最好，应该用强碱性肥皂或消毒洗手液频繁给婴儿洗澡。请问这一行为极易引发什么皮肤问题？其生物学本质是什么？</h4>
+    <ul class="qa-options">
+      <li>A. 引起白色念珠菌感染；肥皂杀死了真菌。</li>
+      <li>B. 诱发特应性皮炎（湿疹）；洗去了保护性胎脂和皮脂膜，导致皮肤屏障碎裂、外源过敏原渗入。</li>
+      <li>C. 导致汗腺闭塞；碱性物质堵塞了汗腺小导管。</li>
+      <li>D. 引起过敏性休克；组胺释放过量导致。</li>
+    </ul>
+    <button class="show-answer-btn" onclick="toggleAnswer('ans-01', this)">查看解析</button>
+    <div class="qa-answer" id="ans-01">
+      <p><strong>正确答案：B</strong></p>
+      <p><strong>名师病理解析：</strong>婴儿皮肤角质层极薄（为成人的60%），屏障极脆弱。胎脂（Vernix Caseosa）和常驻表皮葡萄球菌代谢皮脂产生的弱酸性皮脂膜（pH 5.5）是婴儿皮肤最宝贵的天然锁水防线。使用碱性肥皂或深度除菌液会强行洗去保护性皮脂，导致皮肤水分急剧流失（TEWL升高），角质层干缩、开裂。这使尘螨、花粉等变应原穿透裂缝，结合真皮肥大细胞表面的特异性 IgE 抗体，引发脱颗粒释放组织胺，导致剧烈红肿刺痒的<strong>婴儿湿疹（特应性皮炎）</strong>。因此保护湿疹的核心是大量涂抹温和保湿乳（凡士林）回填城墙裂口。</p>
+      <p><strong>手册联读检索：</strong><a href="baby-vol-02.html#ch-06" target="_blank">BABY 第2卷 第6话《婴儿湿疹的宣纸城墙破损》</a></p>
+    </div>
   </div>
-  <footer class="lab-footer">
+
+  <div class="qa-card">
+    <h4>Q2.【高考生物/免疫调节高考重难点】《工作细胞》中，杀手T细胞（CD8+ T）威力极强，能精准爆破病毒感染细胞和癌细胞。请问体内为什么必须强制配备调节性T细胞（Tregs）？如果 Tregs 丧失活性，会导致什么后果？</h4>
+    <ul class="qa-options">
+      <li>A. 因为杀手T细胞无法自己识别目标；Tregs不工作会导致免疫缺陷。</li>
+      <li>B. 因为杀手T细胞需要Tregs提供抗原肖像图；Tregs不工作会导致病毒泛滥。</li>
+      <li>C. 为了给狂暴的杀手T细胞“踩刹车”进行负免疫调节；若Tregs丧失活性，会导致效应 T 细胞无节制增殖攻击自体，爆发克罗恩病、红斑狼疮等严重的自身免疫病。</li>
+      <li>D. 为了辅助B细胞分泌抗体；Tregs不工作会导致抗体断货。</li>
+    </ul>
+    <button class="show-answer-btn" onclick="toggleAnswer('ans-02', this)">查看解析</button>
+    <div class="qa-answer" id="ans-02">
+      <p><strong>正确答案：C</strong></p>
+      <p><strong>高考考点剖析：</strong>特异性细胞免疫是一柄强大的双刃剑。效应 CD8+ 杀手 T 细胞（CTL）在清除病原时，其释放的穿孔素和颗粒酶也对周围组织具有极强的破坏性。<strong>调节性 T 细胞（Tregs）</strong> 表达 Foxp3，在免疫反应高潮后，通过释放 IL-10、TGF-β 等抑炎因子或通过高表达 CTLA-4/PD-1 进行直接物理接触，强行抑制激活的 T 细胞发生凋亡或失能，起到“踩刹车”的作用。如果 Tregs 缺失或功能低下，会导致外周免疫耐受崩溃，CTL 无限制攻击正常自体器官，在肠道会爆发克罗恩病（Crohn's Disease）导致大面积肠壁溃烂；在皮肤关节会爆发自身免疫疾病。免疫力不是越强越好，平衡（Equilibrium）才是生命稳态的真理。</p>
+      <p><strong>手册联读检索：</strong><a href="spin-off-friends.html#ch-f01" target="_blank">想交朋友外传 第1话《杀手T的社交困境与Treg物理刹车》</a><br><a href="bacteria-vol-05-07.html#ch-v6" target="_blank">工作细菌 第6卷《边防哨所的共生条约与克罗恩病成因》</a></p>
+    </div>
+  </div>
+
+  <div class="qa-card">
+    <h4>Q3.【国家执业医师考试/药理学真题】一位中度失眠且伴有严重胃痛、关节痛的患者，在口服了地西泮（安定）和感冒消炎药（对乙酰氨基酚）后，在酒桌上灌下了 300ml 烈性白酒，随后在睡梦中发生急性窒息和昏迷送医。请问该患者发生急性生命危象的分子及药理机制是什么？</h4>
+    <ul class="qa-options">
+      <li>A. 酒精单纯导致假酒中毒；洗胃即可清毒。</li>
+      <li>B. 乙酰氨基酚引发了严重的酒精过敏；吃点抗过敏扑尔敏即可。</li>
+      <li>C. 地西泮和乙醇对中脑多巴胺转运体产生双重反向泵能，导致多巴胺火山喷发中毒。</li>
+      <li>D. 1. 酒精（乙醇）与安眠药（地西泮）产生 GABA-A 受体超强加倍协同抑制，彻底麻痹延髓呼吸中枢引发窒息；2. 乙醇诱导 CYP2E1 酶，促使对乙酰氨基酚生成大量 NAPQI 剧毒中间体，引发急性广泛性肝坏死。</li>
+    </ul>
+    <button class="show-answer-btn" onclick="toggleAnswer('ans-03', this)">查看解析</button>
+    <div class="qa-answer" id="ans-03">
+      <p><strong>正确答案：D</strong></p>
+      <p><strong>执医考点深度病理解析：</strong>
+      1.  <strong>中枢中枢抑制</strong>：安眠药地西泮（Benzodiazepines）结合 GABA-A 受体上的苯二氮䓬位点，促使氯通道开放，导致突触后膜发生超极化。而乙醇（酒精）是同等强力的 GABA-A 受体激动剂。两者混服，在受体上产生<strong>超强加倍协同效应</strong>，直接阻断了脑干延髓呼吸中枢的节律性起搏电信号，引发中枢性窒息，是无声猝死的头号药理杀手。
+      2.  <strong>肝毒性大爆发</strong>：对乙酰氨基酚（感冒止痛药）正常经肝脏葡萄糖醛酸途径解毒。但酒精会强烈诱导肝脏 <strong>CYP2E1 酶</strong> 活性，促使药物大剂量经旁路代谢，生成高肝毒性的中间产物 <strong>NAPQI</strong>。NAPQI 瞬间耗尽肝内谷胱甘肽，导致肝细胞大面积急性坏死自溶。
+      该患者必须立刻急诊洗胃、开通气管气道机辅助呼吸、并静默静脉滴注乙酰半胱氨酸（GSH前体）挽救濒死肝脏。</p>
+      <p><strong>手册联读检索：</strong><a href="black-vol-05.html#ch-31" target="_blank">BLACK 第5卷 第31话《安眠药配烈酒的延髓极乐镇魂曲》</a><br><a href="black-vol-06.html#ch-32" target="_blank">BLACK 第6卷 第32话《急性中毒急诊洗胃术动力学》</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="bench-section warning-panel"><h2>版权与医学免责声明</h2><ul><li>本手册只做知识点梳理和科普延伸，不提供漫画原文、分镜复刻或官方图片。</li><li>医学内容用于学习，不构成诊断、治疗、用药或公共卫生决策建议。</li><li>如发现章节、卷数、出版状态或医学表述错误，应以官方出版信息和专业指南为准并及时修订。</li></ul></section>
+
+<nav class="page-turner" aria-label="上一页下一页"></nav>
+
+    <footer class="lab-footer">
     <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗或公共卫生建议。作品版权归原作者与出版社所有。</p>
   </footer>
+</main>
+  </div>
+  
   <script src="_shared/script.js"></script>
+  
+  <script>
+    function toggleAnswer(id, btn) {
+      var ans = document.getElementById(id);
+      if(!ans) return;
+      var open = ans.classList.toggle('is-open');
+      btn.textContent = open ? "隐藏解析" : "查看解析";
+    }
+  </script>
 </body>
 </html>

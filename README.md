@@ -20,6 +20,7 @@
 - 手册注册表
 - 项目级统计摘要
 - 统一返回首页按钮
+- CDN 外部库版本管理与统一升级
 - 校验、生成、部署流程
 - 项目级文档
 
@@ -50,7 +51,7 @@
 │       ├── ...其他页面...
 │       └── _shared/                # 该手册自己的样式 / 脚本
 ├── scripts/
-│   └── project_tools.py            # 项目级统一工具入口
+│   ├── project_tools.py            # 项目级统一工具入口
 │   └── project_tools_lib/          # 内部按职责拆分的实现模块
 └── .github/workflows/
     └── deploy.yml                  # 校验、生成、注入、部署
@@ -99,23 +100,24 @@ python scripts/project_tools.py verify
 - 校验项目
 - 生成首页
 - 注入 / 移除 / 检查返回首页按钮
+- 检查 / 升级 CDN 外部库版本（ECharts、Mermaid、SVG.js）
 - 列出、新增、编辑、删除手册登记信息
 
 在新增 / 编辑手册登记时，菜单还会：
 
-- 按“必填 / 常用展示 / 自动推导 / 保留字段”分组显示表单
+- 按"必填 / 常用展示 / 自动推导 / 保留字段"分组显示表单
 - 编辑前先打印当前登记信息预览，便于对照后再修改
 - 删除前也会先打印同样的预览，降低误删风险
 - 显示当前可用领域与媒介选项
 - 直接给出各字段的用途说明与常见输入示例
 - 提示哪些字段可以留空
-- 在编辑时区分“保留当前值”和“清空字段”
+- 在编辑时区分"保留当前值"和"清空字段"
 - 完成后提示建议的下一步校验命令
 - 询问是否立即执行推荐流程（如注入按钮 + 总校验）
 - 每次操作结束后会停在结果页，等待你按回车再返回菜单，避免输出被新菜单立刻刷走
-- 菜单按“推荐工作流 / 手册登记管理 / 核心操作 / 按钮管理”分组展示
-- 菜单首页直接展示推荐工作流入口（最常用的是“同步按钮并总校验”）
-- 还提供“帮助 / 示例速查”，便于快速查看字段示例与常用流程
+- 菜单按"推荐工作流 / CDN 版本管理 / 手册登记管理 / 核心操作 / 返回首页按钮"分组展示
+- 菜单首页直接展示推荐工作流入口（最常用的是"同步按钮并总校验"）
+- 还提供"帮助 / 示例速查"，便于快速查看字段示例与常用流程
 
 推荐日常流程仍然是：
 
@@ -143,6 +145,8 @@ python scripts/project_tools.py generate
 python scripts/project_tools.py check-home-buttons
 python scripts/project_tools.py check-links
 python scripts/project_tools.py strip-home-buttons
+python scripts/project_tools.py check-cdn-versions
+python scripts/project_tools.py update-cdn-versions --dry-run
 ```
 
 ---
@@ -194,11 +198,11 @@ python scripts/project_tools.py
 | `medium` | string[] | 否 | 媒介归类；支持多媒介筛选 | 回落到 `other / 其他` |
 | `tags` | string[] | 否 | 首页卡片标签 | 留空时只显示媒介标签或更少标签 |
 | `summary` | string | 否 | 首页卡片摘要 | 回落到通用默认说明 |
-| `scale` | string | 否 | 卡片中的“规模”说明 | 按页面数量自动推导 |
-| `structure` | string | 否 | 卡片中的“结构亮点”说明 | 按目录结构自动推导 |
-| `startHere` | string | 否 | 卡片中的“从这里开始”阅读建议 | 自动生成通用引导文案 |
+| `scale` | string | 否 | 卡片中的"规模"说明 | 按页面数量自动推导 |
+| `structure` | string | 否 | 卡片中的"结构亮点"说明 | 按目录结构自动推导 |
+| `startHere` | string | 否 | 卡片中的"从这里开始"阅读建议 | 自动生成通用引导文案 |
 | `href` | string | 否 | 覆盖默认入口地址 | 默认使用 `doc/<folder>/index.html` |
-| `cta` | string | 否 | 覆盖卡片底部入口文案 | 自动生成“进入《标题》手册” |
+| `cta` | string | 否 | 覆盖卡片底部入口文案 | 自动生成"进入《标题》手册" |
 | `domainLabel` | string | 否 | 保留字段 | 当前首页未直接使用，一般无需填写 |
 
 更完整的字段说明与录入建议见：
@@ -223,6 +227,36 @@ GitHub Pages 工作流会自动完成：
 - CI 随后会继续检查按钮状态、首页生成结果和本地链接状态
 
 这样既保留了本地预览最终效果的能力，也保证了部署前能统一收敛到标准状态。
+
+---
+
+## CDN 外部库版本管理
+
+项目中的部分手册使用了 CDN 引入的外部 JS 库：
+
+- **ECharts**（图表）
+- **Mermaid**（流程图）
+- **SVG.js**（SVG 动画）
+
+### 检查当前版本
+
+```bash
+python scripts/project_tools.py check-cdn-versions
+```
+
+自动从 npm registry 查询最新版本，并与仓库中实际引用的版本逐一对比。
+
+### 一键升级到最新版本
+
+```bash
+# 先预览变更（不写入文件）
+python scripts/project_tools.py update-cdn-versions --dry-run
+
+# 确认无误后执行替换
+python scripts/project_tools.py update-cdn-versions
+```
+
+也可以在交互式菜单中选择"检查 CDN 库版本"（编号 4），检查完成后会提示是否直接执行升级。
 
 ---
 

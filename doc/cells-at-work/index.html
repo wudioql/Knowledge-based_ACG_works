@@ -3,10 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="《工作细胞》原作6卷29话、特别篇、外传与指导书知识点手册。">
+  <meta name="description" content="《工作细胞》原作6卷29话、特别篇、外传与指导书知识点手册总览。">
   <title>工作细胞知识手册总览 | 工作细胞知识手册 | ACG 知识手册库</title>
   <link rel="stylesheet" href="_shared/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.2/dist/svg.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.2.5/dist/svg.min.js"></script>
+  <style>
+    .series-header-bar {
+      border-left: 6px solid var(--cell-primary);
+      padding-left: 0.82rem;
+      margin: 2rem 0 1rem;
+    }
+    .series-header-bar h2 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .series-header-bar p {
+      margin: 0.25rem 0 0;
+      color: var(--cell-muted);
+      font-size: 0.92rem;
+    }
+    .volume-grid.is-black {
+      --cell-primary: #B91C1C;
+    }
+    .volume-grid.is-baby {
+      --cell-primary: #10B981;
+    }
+    .volume-grid.is-lady {
+      --cell-primary: #EC4899;
+    }
+    .volume-grid.is-microbiome {
+      --cell-primary: #4D7C0F;
+    }
+    .volume-grid.is-platelet {
+      --cell-primary: #D97706;
+    }
+    .volume-grid.is-white {
+      --cell-primary: #475569;
+    }
+    .volume-grid.is-illegal {
+      --cell-primary: #881337;
+    }
+  </style>
 </head><body class="specimen-body" data-page="index.html">
   <header class="labbar">
     <a class="brand-title" href="index.html" aria-label="回到工作细胞手册首页">
@@ -14,42 +52,14 @@
       <span><b>工作细胞</b><em>知识手册</em></span>
     </a>
     <button class="bench-toggle" type="button" aria-expanded="false" aria-controls="lablinks">切片导航</button>
-    <nav id="lablinks" class="lablinks" aria-label="顶部导航">
-      <a class="active" href="index.html">总览</a>
-<a class="" href="vol-01-basic-defense.html">原作</a>
-<a class="" href="specials.html">特别篇</a>
-<a class="" href="spin-offs-microbiome.html">外传</a>
-<a class="" href="guidebooks.html">指导书</a>
-<a class="" href="glossary.html">术语</a>
-<a class="" href="references.html">参考</a>
-    </nav>
+    <nav id="lablinks" class="lablinks" aria-label="顶部导航"></nav>
   </header>
   <div class="page-shell">
-    <aside class="slide-rail" aria-label="作品内导航">
-<div class="rail-card rail-card-title"><span class="rail-kicker">Specimen index</span><strong>手册切片</strong></div>
-<div class="rail-group"><h2>原作分卷</h2>
-<a class="rail-link " href="vol-01-basic-defense.html"><span>第1卷</span></a>
-<a class="rail-link " href="vol-02-crisis-lineage.html"><span>第2卷</span></a>
-<a class="rail-link " href="vol-03-adaptive-immunity.html"><span>第3卷</span></a>
-<a class="rail-link " href="vol-04-barrier-circulation.html"><span>第4卷</span></a>
-<a class="rail-link " href="vol-05-microbiome-cancer.html"><span>第5卷</span></a>
-<a class="rail-link " href="vol-06-modern-medicine.html"><span>第6卷</span></a>
-</div>
-<div class="rail-group"><h2>扩展资料</h2>
-<a class="rail-link " href="specials.html"><span>特别宣传篇</span></a>
-<a class="rail-link " href="spin-offs-microbiome.html"><span>外传·菌群</span></a>
-<a class="rail-link " href="spin-offs-blood-immune.html"><span>外传·血液免疫</span></a>
-<a class="rail-link " href="spin-offs-life-stage.html"><span>外传·生命阶段</span></a>
-<a class="rail-link " href="spin-offs-risk-medicine.html"><span>外传·风险与药</span></a>
-<a class="rail-link " href="guidebooks.html"><span>公式书/指导书</span></a>
-<a class="rail-link " href="glossary.html"><span>术语表</span></a>
-<a class="rail-link " href="references.html"><span>参考与自检</span></a>
-</div>
-</aside>
+    <aside class="slide-rail" aria-label="作品内导航"></aside>
     <main class="workbench">
 <section class="specimen-hero index-hero">
   <div>
-    <div class="specimen-label"><span>Cell Atlas / Hataraku Saibou</span><b>把身体里的战场，读成一张知识地图</b></div>
+    <div class="specimen-label"><span>Cell Atlas / Hataraku Saibou</span><b>把身体里的战场，<br>读成一张知识地图</b></div>
     <p>本手册从零整理《工作细胞》原作漫画正文6卷29话（含第6卷干癣特别篇）与相关特别宣传漫画、外传漫画、公式漫迷手册和指导书。每个条目都按“作品切片 → 现实机制 → 学习提醒”对照，避免只背名词。</p>
     <div class="hero-actions"><a href="vol-01-basic-defense.html">开始读原作分卷</a><a href="#spin-off-matrix">查看外传矩阵</a></div>
   </div>
@@ -74,38 +84,409 @@
           <g fill="#FFB000" opacity="0.95"><circle cx="112" cy="91" r="7"/><circle cx="125" cy="84" r="5"/><circle cx="132" cy="98" r="6"/></g>
           <g transform="translate(276 158)"><circle r="16" fill="#E85D75"/><g stroke="#E85D75" stroke-width="4" stroke-linecap="round"><path d="M0 -25V-18"/><path d="M0 18V25"/><path d="M-25 0H-18"/><path d="M18 0H25"/><path d="M-18 -18L-13 -13"/><path d="M18 18L13 13"/><path d="M-18 18L-13 13"/><path d="M18 -18L13 -13"/></g></g>
         </g>
-        <g class="scope-callouts" font-family="Noto Sans SC, sans-serif" font-size="12" font-weight="700">
-          <rect x="28" y="28" width="76" height="26" rx="13" fill="#FEE2E2"/><text x="66" y="46" text-anchor="middle" fill="#DC2626">运输</text>
-          <rect x="238" y="30" width="76" height="26" rx="13" fill="#DCFCE7"/><text x="276" y="48" text-anchor="middle" fill="#0F766E">免疫</text>
-          <rect x="28" y="222" width="76" height="26" rx="13" fill="#FEF3C7"/><text x="66" y="240" text-anchor="middle" fill="#B45309">止血</text>
-          <rect x="238" y="222" width="76" height="26" rx="13" fill="#FFE4E6"/><text x="276" y="240" text-anchor="middle" fill="#E85D75">病原</text>
-        </g>
       </svg>
     </div>
-    <p>红细胞运输、白血球巡逻、血小板修补、微生物入侵——同一张“身体城市”地图上发生。</p>
+    <p>红细胞运输、白血球巡逻、血小板修补、微生物入侵——在同一张“身体城市”地图上发生。</p>
   </div>
 </section>
+
 <section class="bench-section stats-strip" aria-label="手册覆盖范围">
-  <div><b>6</b><span>原作卷别文件</span></div><div><b>29+1</b><span>正文话数+干癣特别篇</span></div><div><b>13</b><span>外传/衍生漫画谱系</span></div><div><b>7</b><span>公式书与指导书入口</span></div>
+  <div><b>6</b><span>主线原作分卷</span></div><div><b>29+1</b><span>正文话数+特别篇</span></div><div><b>35</b><span>个外传及工具页面</span></div><div><b>8</b><span>本官方手册与绘本</span></div>
 </section>
+
 <section class="bench-section split-lab">
-  <div><h2>知识整理方法</h2><div class="method-flow" aria-label="知识整理流程"><span>漫画章节/外传场景</span><i>→</i><span>拟人化线索</span><i>→</i><span>现实机制</span><i>→</i><span>医学与生物学概念</span><i>→</i><span>生活/公共卫生/临床素养</span><small>易误解点会回流到“安全提示与参考资料”中校正。</small></div></div>
-  <div><h2>领域分布</h2><div id="domainChart" class="chart-box" role="img" aria-label="知识领域分布图"></div><p class="note">图表由 ECharts 在线 CDN 绘制；离线预览时会退化为文本说明。</p></div>
-</section>
-<section class="bench-section">
-  <h2>原作6卷分卷入口</h2>
-  <div class="volume-grid"><a class="volume-slide" href="vol-01-basic-defense.html"><svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true"><path d="M16 54c18-18 44-18 64 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M20 57c3 15 16 25 29 25s26-10 29-25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/><circle cx="34" cy="45" r="8" fill="currentColor" opacity=".22"/><circle cx="62" cy="45" r="8" fill="currentColor" opacity=".22"/><path d="M48 18v24M36 30h24" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span>Vol.01</span><strong>屏障、入侵与第一反应</strong><em>4 个章节切片</em></a><a class="volume-slide" href="vol-02-crisis-lineage.html"><svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="28" width="60" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M30 68v12M48 68v12M66 68v12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="48" r="7" fill="currentColor" opacity=".25"/><circle cx="50" cy="47" r="9" fill="currentColor" opacity=".4"/><path d="M61 39l10 10-10 10-10-10z" fill="currentColor" opacity=".22"/></svg><span>Vol.02</span><strong>危机、造血与肿瘤初识</strong><em>5 个章节切片</em></a><a class="volume-slide" href="vol-03-adaptive-immunity.html"><svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true"><path d="M18 68C34 32 62 32 78 68" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M24 68h48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="32" y="18" width="32" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M39 30h18M39 38h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>Vol.03</span><strong>循环路线与获得免疫</strong><em>5 个章节切片</em></a><a class="volume-slide" href="vol-04-barrier-circulation.html"><svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true"><path d="M23 20c12 12 38 12 50 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M48 24v40" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M36 72h24l-5 10H41z" fill="currentColor" opacity=".25"/><path d="M22 54c14 9 38 9 52 0" fill="none" stroke="currentColor" stroke-width="6" opacity=".35"/><circle cx="69" cy="34" r="6" fill="currentColor" opacity=".4"/></svg><span>Vol.04</span><strong>屏障突破、媒介传播与失血休克</strong><em>5 个章节切片</em></a><a class="volume-slide" href="vol-05-microbiome-cancer.html"><svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true"><path d="M32 17c-16 18-14 49 7 62 14 9 32 1 30-15-2-13-17-17-25-8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="37" cy="39" r="5" fill="currentColor" opacity=".35"/><circle cx="55" cy="31" r="7" fill="currentColor" opacity=".22"/><circle cx="61" cy="61" r="8" fill="currentColor" opacity=".42"/><path d="M66 20l9 9-9 9-9-9z" fill="currentColor" opacity=".2"/></svg><span>Vol.05</span><strong>胃肠微生态、免疫通讯与癌细胞复归</strong><em>6 个章节切片</em></a><a class="volume-slide" href="vol-06-modern-medicine.html"><svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true"><path d="M30 18h36M42 18v20L24 72c-2 4 1 8 5 8h38c4 0 7-4 5-8L54 38V18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 62h28" stroke="currentColor" stroke-width="5" opacity=".35"/><circle cx="48" cy="56" r="6" fill="currentColor" opacity=".3"/></svg><span>Vol.06</span><strong>现代病、再生医学与公共卫生</strong><em>5 个章节切片</em></a></div>
-</section>
-<section class="bench-section">
-  <h2>相关作品与资料矩阵</h2>
-  <div class="matrix-grid">
-    <a class="matrix-card is-special" href="specials.html"><span>特别宣传漫画</span><p>Opdivo、干癣、HIV、新冠与感染预防、癌筛查等疾病启发篇。</p></a>
-    <a class="matrix-card" href="spin-offs-microbiome.html"><span>外传A：菌群与微生态</span><p>从《工作细菌》到《工作细菌Neo》，把原作中“恶玉菌/乳酸菌”的线索扩展为口腔、皮肤、肠道的生态学。</p></a><a class="matrix-card" href="spin-offs-blood-immune.html"><span>外传B：血液、免疫与细胞日常</span><p>把原作的“战斗主线”拆开，分别观察未成熟红细胞、杀手T细胞、血小板和好中球。</p></a><a class="matrix-card" href="spin-offs-life-stage.html"><span>外传C：生命阶段、性别、物种与肌肉</span><p>从胎儿/新生儿、女性身体、猫的身体到肌肉训练，展示同一“细胞城市”在不同身体语境下的变化。</p></a><a class="matrix-card" href="spin-offs-risk-medicine.html"><span>外传D：黑暗环境、违法风险与药物作用</span><p>把原作“健康身体的日常”反转为不健康、危险或药物介入的身体，适合学习风险因素与现代医学干预。</p></a>
-    <a class="matrix-card" href="guidebooks.html"><span>公式漫迷手册/指导书</span><p>公式漫画指南、动画完全指南、细胞教科书、病毒教科书、人体与感染图鉴。</p></a>
+  <div>
+    <h2>知识整理方法</h2>
+    <div class="method-flow" aria-label="知识整理流程">
+      <div class="method-step">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <strong>原作场景/外传场景</strong>
+          <p>提取漫画中戏剧化拟人线索，还原人体细胞遇到的真实环境</p>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <strong>拟人化模型映射</strong>
+          <p>将动漫线索、战斗情节对照回真实细胞及免疫因子因子生化作用</p>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <strong>现实病生理机制</strong>
+          <p>梳理医学界公认的病原菌致病、药物药代、生殖生理学与微生态原理</p>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">4</span>
+        <div class="step-body">
+          <strong>中高考学科大纲</strong>
+          <p>对接人教版初中/高中生物必修与选择性必修大纲，概念精准落回教学考点</p>
+        </div>
+      </div>
+      <div class="method-step">
+        <span class="step-num">5</span>
+        <div class="step-body">
+          <strong>公共卫生与临床自检</strong>
+          <p>普及用药禁忌红线、急性急救指南与健康行为素养，形成生活化预防常识</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2>领域分布</h2>
+    <div id="domainChart" class="chart-box" role="img" aria-label="知识领域分布图"></div>
+    <p class="note">图表由 ECharts 在线 CDN 绘制；离线预览时会退化为文本说明。</p>
   </div>
 </section>
+
+<div class="series-header-bar">
+  <h2>一、主线原作 6卷分卷入口</h2>
+  <p>清水茜执笔。从肺炎球菌到干癣与冠状病毒，建立完整的健康人自然免疫与获得性免疫大系统</p>
+</div>
+<section class="bench-section" style="margin-top: 0.5rem;">
+  <div class="volume-grid">
+    <a class="volume-slide" href="vol-01-basic-defense.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M16 54c18-18 44-18 64 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        <path d="M20 57c3 15 16 25 29 25s26-10 29-25" fill="none" stroke="currentColor" stroke-width="5" opacity=".35"/>
+        <circle cx="34" cy="45" r="8" fill="currentColor" opacity=".22"/>
+        <circle cx="62" cy="45" r="8" fill="currentColor" opacity=".22"/>
+        <path d="M48 18v24M36 30h24" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span>Vol.01</span><strong>屏障、入侵与第一反应</strong><em>4 个章节切片</em>
+    </a>
+    <a class="volume-slide" href="vol-02-crisis-lineage.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true">
+        <rect x="18" y="28" width="60" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M30 68v12M48 68v12M66 68v12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="34" cy="48" r="7" fill="currentColor" opacity=".25"/>
+        <circle cx="50" cy="47" r="9" fill="currentColor" opacity=".4"/>
+        <path d="M61 39l10 10-10 10-10-10z" fill="currentColor" opacity=".22"/>
+      </svg>
+      <span>Vol.02</span><strong>危机、造血与肿瘤初识</strong><em>5 个章节切片</em>
+    </a>
+    <a class="volume-slide" href="vol-03-adaptive-immunity.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M18 68C34 32 62 32 78 68" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <path d="M24 68h48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <rect x="32" y="18" width="32" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M39 30h18M39 38h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span>Vol.03</span><strong>循环路线与获得免疫</strong><em>5 个章节切片</em>
+    </a>
+    <a class="volume-slide" href="vol-04-barrier-circulation.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M23 20c12 12 38 12 50 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M48 24v40" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <path d="M36 72h24l-5 10H41z" fill="currentColor" opacity=".25"/>
+        <path d="M22 54c14 9 38 9 52 0" fill="none" stroke="currentColor" stroke-width="6" opacity=".35"/>
+        <circle cx="69" cy="34" r="6" fill="currentColor" opacity=".4"/>
+      </svg>
+      <span>Vol.04</span><strong>屏障突破、媒介传播与失血休克</strong><em>5 个章节切片</em>
+    </a>
+    <a class="volume-slide" href="vol-05-microbiome-cancer.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M32 17c-16 18-14 49 7 62 14 9 32 1 30-15-2-13-17-17-25-8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="37" cy="39" r="5" fill="currentColor" opacity=".35"/>
+        <circle cx="55" cy="31" r="7" fill="currentColor" opacity=".22"/>
+        <circle cx="61" cy="61" r="8" fill="currentColor" opacity=".42"/>
+        <path d="M66 20l9 9-9 9-9-9z" fill="currentColor" opacity=".2"/>
+      </svg>
+      <span>Vol.05</span><strong>胃肠微生态、免疫通讯与癌细胞复归</strong><em>6 个章节切片</em>
+    </a>
+    <a class="volume-slide" href="vol-06-modern-medicine.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true">
+        <path d="M30 18h36M42 18v20L24 72c-2 4 1 8 5 8h38c4 0 7-4 5-8L54 38V18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M34 62h28" stroke="currentColor" stroke-width="5" opacity=".35"/>
+        <circle cx="48" cy="56" r="6" fill="currentColor" opacity=".3"/>
+      </svg>
+      <span>Vol.06</span><strong>现代病、再生医学与公共卫生</strong><em>5 个章节切片</em>
+    </a>
+  </div>
+</section>
+
+<div class="series-header-bar" style="border-left-color: #B91C1C;">
+  <h2>二、核心外传·BLACK 8卷分卷入口</h2>
+  <p>原田重光 × 初嘉屋一生执笔，一章一卡。聚焦成人高危健康风险、多脏器衰竭及第二体内新世界大死战</p>
+</div>
+<section class="bench-section" style="margin-top: 0.5rem;">
+  <div class="volume-grid is-black">
+    <a class="volume-slide" href="black-vol-01.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <path d="M24 72 L68 28" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+        <path d="M24 72 L36 60" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
+        <path d="M68 28 C74 18, 62 14, 76 10 C70 24, 78 30, 84 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="20" cy="76" r="3" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <span>Vol.01</span><strong>一氧化碳、酒精解毒与斑秃</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-02.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <path d="M48 78 C48 76 18 52 18 34 C18 20 30 12 48 26 C66 12 78 20 78 34 C78 52 48 78 48 78 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M48 26 L38 46 h18 L48 68" fill="currentColor"/>
+      </svg>
+      <span>Vol.02</span><strong>胃溃疡、急性痛风与心肌梗死</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-03.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <path d="M28 54 l14-14 14 14-14 14z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M48 34 l10-10 10 10-10 10z" fill="currentColor" opacity="0.3"/>
+        <path d="M52 64 l8-8 8 8-8 8z" fill="none" stroke="currentColor" stroke-width="4"/>
+      </svg>
+      <span>Vol.03</span><strong>肾结石血尿、逆行尿感与肺栓塞</strong><em>7 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-04.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <path d="M16 48h64" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="28" cy="40" r="5" fill="currentColor"/>
+        <circle cx="48" cy="56" r="5" fill="currentColor" opacity="0.4"/>
+        <circle cx="64" cy="40" r="5" fill="currentColor"/>
+        <path d="M16 28 C28 32, 40 40, 48 48 C56 56, 68 64, 80 68" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+      </svg>
+      <span>Vol.04</span><strong>胰岛衰竭、血管糖化与带状疱疹</strong><em>7 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-05.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <path d="M20 76 L60 36" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 36 L76 24 C72 20, 64 24, 60 36Z" fill="currentColor"/>
+        <path d="M38 18 C38 18 20 34 20 44 A14 14 0 0 0 48 44 C48 34 38 18 38 18 Z" fill="none" stroke="currentColor" stroke-width="4" opacity="0.4"/>
+      </svg>
+      <span>Vol.05</span><strong>气性坏疽截肢、重症胰腺炎与药酒冲突</strong><em>7 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-06.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <path d="M48 20 C32 20 20 30 20 44 C20 56 28 64 48 64 C66 64 74 56 74 44 C74 30 64 20 48 20 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M48 20 v44" stroke="currentColor" stroke-width="4" stroke-dasharray="6 4"/>
+        <path d="M28 36c4-4 8 0 12-4M56 36c4-4 8 0 12-4" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+      </svg>
+      <span>Vol.06</span><strong>酒精脑萎缩、重度抑郁与咖啡因中毒</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-07.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <circle cx="48" cy="48" r="12" fill="currentColor"/>
+        <path d="M48 48 L24 24 A32 32 0 0 1 72 24 Z" fill="none" stroke="currentColor" stroke-width="5" opacity="0.3"/>
+        <path d="M48 48 L72 72 A32 32 0 0 1 24 72 Z" fill="none" stroke="currentColor" stroke-width="5"/>
+      </svg>
+      <span>Vol.07</span><strong>原位癌变、放化疗骨髓抑制与免疫单抗</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="black-vol-08.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#B91C1C;">
+        <rect x="32" y="22" width="32" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="48" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M32 44h32" stroke="currentColor" stroke-width="4" opacity="0.4"/>
+        <path d="M48 54 v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="48" cy="78" r="3" fill="currentColor"/>
+      </svg>
+      <span>Vol.08</span><strong>第二身体输血、大出血与脑梗偏瘫</strong><em>7 个单章切片</em>
+    </a>
+  </div>
+</section>
+
+<div class="series-header-bar" style="border-left-color: #10B981;">
+  <h2>三、核心外传·BABY 4卷分卷入口</h2>
+  <p>福田泰宏执笔，一章一卡。生动复盘婴儿期娩出换肺、生理黄疸、RSV病毒、急性窒息与主动免疫成长史</p>
+</div>
+<section class="bench-section" style="margin-top: 0.5rem;">
+  <div class="volume-grid is-baby">
+    <a class="volume-slide" href="baby-vol-01.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#10B981;">
+        <circle cx="48" cy="62" r="16" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M24 38h48v8H24z" fill="currentColor"/>
+        <path d="M40 38 C40 26 56 26 56 38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span>Vol.01</span><strong>产道挤压、脐带断裂、肺循环与诺如</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="baby-vol-02.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#10B981;">
+        <path d="M48 76V44M48 44l20-20M48 44L28 24" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="68" cy="24" r="5" fill="currentColor" opacity="0.4"/>
+        <circle cx="28" cy="24" r="5" fill="currentColor" opacity="0.4"/>
+      </svg>
+      <span>Vol.02</span><strong>湿疹、B细胞抗体、疫苗实弹与乳牙保护</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="baby-vol-03.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#10B981;">
+        <path d="M48 16v24M48 40l16 16M48 40L32 56" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="48" cy="40" r="7" fill="currentColor" opacity="0.6"/>
+      </svg>
+      <span>Vol.03</span><strong>RSV支气管炎、排便反射建立与气管窒息</strong><em>3 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="baby-vol-04.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#10B981;">
+        <path d="M16 36 C32 20, 64 52, 80 36 M16 56 C32 40, 64 72, 80 56" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="28" cy="28" r="5" fill="currentColor" opacity="0.4"/>
+        <circle cx="68" cy="48" r="5" fill="currentColor" opacity="0.4"/>
+      </svg>
+      <span>Vol.04</span><strong>尿液大冲洗、尿布皮炎、胎盘IgG转运大结局</strong><em>5 个单章切片</em>
+    </a>
+  </div>
+</section>
+
+<div class="series-header-bar" style="border-left-color: #EC4899;">
+  <h2>四、核心外传·LADY 5卷分卷入口</h2>
+  <p>原田重光 × 乙川灯执笔，一章一卡。聚焦女性生理痛、母胎免疫宽容、妊娠糖尿病分娩、乳腺炎与试管婴儿保胎</p>
+</div>
+<section class="bench-section" style="margin-top: 0.5rem;">
+  <div class="volume-grid is-lady">
+    <a class="volume-slide" href="lady-vol-01.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#EC4899;">
+        <path d="M48 16v64M16 48h64M26 26l44 44M26 70l44-44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="48" cy="48" r="8" fill="#fff" stroke="currentColor" stroke-width="4"/>
+      </svg>
+      <span>Vol.01</span><strong>体寒、节食酸中毒、月经大拆迁、HPV宫颈防卫</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="lady-vol-02.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#EC4899;">
+        <path d="M20 28 Q34 48 48 28 T76 28 M20 48 Q34 68 48 48 T76 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="48" cy="38" r="8" fill="currentColor"/>
+      </svg>
+      <span>Vol.02</span><strong>成纤维细胞美容、胀气、盆底增肌与母胎免疫耐受</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="lady-vol-03.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#EC4899;">
+        <circle cx="36" cy="48" r="20" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="60" cy="48" r="20" fill="none" stroke="currentColor" stroke-width="6" opacity="0.4"/>
+      </svg>
+      <span>Vol.03</span><strong>血管重构胎盘、HCG孕吐食管炎、GDM与分娩宫缩</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="lady-vol-04.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#EC4899;">
+        <path d="M20 20 C48 80, 48 80, 76 20 M48 48 C20 48, 76 48, 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="48" cy="48" r="8" fill="currentColor" opacity="0.4"/>
+      </svg>
+      <span>Vol.04</span><strong>子宫肌瘤贫血、卵巢蒂扭转、急性化脓性乳腺炎</strong><em>5 个单章切片</em>
+    </a>
+    <a class="volume-slide" href="lady-vol-05.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#EC4899;">
+        <circle cx="48" cy="48" r="22" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="48" cy="48" r="8" fill="currentColor" opacity="0.3"/>
+        <path d="M16 24 C22 28, 26 34, 30 36 M80 72 C74 68, 70 62, 66 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="16" cy="24" r="3" fill="currentColor"/>
+        <circle cx="80" cy="72" r="3" fill="currentColor"/>
+      </svg>
+      <span>Vol.05</span><strong>原始卵子衰亡、非整倍体筛查、IVF试管受精保胎</strong><em>5 个单章切片</em>
+    </a>
+  </div>
+</section>
+
+<div class="series-header-bar" style="border-left-color: #65A30D;">
+  <h2>五、垂直外传·人气本册/落地页入口</h2>
+  <p>按分册组织、清晰标定起止话数。涵盖菌群争霸、血小板、WHITE、及ILLEGAL违法药物毒理</p>
+</div>
+<section class="bench-section" style="margin-top: 0.5rem;">
+  <div class="volume-grid is-microbiome">
+    <a class="volume-slide" href="bacteria-vol-01-04.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#65A30D;">
+        <rect x="22" y="32" width="44" height="20" rx="10" fill="none" stroke="currentColor" stroke-width="6" transform="rotate(-30 44 42)"/>
+        <rect x="36" y="44" width="38" height="18" rx="9" fill="currentColor" opacity="0.3" transform="rotate(30 55 53)"/>
+      </svg>
+      <span>工作细菌 1-4 卷</span><strong>大肠便秘、龋齿变形链球菌与 O157 突袭</strong><em>收录第 1 至 24 话及番外</em>
+    </a>
+    <a class="volume-slide" href="bacteria-vol-05-07.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#65A30D;">
+        <circle cx="32" cy="62" r="12" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="50" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="5"/>
+        <circle cx="64" cy="28" r="6" fill="currentColor" opacity="0.4"/>
+      </svg>
+      <span>工作细菌 5-7 卷</span><strong>阴道德氏乳酸菌、白色念珠菌与共生耐受脑肠轴</strong><em>收录第 25 至 56 话大结局</em>
+    </a>
+    <a class="volume-slide" href="spin-off-bacteria-neo.html">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#65A30D;">
+        <path d="M48 18 L68 30 V54 L48 66 L28 54 V30 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M48 30 L58 36 V48 L48 54 L38 48 V36 Z" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <span>工作细菌Neo 单卷</span><strong>常在微生态日常自净、纳豆菌群落定植抵抗模型</strong><em>收录 1 卷完结续篇</em>
+    </a>
+    <a class="volume-slide" href="platelets-vol-01-02.html" style="border-color: #FCD34D;">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#D97706;">
+        <path d="M48 14 L53 36 L74 24 L62 45 L82 48 L62 51 L74 72 L53 60 L48 82 L43 60 L22 72 L34 51 L14 48 L34 45 L22 24 L43 36 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="48" cy="48" r="10" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <span>血小板 1-2 卷</span><strong>一期止血血小板活化、vWF粘附、临时白色血栓</strong><em>收录第 1 至 12 话</em>
+    </a>
+    <a class="volume-slide" href="platelets-vol-03-04.html" style="border-color: #FCD34D;">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#D97706;">
+        <path d="M16 28 h64 M16 48 h64 M16 68 h64 M28 16 v64 M48 16 v64 M68 16 v64" stroke="currentColor" stroke-width="4" opacity="0.4"/>
+        <circle cx="38" cy="38" r="6" fill="currentColor"/>
+        <circle cx="58" cy="58" r="6" fill="currentColor"/>
+      </svg>
+      <span>血小板 3-4 卷</span><strong>凝血酶原二期凝血、红色血栓结痂与巨核球解体</strong><em>收录第 13 至 最终话大结局</em>
+    </a>
+    <a class="volume-slide" href="white-vol-01-02.html" style="border-color: #CBD5E1;">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#475569;">
+        <circle cx="48" cy="48" r="32" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="38" cy="44" r="7" fill="currentColor" opacity="0.4"/>
+        <circle cx="58" cy="44" r="7" fill="currentColor" opacity="0.4"/>
+        <circle cx="48" cy="58" r="7" fill="currentColor" opacity="0.4"/>
+        <path d="M38 44 h20 L48 58 Z" stroke="currentColor" stroke-width="3" fill="none"/>
+      </svg>
+      <span>WHITE 1-2 卷</span><strong>好中球内皮细胞穿移、溶酶体脱颗粒次氯酸杀菌</strong><em>收录第 1 至 11 话</em>
+    </a>
+    <a class="volume-slide" href="white-vol-03-04.html" style="border-color: #CBD5E1;">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#475569;">
+        <circle cx="48" cy="48" r="16" stroke="currentColor" stroke-width="4" fill="none" stroke-dasharray="4 4"/>
+        <path d="M48 32 C48 14, 28 16, 20 12 M48 64 C48 82, 68 80, 76 84 M32 48 C14 48, 16 28, 12 20 M64 48 C82 48, 80 68, 84 76" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>WHITE 3-4 卷</span><strong>主动自噬 NETs 诱捕网喷射、短细胞寿命脾脏归巢</strong><em>收录第 12 至 24 话大结局</em>
+    </a>
+    <a class="volume-slide" href="illegal-vol-01-02.html" style="border-color: #FDA4AF;">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#881337;">
+        <path d="M48 16 C48 16 18 46 18 64 A30 30 0 0 0 78 64 C78 46 48 16 48 16 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M48 38 v20" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="48" cy="68" r="4" fill="currentColor"/>
+      </svg>
+      <span>ILLEGAL 1-2 卷</span><strong>违法大麻THC免疫麻痹、刀创失血性休克与破伤风</strong><em>收录第 1 至 12 话</em>
+    </a>
+    <a class="volume-slide" href="illegal-vol-03-04.html" style="border-color: #FDA4AF;">
+      <svg class="volume-symbol" viewBox="0 0 96 96" aria-hidden="true" style="color:#881337;">
+        <path d="M16 24 h64 C64 40, 48 40, 48 48 C48 56, 64 56, 80 72 h-64"/>
+        <circle cx="34" cy="32" r="3" fill="currentColor"/>
+        <circle cx="48" cy="32" r="3" fill="currentColor"/>
+        <circle cx="62" cy="32" r="3" fill="currentColor"/>
+      </svg>
+      <span>ILLEGAL 3-4 卷</span><strong>毒品成瘾突触DAT逆行劫持、多脏器衰竭与强制戒毒</strong><em>收录第 13 至 26 话大结局</em>
+    </a>
+  </div>
+</section>
+
+<div class="series-header-bar" style="border-left-color: #B45309;">
+  <h2>六、轻量外传与官方手册库入口</h2>
+  <p>不愿成熟脱核的赤芽球、孤独的T细胞、猫咪代谢毒理学、肌肉锻炼DOMS生理、以及药动力ADME学</p>
+</div>
+<section class="bench-section" style="margin-top: 0.5rem;">
+  <div class="matrix-grid">
+    <a class="matrix-card" href="spin-off-not-at-work.html" style="border-color: #FED7AA; background: linear-gradient(135deg, #fff, #FFF7ED);">
+      <span style="color:#C2410C;">不工作细胞 (全5卷)</span>
+      <p>不愿毕业脱核的赤芽球在骨髓造血岛宿舍拖延日常的生理喜剧。</p>
+    </a>
+    <a class="matrix-card" href="spin-off-friends.html" style="border-color: #BFDBFE; background: linear-gradient(135deg, #fff, #EFF6FF);">
+      <span style="color:#1E3A8A;">想交朋友 (全6卷)</span>
+      <p>孤独高傲的杀手T细胞社交喜剧、辅助T命令下达与调节T细胞负调控。</p>
+    </a>
+    <a class="matrix-card" href="spin-off-cat.html" style="border-color: #FDE68A; background: linear-gradient(135deg, #fff, #FFFBEB);">
+      <span style="color:#B45309;">工作细胞 猫 (全5卷)</span>
+      <p>猫牛磺酸绝对必需、人药对乙酰氨基酚对猫致死毒理、猫传腹血管炎机制。</p>
+    </a>
+    <a class="matrix-card" href="spin-off-muscle.html" style="border-color: #FCA5A5; background: linear-gradient(135deg, #fff, #FEF2F2);">
+      <span style="color:#991B1B;">工作细胞Muscle (全5卷)</span>
+      <p>肌纤维机械损伤裂、DOMS酸痛无菌消除、卫星细胞有丝分裂融合肌肥大。</p>
+    </a>
+    <a class="matrix-card" href="spin-off-medicine.html" style="border-color: #C7D2FE; background: linear-gradient(135deg, #fff, #EEF2FF);">
+      <span style="color:#4338CA;">工作细胞 药 (全4卷)</span>
+      <p>药物分子ADME药代、NSAIDs阻断COX、抗生素砸毁细菌壁与超级抗药菌。</p>
+    </a>
+    <a class="matrix-card" href="guidebooks.html" style="border-color: #99F6E4; background: linear-gradient(135deg, #fff, #E8FFFB);">
+      <span style="color:#0F766E;">官方参考书与绘本馆</span>
+      <p>公式漫画书、动画完全指南、细胞及病毒教科书、人代不可思议图鉴、幼儿启蒙科普绘本(人民文学版)等8册。</p>
+    </a>
+  </div>
+</section>
+
 <section id="spin-off-matrix" class="bench-section spin-matrix-section">
-  <div class="section-head"><h2>外传身体环境矩阵</h2><p class="note">横向看身体环境，纵向看叙事气质；每个条目可跳转到对应外传谱系页。</p></div>
+  <div class="section-head"><h2>外传身体环境与生理机制大矩阵</h2><p class="note">横向看身体环境，纵向看叙事气质；点击卡片直接精准跳转到对应外传页面。</p></div>
   <div class="spin-env-matrix" role="table" aria-label="工作细胞外传身体环境与叙事气质矩阵">
     <div class="matrix-corner" role="columnheader">叙事气质 × 身体环境</div>
     <div class="matrix-axis" role="columnheader">健康 / 微生态</div>
@@ -114,38 +495,52 @@
     <div class="matrix-axis" role="columnheader">药物 / 医学介入</div>
 
     <div class="matrix-rowhead" role="rowheader">轻松日常</div>
-    <a class="matrix-chip field-microbiome" href="spin-offs-microbiome.html#bacteria"><b>工作细菌</b><small>肠道、口腔、皮肤菌群</small></a>
-    <a class="matrix-chip field-blood" href="spin-offs-blood-immune.html#not-at-work"><b>不工作细胞</b><small>骨髓里的赤芽球喜剧</small></a>
+    <a class="matrix-chip field-microbiome" href="bacteria-vol-01-04.html" style="--tag-color: #4D7C0F;"><b>工作细菌</b><small>肠道、口腔、皮肤菌群平衡</small></a>
+    <a class="matrix-chip field-blood" href="spin-off-not-at-work.html" style="--tag-color: #C2410C;"><b>不工作细胞</b><small>骨髓里的赤芽球脱核喜剧</small></a>
     <span class="matrix-empty">—</span>
     <span class="matrix-empty">—</span>
 
     <div class="matrix-rowhead" role="rowheader">科普教学</div>
-    <div class="matrix-stack"><a class="matrix-chip field-blood" href="spin-offs-blood-immune.html#platelets"><b>血小板</b><small>止血施工队</small></a><a class="matrix-chip field-immune" href="spin-offs-blood-immune.html#white"><b>WHITE</b><small>好中球小队</small></a></div>
-    <div class="matrix-stack"><a class="matrix-chip field-public" href="spin-offs-life-stage.html#baby"><b>BABY</b><small>新生儿身体</small></a><a class="matrix-chip field-barrier" href="spin-offs-life-stage.html#lady"><b>LADY</b><small>女性身体</small></a><a class="matrix-chip field-public" href="spin-offs-life-stage.html#cat"><b>猫</b><small>兽医视角</small></a></div>
-    <a class="matrix-chip field-blood" href="spin-offs-life-stage.html#muscle"><b>Muscle</b><small>训练、代谢与恢复</small></a>
-    <a class="matrix-chip field-medicine" href="spin-offs-risk-medicine.html#medicine"><b>工作细胞 药</b><small>药理、疫苗与安全用药</small></a>
+    <div class="matrix-stack">
+      <a class="matrix-chip field-blood" href="platelets-vol-01-02.html" style="--tag-color: #D97706;"><b>血小板 1-2卷</b><small>白色血栓粘附施工</small></a>
+      <a class="matrix-chip field-immune" href="white-vol-01-02.html" style="--tag-color: #475569;"><b>WHITE 1-2卷</b><small>好中球假足穿移杀菌</small></a>
+    </div>
+    <div class="matrix-stack">
+      <a class="matrix-chip field-public" href="baby-vol-01.html" style="--tag-color: #10B981;"><b>BABY 1-4卷</b><small>新生儿心肺转换</small></a>
+      <a class="matrix-chip field-barrier" href="lady-vol-01.html" style="--tag-color: #EC4899;"><b>LADY 1-5卷</b><small>女性内膜与生殖周期</small></a>
+      <a class="matrix-chip field-public" href="spin-off-cat.html" style="--tag-color: #B45309;"><b>工作细胞 猫</b><small>猫牛磺酸/乙酰氨基酚毒性</small></a>
+    </div>
+    <a class="matrix-chip field-blood" href="spin-off-muscle.html" style="--tag-color: #991B1B;"><b>Muscle健身</b><small>肌微损与卫星细胞重建</small></a>
+    <a class="matrix-chip field-medicine" href="spin-off-medicine.html" style="--tag-color: #4338CA;"><b>工作细胞 药</b><small>药物ADME动力与COX受体</small></a>
 
     <div class="matrix-rowhead" role="rowheader">严肃风险</div>
-    <a class="matrix-chip field-immune" href="spin-offs-blood-immune.html#friends"><b>工作细胞想交朋友</b><small>T细胞压力与协作</small></a>
-    <a class="matrix-chip field-barrier" href="spin-offs-life-stage.html#lady"><b>LADY 后期</b><small>妇科疾病与不孕治疗</small></a>
-    <a class="matrix-chip field-cancer" href="spin-offs-risk-medicine.html#black"><b>BLACK 癌症篇</b><small>放疗、抗癌药、免疫治疗</small></a>
-    <div class="matrix-stack"><a class="matrix-chip field-public" href="specials.html#breast-screening"><b>乳腺癌筛查</b><small>早筛与公共卫生</small></a><a class="matrix-chip field-public" href="specials.html#hiv"><b>HIV</b><small>检测、治疗与去污名</small></a><a class="matrix-chip field-public" href="specials.html#covid"><b>新冠篇</b><small>感染机制</small></a><a class="matrix-chip field-public" href="specials.html#prevention"><b>感染预防</b><small>口罩、通风、手卫生</small></a></div>
+    <a class="matrix-chip field-immune" href="spin-off-friends.html" style="--tag-color: #1E3A8A;"><b>想交朋友</b><small>T细胞社会学与Treg刹车</small></a>
+    <a class="matrix-chip field-barrier" href="lady-vol-04.html" style="--tag-color: #EC4899;"><b>LADY 后期</b><small>子宫肌瘤与乳腺管堵塞炎</small></a>
+    <a class="matrix-chip field-cancer" href="black-vol-07.html" style="--tag-color: #B91C1C;"><b>BLACK 癌症篇</b><small>放化疗骨髓抑制与PD-1</small></a>
+    <div class="matrix-stack">
+      <a class="matrix-chip field-public" href="specials.html#opdivo" style="--tag-color: #0F766E;"><b>免疫阻断</b><small>Opdivo阻断癌微环境</small></a>
+      <a class="matrix-chip field-public" href="specials.html#hiv" style="--tag-color: #0F766E;"><b>HIV预防</b><small>CD4+被动阻断机制</small></a>
+      <a class="matrix-chip field-public" href="specials.html#covid" style="--tag-color: #0F766E;"><b>新冠病毒</b><small>急性合胞大炎症反应</small></a>
+    </div>
 
     <div class="matrix-rowhead" role="rowheader">黑暗警示</div>
+    <a class="matrix-chip field-microbiome" href="spin-off-bacteria-neo.html" style="--tag-color: #4D7C0F;"><b>细菌Neo</b><small>Neo生活习惯微生态调控</small></a>
     <span class="matrix-empty">—</span>
-    <span class="matrix-empty">—</span>
-    <div class="matrix-stack"><a class="matrix-chip field-cancer" href="spin-offs-risk-medicine.html#black"><b>BLACK</b><small>不健康成人身体</small></a><a class="matrix-chip field-pathogen" href="spin-offs-risk-medicine.html#illegal"><b>ILLEGAL</b><small>违法药物与暴力风险</small></a></div>
-    <a class="matrix-chip field-medicine" href="spin-offs-risk-medicine.html#black"><b>戒烟 / 洗胃 / 手术</b><small>跳到 BLACK 干预主题</small></a>
+    <div class="matrix-stack">
+      <a class="matrix-chip field-cancer" href="black-vol-01.html" style="--tag-color: #B91C1C;"><b>BLACK 1-8卷</b><small>高危慢性病与系统坏死</small></a>
+      <a class="matrix-chip field-pathogen" href="illegal-vol-01-02.html" style="--tag-color: #881337;"><b>ILLEGAL 1-4卷</b><small>非法毒物成瘾与暴力创伤</small></a>
+    </div>
+    <a class="matrix-chip field-medicine" href="black-vol-05.html" style="--tag-color: #B91C1C;"><b>药酒同服/洗胃</b><small>延髓中枢抑制与急性自溶</small></a>
   </div>
 </section>
 
 <section class="bench-section reading-map">
   <h2>推荐阅读路径</h2>
   <ol>
-    <li><strong>只想补免疫基础：</strong>第1卷 → 第3卷 → 第5卷第21–25话。</li>
-    <li><strong>想看临床与公共卫生：</strong>第4卷失血休克 → 第6卷左移/iPS/新冠 → 特别宣传篇。</li>
-    <li><strong>想扩展身体语境：</strong>BLACK（成人不健康）/ LADY（女性身体）/ BABY（新生儿）/ 药（药理）。</li>
-    <li><strong>想做课堂展示：</strong>使用本页ECharts领域图、各卷Mermaid流程图、术语表和参考页。</li>
+    <li><strong>只想补免疫基础：</strong>从 <a href="vol-01-basic-defense.html">第1卷（屏障与自然免疫）</a> → <a href="vol-03-adaptive-immunity.html">第3卷（获得性免疫与T细胞）</a> → <a href="vol-05-microbiome-cancer.html#ch-21">第5卷第21–25话（肠道菌群与癌细胞）</a>。或选择外传 <a href="white-vol-01-02.html">《WHITE》</a>（好中球视点）或 <a href="spin-off-friends.html">《想交朋友》</a>（杀手T视点）联读。</li>
+    <li><strong>想看临床与公共卫生：</strong>从 <a href="vol-04-barrier-circulation.html">第4卷（大出血休克复苏）</a> → <a href="vol-06-modern-medicine.html">第6卷（白细胞左移、iPS细胞与新冠）</a> → <a href="specials.html">specials 特别宣传篇</a>。或者选择 <a href="spin-off-medicine.html">《工作细胞 药》</a> 学习药物体内ADME通路。</li>
+    <li><strong>想扩展身体语境：</strong><a href="black-vol-01.html">BLACK</a>（高危成人身体）/ <a href="lady-vol-01.html">LADY</a>（女性内分泌及生殖周期）/ <a href="baby-vol-01.html">BABY</a>（新生儿极速心肺转换）/ <a href="spin-off-cat.html">猫</a>（比较兽医学与物种解毒障碍）。</li>
+    <li><strong>想做课堂展示：</strong>直接交互参考本页的 <a href="#domainChart">ECharts 领域分布雷达图</a>、下方 <a href="#spin-off-matrix">外传身体环境与生理机制大矩阵</a>，并跳转学习 <a href="glossary.html">中英日细胞医学术语表</a>、<a href="guidebooks.html">中学生物教材课标大纲映射</a> 及 <a href="references.html#outline-references-html-2">中高考大纲考点自检测验题库</a>。</li>
   </ol>
 </section>
 <section class="bench-section warning-panel">
@@ -153,11 +548,12 @@
   <p>《工作细胞》的强项是用拟人化降低理解门槛；弱点是为了叙事会压缩时间、简化细胞数量、突出“战斗”。本手册会尽量标出易误解点：不要把漫画情节当诊疗建议，不要自行用药，不要将“免疫力越强越好”作为健康目标。</p>
 </section>
 
-    </main>
-  </div>
-  <footer class="lab-footer">
+    <footer class="lab-footer">
     <p>非官方学习手册。内容为作品知识点整理与科普延伸，不替代医生诊断、治疗或公共卫生建议。作品版权归原作者与出版社所有。</p>
   </footer>
+</main>
+  </div>
+  
   <script src="_shared/script.js"></script>
 </body>
 </html>
