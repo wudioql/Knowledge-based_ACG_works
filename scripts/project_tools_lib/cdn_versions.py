@@ -82,7 +82,11 @@ def _fetch_npm_latest(package: str) -> str | None:
 # ---------------------------------------------------------------------------
 
 def scan_cdn_references(root: Path) -> list[dict]:
-    """扫描仓库中所有 HTML 文件，返回 CDN 引用记录。
+    """扫描仓库中所有 HTML 和 JS 文件，返回 CDN 引用记录。
+
+    扫描范围包括：
+    - doc/**/*.html — 当前 CDN 引用的主要载体（<script src> 和 ES Module import）
+    - doc/**/*.js — 支持在 _shared/script.js 等文件中通过动态 import 引入外部库
 
     每条记录格式：
     {
@@ -94,10 +98,12 @@ def scan_cdn_references(root: Path) -> list[dict]:
     }
     """
     results: list[dict] = []
-    html_files = sorted(root.rglob("*.html"))
+    target_files = sorted(
+        {p for ext in ("*.html", "*.js") for p in root.rglob(ext)}
+    )
     for lib_def in LIB_DEFINITIONS:
-        for html_file in html_files:
-            text = html_file.read_text(encoding="utf-8")
+        for target_file in target_files:
+            text = target_file.read_text(encoding="utf-8")
             for pattern in lib_def["patterns"]:
                 for m in pattern.finditer(text):
                     url = m.group(0)
@@ -106,7 +112,7 @@ def scan_cdn_references(root: Path) -> list[dict]:
                     results.append(
                         {
                             "lib": lib_def["name"],
-                            "file": str(html_file.relative_to(root)),
+                            "file": str(target_file.relative_to(root)),
                             "line": line_num,
                             "match": url,
                             "version": version,

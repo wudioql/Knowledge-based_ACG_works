@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人物与势力 | 风之谷知识手册</title>
+<meta name="description" content="《风之谷》原作漫画人物小传与势力关系图谱：娜乌西卡、库夏娜、犹巴、密拉尔帕、纳姆利斯、察鲁卡、奇克克、瑟尔穆、乌王等核心角色的完整轨迹，以及风之谷、多鲁美奇亚、土鬼诸侯国、玛尼族、森之人、驯虫师六方势力的关系图谱。">
+<link rel="stylesheet" href="_shared/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23E8E2C9'/><path d='M4 12c4-6 9-6 12-2s7 4 10-1' stroke='%23296B5E' stroke-width='2.6' fill='none' stroke-linecap='round'/><path d='M4 19c4-6 9-6 12-2s7 4 10-1' stroke='%23A9852E' stroke-width='2.6' fill='none' stroke-linecap='round' opacity='.75'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主内容</a>
+<header class="brand">
+  <div class="brand__inner">
+    <div class="brand__mark"><a href="index.html">风之谷<span class="pipe">·</span>腐海标本志</a></div>
+    <span class="brand__sub">CHARACTERS &amp; FACTIONS</span>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<div class="layout">
+  <button class="rail-toggle" aria-expanded="false">本页目录 <span>▾</span></button>
+  <aside class="rail" aria-label="本页目录与全站导航">
+    <div class="rail__cap">人物与势力卷宗</div>
+    <div class="rail__toc" data-toc-mount></div>
+    <div class="rail__nav" data-nav-mount data-active="characters"></div>
+  </aside>
+
+  <main class="folio" id="main-content" tabindex="-1">
+    <section class="spread" tabindex="0" role="group" aria-label="人物与势力 · 标题卡片">
+      <div class="spread__eyebrow">AUXILIARY VOLUME · CHARACTERS</div>
+      <div class="spread__vol">辅助卷宗</div>
+      <h1 class="spread__title">人物与势力</h1>
+      <p class="spread__sub">全7册核心角色的完整轨迹小传，以及六方势力的关系图谱</p>
+      <div class="spread__meta">
+        <span><b>覆盖范围</b>：跨越全7册的人物弧光，含正文标本卡中已提及但未展开的背景细节</span>
+      </div>
+    </section>
+
+    <h2 class="fol-head" tabindex="0" id="sec-01"><span class="ord">01</span>势力关系图谱</h2>
+    <p>
+      《风之谷》的世界由六方势力交织构成：风之谷及其所属的边境诸国联盟、宗主国多鲁美奇亚王国、
+      与其对立的土鬼诸侯国联合帝国（内部又分玛尼族等被压制的地方教派与掌权的僧会体系）、
+      游离于两大帝国之外的森之人与驯虫师。下图呈现这六方势力在全书中的力量消长与核心冲突线。
+    </p>
+
+    <div class="viz">
+      <div class="viz__scrollbox" tabindex="0" role="region" aria-label="六方势力关系图谱，可横向滚动查看完整图表">
+      <pre class="mermaid">
+graph TB
+  subgraph 边境诸国
+    FW["风之谷<br/>（族长基尔→娜乌西卡→特帕）"]
+    PJ["培吉特市<br/>（市长→阿斯贝鲁）"]
+  end
+  subgraph 多鲁美奇亚王国
+    VU["乌王"] --> P123["三皇子（长/次/三）"]
+    VU --> KU["库夏娜（第四皇女）<br/>→ 代王"]
+    KU --- KR["克罗托瓦（参谋）"]
+  end
+  subgraph 土鬼诸侯国联合帝国
+    MI["皇弟密拉尔帕<br/>（第二代神圣皇帝）"] --> NA["皇兄纳姆利斯<br/>（弑弟即位→死）"]
+    MI --- CH["察鲁卡（军司令官）"]
+    MZ["玛尼族僧正（已牺牲）"] -.压制.- MI
+    MZ --- GJ["桂嘉"]
+  end
+  YP["犹巴·米拉尔达<br/>（游走各方·终殉库夏娜）"]
+  FR["森之人瑟尔穆·瑟莱妮兄妹"]
+  IU["驯虫师部族"]
+  NX["娜乌西卡"]
+
+  FW -->|古老盟约·从军| VU
+  VU -->|发动侵略| MI
+  NX -.斡旋.- KU
+  NX -.感化.- CH
+  NX -.相遇.- FR
+  IU -.受雇双方.- VU
+  IU -.受雇双方.- MI
+  YP -->|以身相护| KU
+  MI -->|人工培养王虫| IU
+
+  style FW fill:#F1ECDA,stroke:#296B5E,color:#322D22
+  style PJ fill:#F1ECDA,stroke:#296B5E,color:#322D22
+  style VU fill:#F1ECDA,stroke:#3D5468,color:#322D22
+  style KU fill:#F1ECDA,stroke:#3D5468,color:#322D22
+  style MI fill:#F1ECDA,stroke:#5E3F61,color:#322D22
+  style NA fill:#F1ECDA,stroke:#8E3524,color:#322D22
+  style MZ fill:#F1ECDA,stroke:#5E3F61,color:#322D22
+  style YP fill:#F1ECDA,stroke:#A9852E,color:#322D22
+  style FR fill:#F1ECDA,stroke:#4F6B45,color:#322D22
+  style IU fill:#F1ECDA,stroke:#7C5A1C,color:#322D22
+  style NX fill:#F1ECDA,stroke:#296B5E,color:#322D22
+      </pre>
+      </div>
+      <p class="viz__cap"><b>图1</b> · 六方势力关系图谱：边境诸国、多鲁美奇亚王室、土鬼皇室与僧会，是贯穿全书的三条主轴权力链；犹巴、森之人、驯虫师则以"游走于体制之外"的姿态，成为串联各方、推动叙事的关键纽带。</p>
+    </div>
+
+    <h2 class="fol-head" tabindex="0" id="sec-02"><span class="ord">02</span>核心人物小传</h2>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：娜乌西卡（风之谷族长之女）">
+    <h3 class="fol-head">娜乌西卡（风之谷族长之女）</h3>
+        <p>
+      风之谷族长基尔的独女——基尔共有十一名子女，唯有她一人存活至成年。十六岁，通晓风向、
+      善使滑翔翼"莫维"，自幼在谷内地下密室用洁净水土培育腐海植物，由此发现"腐海本质是净化
+      系统"的真相（<a href="vol-01-valley-of-wind.html">第1册</a>）。因族长基尔卧病，代父从军加入多鲁美奇亚阵营，此后完整经历了
+      酸之湖畔的宫廷阴谋（<a href="vol-02-lake-of-acid.html">第2册</a>）、土鬼战线的宗教与政治漩涡（<a href="vol-03-dorok-war-dead.html">第3册</a>）、脱离战场独自追查
+      "大海啸"真相（<a href="vol-04-toward-catastrophe.html">第4册</a>）、王虫与变异毒菌的全面爆发（<a href="vol-05-great-insect-tide.html">第5册</a>）、被王虫吞入体内又苏醒（<a href="vol-06-blue-land.html">第6册</a>），
+      最终在<a href="vol-07-the-crypt.html">第7册</a>见证庭院与墓所的双重真相，拒绝旧文明"净化人类"的宏大计划，命巨神兵奥玛
+      摧毁墓所，以"无论多么痛苦，也要活下去"作结。全程与母亲的关系疏离（母亲因先后失去
+      十个孩子而对她保持情感距离），这份孤独感构成了她终生渴望"绊结"的心理底色。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：库夏娜（多鲁美奇亚第四皇女）">
+    <h3 class="fol-head">库夏娜（多鲁美奇亚第四皇女）</h3>
+        <p>
+      乌王第四女，异母兄有三人（长子次子刻意装愚以自保，三子野心勃勃）。自幼因是唯一
+      承袭先王正统血脉之人，屡遭王室政敌构陷谋害；一次未遂的毒杀中，母亲代她饮下毒酒，
+      虽保全性命却精神失常（背景完整交代于<a href="vol-04-toward-catastrophe.html">第4册</a>，深化于<a href="vol-05-great-insect-tide.html">第5册</a>）。这份深植的恨意支撑她
+      走过全部征战历程，直至<a href="vol-05-great-insect-tide.html">第5册</a>复仇对象（三皇兄之一）意外死于虫群，她反陷入自我认同的
+      崩塌与虚无；<a href="vol-06-blue-land.html">第6册</a>联合部众弑杀纳姆利斯，倒戈成功；<a href="vol-07-the-crypt.html">第7册</a>犹巴舍身相护，令她终于找回
+      活下去的意义。全系列终章，她婉拒乌王临终托付的王位，只愿以"代王"之名统领国家，
+      因"已经拥有了新的王"（暗指娜乌西卡）。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：犹巴·米拉尔达（腐海第一剑客）">
+    <h3 class="fol-head">犹巴·米拉尔达（腐海第一剑客）</h3>
+        <p>
+      风之谷族长基尔的旧友，娜乌西卡的剑术师父，一生致力于探寻腐海之谜、四处游历。<a href="vol-01-valley-of-wind.html">第1册</a>
+      作为"仲裁者"化解风之谷与多鲁美奇亚亲卫队的一触即发的决斗；此后独立行动，辗转卷入
+      驯虫师部落的王虫人工培养事件（<a href="vol-02-lake-of-acid.html">第2册</a>）、森之人的初次接触（<a href="vol-03-dorok-war-dead.html">第3册</a>）；<a href="vol-07-the-crypt.html">第7册</a>为掩护库夏娜
+      免遭土鬼战士行刺，以身挡刀、壮烈牺牲——这一牺牲最终感化了在场的复仇者，成为终结
+      多鲁美奇亚与土鬼世代仇恨循环的关键节点。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：乌王（多鲁美奇亚国王）">
+    <h3 class="fol-head">乌王（多鲁美奇亚国王）</h3>
+        <p>
+      库夏娜之父，多鲁美奇亚国王，性格残暴而工于权术，因猜忌库夏娜承袭先王正统血脉而
+      屡次意图除之，是驱动库夏娜半生复仇执念的直接源头。为攻取土鬼圣都修瓦"墓所"内保存的
+      旧文明技术，一手发动了侵略土鬼的多鲁美奇亚战役。<a href="vol-07-the-crypt.html">第7册</a>亲率大军攻入墓所，在见证
+      墓所之主的终极真相后，于最后一战身负重伤，弥留之际将王位托付给库夏娜。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：密拉尔帕（土鬼皇弟 · 第二代神圣皇帝）">
+    <h3 class="fol-head">密拉尔帕（土鬼皇弟 · 第二代神圣皇帝）</h3>
+        <p>
+      土鬼诸侯国联合帝国的实际统治者，持有念话、幽体离脱等超常之力，自幼目睹生父初代
+      神圣皇帝因肉体移植手术失败当面惨死，这份阴影使他终生拒绝以移植手术延续生命。
+      年轻时曾是心怀理想的仁君，统治二十年后逐渐对"愚民"心生绝望，转向恐怖统治，
+      并将娜乌西卡视为土着预言中"引虫灭国的灾星"而屡次意图除之。<a href="vol-05-great-insect-tide.html">第5册</a>病体油尽灯枯，
+      被兄长纳姆利斯弑杀夺权；其残存执念在<a href="vol-06-blue-land.html">第6册</a>随娜乌西卡深入"腐海尽头"、目睹世界
+      终将走向新生后，怨恨消融、含笑解脱。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：纳姆利斯（土鬼皇兄）">
+    <h3 class="fol-head">纳姆利斯（土鬼皇兄）</h3>
+        <p>
+      密拉尔帕之兄，因缺乏超常之力，长年屈居弟弟之下、任由弟弟独揽大权。<a href="vol-05-great-insect-tide.html">第5册</a>待密拉尔帕
+      病体衰竭之际，毫不犹豫地弑弟夺位，启用旧文明禁忌造物"席德拉"出征，企图挟持库夏娜
+      联姻、建立土鬼与多鲁美奇亚的二重帝国。<a href="vol-06-blue-land.html">第6册</a>被库夏娜趁其威慑力骤降之际联合部众
+      发动兵变、亲手弑杀，临终留下"任凭我做什么，到头来终究只是墓所之主安排好的结局"
+      的自嘲。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：察鲁卡（土鬼军司令官）">
+    <h3 class="fol-head">察鲁卡（土鬼军司令官）</h3>
+        <p>
+      出身平民武僧，由密拉尔帕一手栽培提拔至军司令官要职，对密拉尔帕忠心耿耿，却也秉持
+      "国土与人民优先"的良知底线。<a href="vol-04-toward-catastrophe.html">第4册</a>目睹变异毒菌培养装置的危险性后深感忧虑，最终
+      与娜乌西卡联手捣毁培养装置，甚至不惜自毁殉职（被娜乌西卡拖走逃生）。此后逐渐成为
+      娜乌西卡的理解者与协作者，密拉尔帕与纳姆利斯相继死后，成为土鬼各方势力实质上的
+      调停人之一。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：三代统治者的"权力循环"：从初代神圣皇帝到墓所之主">
+    <h3 class="fol-head">三代统治者的"权力循环"：从初代神圣皇帝到墓所之主</h3>
+        <p>
+      土鬼皇室的权力更迭并非孤立的宫廷阴谋，而是一条横跨约两百年、反复重演的堕落轨迹。
+      约两百年前，一位怀抱"拯救人类"理想的少年偶然造访"庭院"，得知旧文明留存的知识后，
+      带着数只旧文明造物"席德拉"出走，推翻了当时暴虐的库尔巴尔卡王朝，自立为初代神圣皇帝——
+      他起初推行仁政，却在统治约二十年后，逐渐对无法被"拯救"的"愚民"心生绝望，转而
+      通过肉体移植追求长生不老，最终因移植手术失败、当着幼子密拉尔帕的面惨死于自身
+      躯体的崩解。密拉尔帕目睹这一幕的心理创伤，正是他此后终生拒绝以移植延命、却在
+      统治多年后同样滑向恐怖统治的直接根源（详见上文小传）；而密拉尔帕之兄纳姆利斯，
+      则以更直接的暴力手段——弑弟夺位——延续了这条"以拯救为名、终至戕害"的循环，
+      直至<a href="vol-07-the-crypt.html#sec-04">第7册"庭院真相"</a>一节，娜乌西卡在
+      "庭院"亲眼见证了这条轨迹的起点：两百年前那位怀抱理想造访庭院的少年，与她此刻
+      正要推翻的暴君政权，本是同一场悲剧的一体两面。这一"权力循环"最终在<a
+      href="vol-07-the-crypt.html#sec-06">第7册"墓所的主"</a>一节抵达其思想根源——
+      墓所之主"重塑新人类"的宏大计划，与初代神圣皇帝、密拉尔帕、纳姆利斯三代统治者的
+      个人堕落轨迹，本质上是同一种逻辑在不同尺度上的重复：任何一套"以宏大理想之名、
+      要求当下的具体生命做出牺牲"的方案，无论出发点多么真诚，最终都难免走向对生命本身
+      的漠视与工具化。娜乌西卡拒绝墓所之主的抉择，正是对这条延续两百年的循环第一次
+      真正意义上的打破。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：奇克克（念力少年 · 库尔巴尔卡王族末裔）">
+    <h3 class="fol-head">奇克克（念力少年 · 库尔巴尔卡王族末裔）</h3>
+        <p>
+      <a href="vol-04-toward-catastrophe.html">第4册</a>于泉畔绿洲初遇娜乌西卡，具有能同时向大量人群传递心象的强大念力天赋。身世
+      成谜，直至后续情节揭示他是被神圣皇帝所灭的土着土王家族"库尔巴尔卡"末裔。<a href="vol-05-great-insect-tide.html">第5册</a>
+      以近乎宗教预言的口吻指引民众提前避难高地，侥幸躲过大海啸的正面冲击；此后长期
+      追随娜乌西卡左右，充当她与土鬼民众沟通的"扩音器"。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：特帕（风之谷见习风使少女）">
+    <h3 class="fol-head">特帕（风之谷见习风使少女）</h3>
+        <p>
+      风之谷谷内一位见习风使少女，<a href="vol-06-blue-land.html">第6册</a>娜乌西卡远征在外、生死未卜的
+      漫长时日里，与其他谷民一同承担起谷内日常事务；一次驯虫训练中偶遇虫群突袭，她凭借
+      娜乌西卡平日传授的辨风之术死里逃生、全身而退，这份临危不乱的表现让谷民们看在眼里，
+      开始私下议论"或许她就是娜乌西卡的接班人"。族长之位历来系于"辨认风向、驾驭莫维"
+      这份被称为"风之子"的天赋，特帕的出现意味着风之谷即便在缺少娜乌西卡坐镇的情况下，
+      也已具备将这份天赋与治理经验传续下去的现实基础——这与<a
+      href="vol-06-blue-land.html#sec-04">第6册"风之谷接纳土鬼难民"</a>一节中谷民自发、
+      有序完成难民安置的表现相互印证：风之谷的韧性从未真正系于某一位英雄人物一人之身，
+      而是早已内化为一整套可以被下一代继承的集体智慧与行事方式。
+    </p>
+    </div>
+
+    <div class="term-entry" tabindex="0" role="group" aria-label="词条：森之人瑟尔穆与瑟莱妮兄妹">
+    <h3 class="fol-head">森之人瑟尔穆与瑟莱妮兄妹</h3>
+        <p>
+      腐海深处一支彻底放弃"文明惯性"（用火、开采、征服自然）的隐秘族群，<a href="vol-03-dorok-war-dead.html">第3册</a>首次现身
+      救助遇险的犹巴一行人。瑟尔穆持有能感知腐海全貌与虫类心境的特殊能力，多次在娜乌西卡
+      陷入精神危机时给予关键指引（如<a href="vol-06-blue-land.html">第6册</a>引导她走出王虫心灵深处的绝境）；其妹瑟莱妮
+      则在<a href="vol-05-great-insect-tide.html">第5册</a>向娜乌西卡传授了防御新型瘴气的面具技艺，是森之人"以生态共同体身份行事、
+      不设族群壁垒"这一价值取向的两个具体化身。
+    </p>
+    </div>
+
+    <h2 class="fol-head" tabindex="0" id="sec-03"><span class="ord">03</span>边缘群体：驯虫师</h2>
+    <p>
+      驯虫师是常年生活在腐海深处、靠驯养虫类谋生的族群，因终年不能摘除面罩、
+      浑身沾染腐海气味，在整个社会里饱受歧视排斥（<a href="vol-01-valley-of-wind.html">第1册</a>）。他们的处境复杂多面：受雇于
+      多鲁美奇亚军方搜寻秘石下落（<a href="vol-01-valley-of-wind.html">第1册</a>），也受雇于土鬼诸侯国从事王虫的人工培养（<a href="vol-02-lake-of-acid.html">第2册</a>），
+      是被两大帝国同时利用、又被两头歧视的边缘群体。然而正是这个饱受偏见的族群，
+      在<a href="vol-07-the-crypt.html">第7册</a>娜乌西卡即将奔赴修瓦墓所、生死难料之际，亲手结束了赖以谋生的蜗牛的生命、
+      抛弃全部财物，只为轻装追随她走到最后——这份被长期偏见所遮蔽的忠诚与勇气，
+      是全书对"边缘群体的道德分量"最深刻的一次正面书写。
+    </p>
+
+
+    <div class="pullquote" tabindex="0" role="blockquote">
+      "我已经拥有了新的王。"
+      <cite>—— 库夏娜辞让王位时的答语，第7册</cite>
+    </div>
+
+    <nav class="folio-nav" aria-label="上下页翻页导航">
+      <a href="index.html" class="prev"><span class="nav-dir">◁ 返回</span><span class="nav-title">手册主页</span></a>
+      <a href="glossary.html" class="next"><span class="nav-dir">下一页 ▷</span><span class="nav-title">术语词典</span></a>
+    </nav>
+  </main>
+</div>
+
+<button class="to-top" aria-label="返回顶部">↑</button>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <p><b>关于本页：</b>内容为非官方整理，供学习与交流使用；《风之谷》原作漫画版权归宫崎骏、德间书店等相关权利方所有。史实与学术表述来源方向详见<a href="references.html">参考资料</a>页。</p>
+  </div>
+</footer>
+
+<script src="_shared/script.js"></script>
+</body>
+</html>

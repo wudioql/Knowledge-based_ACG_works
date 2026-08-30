@@ -1,38 +1,39 @@
 {
-  "totalHandbooks": 5,
-  "totalPages": 63,
+  "totalHandbooks": 6,
+  "totalPages": 113,
   "totalDomains": 6,
-  "totalContentLikePages": 41,
+  "totalContentLikePages": 90,
   "totalSupportPages": 17,
   "uncategorizedHandbooks": 0,
   "fallbackMediumHandbooks": 0,
   "domainCounts": {
     "formal": 0,
-    "natural": 3,
-    "social": 1,
-    "humanities": 1,
-    "applied": 4,
+    "natural": 5,
+    "social": 3,
+    "humanities": 2,
+    "applied": 5,
     "other": 0
   },
   "domainPageCounts": {
     "formal": 0,
-    "natural": 40,
-    "social": 12,
-    "humanities": 12,
-    "applied": 51,
+    "natural": 101,
+    "social": 43,
+    "humanities": 35,
+    "applied": 101,
     "other": 0
   },
   "mediumCounts": {
-    "manga": 5,
-    "anime": 5,
+    "manga": 6,
+    "anime": 6,
     "novel": 1
   },
   "registeredFolders": [
     "cells-at-work",
     "moyashimon",
+    "shokugeki-no-soma",
     "planet-es",
-    "maoyuu",
-    "shokugeki-no-soma"
+    "nausicaa",
+    "maoyuu"
   ],
   "handbooks": [
     {
@@ -47,9 +48,9 @@
         "manga",
         "anime"
       ],
-      "pageCount": 15,
-      "contentLikePages": 6,
-      "supportPages": 8
+      "pageCount": 42,
+      "contentLikePages": 37,
+      "supportPages": 4
     },
     {
       "folder": "moyashimon",
@@ -68,8 +69,8 @@
       "supportPages": 3
     },
     {
-      "folder": "planet-es",
-      "title": "星空清理者",
+      "folder": "shokugeki-no-soma",
+      "title": "食戟之灵",
       "domain": "natural",
       "domains": [
         "natural",
@@ -79,9 +80,44 @@
         "manga",
         "anime"
       ],
+      "pageCount": 11,
+      "contentLikePages": 10,
+      "supportPages": 0
+    },
+    {
+      "folder": "planet-es",
+      "title": "星空清理者",
+      "domain": "natural",
+      "domains": [
+        "natural",
+        "applied",
+        "social"
+      ],
+      "medium": [
+        "manga",
+        "anime"
+      ],
       "pageCount": 8,
       "contentLikePages": 4,
       "supportPages": 3
+    },
+    {
+      "folder": "nausicaa",
+      "title": "风之谷",
+      "domain": "natural",
+      "domains": [
+        "natural",
+        "social",
+        "humanities",
+        "applied"
+      ],
+      "medium": [
+        "manga",
+        "anime"
+      ],
+      "pageCount": 23,
+      "contentLikePages": 18,
+      "supportPages": 4
     },
     {
       "folder": "maoyuu",
@@ -99,21 +135,6 @@
       "pageCount": 12,
       "contentLikePages": 8,
       "supportPages": 3
-    },
-    {
-      "folder": "shokugeki-no-soma",
-      "title": "食戟之灵",
-      "domain": "applied",
-      "domains": [
-        "applied"
-      ],
-      "medium": [
-        "manga",
-        "anime"
-      ],
-      "pageCount": 11,
-      "contentLikePages": 10,
-      "supportPages": 0
     }
   ]
 }
