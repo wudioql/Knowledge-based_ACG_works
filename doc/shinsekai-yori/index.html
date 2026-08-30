@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来自新世界 · 知识点手册</title>
+<meta name="description" content="《来自新世界》原作小说、前传《新世界零年》、漫画与动画的知识点手册：以原作情节对照现实科学原理与历史文化源流。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="来自新世界 · 知识点手册">
+<meta property="og:description" content="《来自新世界》原作小说、前传《新世界零年》、漫画与动画的知识点手册：以原作情节对照现实科学原理与历史文化源流。">
+<meta property="og:image" content="og-cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="来自新世界 · 知识点手册">
+<meta name="twitter:description" content="《来自新世界》原作小说、前传《新世界零年》、漫画与动画的知识点手册：以原作情节对照现实科学原理与历史文化源流。">
+<meta name="twitter:image" content="og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_shared/style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "来自新世界 · 知识点手册",
+  "alternateName": "SHIN SEKAI YORI — A CROSS-REFERENCE COMPENDIUM",
+  "description": "《来自新世界》原作小说、前传《新世界零年》、漫画与动画的知识点手册：以原作情节对照现实科学原理与历史文化源流。",
+  "inLanguage": "zh-CN",
+  "about": {
+    "@type": "Book",
+    "name": "新世界より",
+    "alternateName": "来自新世界",
+    "author": { "@type": "Person", "name": "贵志祐介" },
+    "bookFormat": "https://schema.org/Hardcover",
+    "genre": ["科幻小说", "反乌托邦"],
+    "inLanguage": "ja"
+  }
+}
+</script>
+<style>
+  /* index 页专属：结界纹样 hero 背景 */
+  .hero { overflow: visible; }
+  .shimenawa-deco {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  @media (max-width: 860px) { .shimenawa-deco { display: none; } }
+
+  .method-wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .method-wrap { grid-template-columns: 1fr; } }
+
+  .method-diagram {
+    background: var(--paper);
+    border-radius: var(--radius-outer);
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .method-text .m-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .method-text .m-step:last-child {
+    margin-bottom: 0;
+  }
+  .method-text .m-step .m-badge {
+    flex: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--rice);
+    background: var(--ink-night);
+  }
+  .method-text .m-step:nth-child(2) .m-badge { background: var(--moss); }
+  .method-text .m-step:nth-child(3) .m-badge { background: var(--jugen-orange); }
+  .method-text .m-step h4 { margin: 2px 0 4px; font-size: 15.5px; }
+  .method-text .m-step p { margin: 0; font-size: 13.6px; color: rgba(58,58,56,0.78); }
+
+  .timeline-wrap {
+    background: var(--paper);
+    border-radius: var(--radius-outer);
+    box-shadow: var(--shadow-card);
+    padding: 28px 24px;
+    overflow-x: auto;
+  }
+  .timeline-track {
+    position: relative;
+    min-width: 920px;
+    padding: 40px 20px 10px;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 20px; right: 20px; top: 60px;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--moss) 0 10px, transparent 10px 16px);
+    border-radius: 2px;
+  }
+  .timeline-nodes {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .t-node { width: 148px; text-align: center; }
+  .t-node .t-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--jugen-orange);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--jugen-orange);
+    margin: 52px auto 12px;
+    position: relative; z-index: 2;
+  }
+  .t-node.era-dark .t-dot { box-shadow: 0 0 0 2px var(--ember-red); background: var(--ember-red); }
+  .t-node.era-now .t-dot { box-shadow: 0 0 0 2px var(--moss); background: var(--moss); }
+  .t-node .t-year { font-family: var(--font-mono); font-size: 11px; color: var(--sumi); opacity: 0.6; }
+  .t-node .t-label { font-size: 13px; font-weight: 700; margin-top: 4px; }
+  .t-node .t-desc { font-size: 11.5px; color: rgba(58,58,56,0.65); margin-top: 4px; line-height: 1.5; }
+
+  .quicklink-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .quicklink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    background: var(--paper);
+    border-radius: var(--radius-inner);
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(19,31,43,0.08), 0 4px 12px rgba(19,31,43,0.08);
+    color: var(--sumi);
+    transition: transform 0.15s cubic-bezier(0.2,0,0,1), box-shadow 0.15s;
+  }
+  .quicklink:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .quicklink .ql-icon {
+    flex: none;
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(76,107,79,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .quicklink h4 { margin: 0 0 2px; font-size: 14.5px; }
+  .quicklink p { margin: 0; font-size: 12px; color: rgba(58,58,56,0.6); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><svg class="brand-glyph" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="#D97A3D" stroke-width="1.5" opacity="0.6"/><circle cx="16" cy="16" r="3.4" fill="#D97A3D"/></svg><span>来自新世界<small>KNOWLEDGE HANDBOOK</small></span></a>
+  </div>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+  <svg class="shimenawa-deco" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="90" stroke="#D97A3D" stroke-width="1" opacity="0.35" fill="none"/>
+    <circle cx="100" cy="100" r="70" stroke="#4C6B4F" stroke-width="1" opacity="0.35" fill="none" stroke-dasharray="4 6"/>
+    <g opacity="0.55">
+      <path d="M40 60 Q100 40 160 60" stroke="#E8DCC0" stroke-width="2" fill="none"/>
+      <path d="M50 60 L50 78 M70 62 L70 82 M90 63 L90 85 M110 63 L110 85 M130 62 L130 82 M150 60 L150 78" stroke="#D97A3D" stroke-width="1.5"/>
+    </g>
+  </svg>
+
+  <div class="hero-eyebrow"><span class="dot"></span>贵志祐介 · 千年后日本 · 咒力与结界</div>
+  <h1>来自新世界<br>知识点手册</h1>
+  <p class="hero-sub">SHIN SEKAI YORI — A CROSS-REFERENCE COMPENDIUM</p>
+  <p class="lede">以千年后的日本为舞台，一群持有"咒力"的少年少女在成长中逐步揭开文明崩溃与重建的真相。本手册从原作小说全六部及前传《新世界零年》出发，逐条建立<strong>「原作设定 ↔ 现实科学原理 ↔ 历史文化源流」</strong>的三方对照，帮助读者在阅读故事的同时，同步理解真社会性生物学、精神病理学、生物武器史、优生学争议与超心理学实验史等真实知识。</p>
+  <p class="hero-note">说明：本手册为非官方的学习笔记性质整理，仅用于知识科普与交流，故事情节与设定归原作者贵志祐介及相关版权方所有；科学与历史部分力求准确，但读者仍应以严肃学术资料为最终参考。</p>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num num">7</div><div class="stat-label">部/册 · 前传+六部</div></div>
+    <div class="stat-card"><div class="stat-num num">1000</div><div class="stat-label">年 · 故事时间跨度</div></div>
+    <div class="stat-card"><div class="stat-num num">12</div><div class="stat-label">篇 · 手册页面</div></div>
+    <div class="stat-card"><div class="stat-num num">8+</div><div class="stat-label">学科 · 知识领域</div></div>
+  </div>
+</div>
+</section>
+
+<main>
+
+  <!-- ============ 方法论 ============ -->
+  <section class="block" id="method" data-reveal-group="method">
+    <div class="section-head">
+      <span class="section-tag">§ 01 METHOD</span>
+      <h2>三方对照体系</h2>
+    </div>
+    <p class="section-desc">本手册不满足于罗列"设定小知识"，而是尝试用第一性原理拆解每一个虚构概念背后的现实逻辑——它可能是一条真实的生物学原理，也可能是一段被文学转译的历史创伤。全书统一采用如下对照结构：</p>
+
+    <div class="method-wrap">
+      <div class="method-diagram">
+        <svg viewBox="0 0 360 300" width="100%" style="max-width:380px" aria-label="三方对照关系图">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#666652"/>
+            </marker>
+          </defs>
+          <rect x="30" y="28" width="130" height="64" rx="16" fill="#1b2a3a"/>
+          <text x="95" y="54" text-anchor="middle" fill="#e8dcc0" font-size="13" font-family="Noto Sans SC, sans-serif" font-weight="700">原作情节</text>
+          <text x="95" y="72" text-anchor="middle" fill="#d97a3d" font-size="10" font-family="monospace">FICTION</text>
+
+          <rect x="200" y="28" width="130" height="64" rx="16" fill="#4c6b4f"/>
+          <text x="265" y="54" text-anchor="middle" fill="#f3ecd8" font-size="13" font-family="Noto Sans SC, sans-serif" font-weight="700">科学原理</text>
+          <text x="265" y="72" text-anchor="middle" fill="#e8dcc0" font-size="10" font-family="monospace">SCIENCE</text>
+
+          <rect x="115" y="208" width="130" height="64" rx="16" fill="#8c2f2f"/>
+          <text x="180" y="234" text-anchor="middle" fill="#f3ecd8" font-size="13" font-family="Noto Sans SC, sans-serif" font-weight="700">历史文化</text>
+          <text x="180" y="252" text-anchor="middle" fill="#e8dcc0" font-size="10" font-family="monospace">HISTORY</text>
+
+          <line x1="160" y1="60" x2="200" y2="60" stroke="#666652" stroke-width="1.6" marker-end="url(#arrow)"/>
+          <line x1="200" y1="68" x2="160" y2="68" stroke="#666652" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+          <line x1="120" y1="92" x2="165" y2="208" stroke="#666652" stroke-width="1.6" marker-end="url(#arrow)"/>
+          <line x1="160" y1="213" x2="115" y2="98" stroke="#666652" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+          <line x1="240" y1="92" x2="200" y2="208" stroke="#666652" stroke-width="1.6" marker-end="url(#arrow)"/>
+          <line x1="205" y1="213" x2="245" y2="98" stroke="#666652" stroke-width="1.6" marker-end="url(#arrow)"/>
+        </svg>
+      </div>
+      <div class="method-text">
+        <div class="m-step">
+          <div class="m-badge">1</div>
+          <div>
+            <h4>锚定原作情节</h4>
+            <p>精确到卷 / 章 / 场景，标注涉及人物与关键台词，避免笼统概括。</p>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-badge">2</div>
+          <div>
+            <h4>拆解科学原理</h4>
+            <p>用第一性原理追问设定的底层逻辑，区分"作品的虚构假设"与"现实学术界已证实的结论"。</p>
+          </div>
+        </div>
+        <div class="m-step">
+          <div class="m-badge">3</div>
+          <div>
+            <h4>回溯历史文化</h4>
+            <p>寻找现实世界中可对应的历史事件、文化源流或伦理争议，让虚构故事成为理解真实世界的入口。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 时间线总览 ============ -->
+  <section class="block" id="timeline" data-reveal-group="timeline">
+    <div class="section-head">
+      <span class="section-tag">§ 02 TIMELINE</span>
+      <h2>叙事时间线总览</h2>
+    </div>
+    <p class="section-desc">故事内部横跨约一千年：前传描绘咒力初现与文明崩溃的"黎明期"，正传六部则是早季手记中12 岁、14 岁、26 岁三个人生阶段所对应的六个篇章。下图按虚构纪年梳理整体脉络。</p>
+    <div class="timeline-wrap">
+      <div class="timeline-track">
+        <div class="timeline-line"></div>
+        <div class="timeline-nodes">
+          <div class="t-node era-dark">
+            <div class="t-year">现实 2011 年起</div>
+            <div class="t-dot"></div>
+            <div class="t-label">前传·新世界零年</div>
+            <div class="t-desc">咒力于世界各地被科学证实，"魔王子"等觉醒儿童引发社会失序</div>
+          </div>
+          <div class="t-node era-dark">
+            <div class="t-year">约 +500 年</div>
+            <div class="t-dot"></div>
+            <div class="t-label">暗黑时代</div>
+            <div class="t-desc">奴隶王朝 / 狩猎民 / 掠夺者 / 科学家四大集团分化与自相残杀</div>
+          </div>
+          <div class="t-node era-now">
+            <div class="t-year">+1000 年 · 12 岁</div>
+            <div class="t-dot"></div>
+            <div class="t-label">一 · 若叶时节</div>
+            <div class="t-desc">咒力初显，禁忌知识浮现，"图书馆机器人"揭开黑历史</div>
+          </div>
+          <div class="t-node era-now">
+            <div class="t-year">+1000 年 · 12 岁</div>
+            <div class="t-dot"></div>
+            <div class="t-label">二 · 夏闇</div>
+            <div class="t-desc">化鼠巢穴历险，真社会性生物社会的初次直面</div>
+          </div>
+          <div class="t-node era-now">
+            <div class="t-year">+1000 年 · 14 岁</div>
+            <div class="t-dot"></div>
+            <div class="t-label">三 · 深秋</div>
+            <div class="t-desc">业魔诞生，惊恐失控的神经科学隐喻</div>
+          </div>
+          <div class="t-node era-now">
+            <div class="t-year">+1000 年 · 14 岁</div>
+            <div class="t-dot"></div>
+            <div class="t-label">四 · 冬之远雷</div>
+            <div class="t-desc">社会筛选机制浮出水面，逃亡与化鼠势力扩张</div>
+          </div>
+          <div class="t-node era-dark">
+            <div class="t-year">+1000 年 · 26 岁</div>
+            <div class="t-dot"></div>
+            <div class="t-label">五 · 劫火</div>
+            <div class="t-desc">化鼠叛乱爆发，生物武器与攻击抑制的伦理困境</div>
+          </div>
+          <div class="t-node era-dark">
+            <div class="t-year">+1000 年 · 26 岁</div>
+            <div class="t-dot"></div>
+            <div class="t-label">六 · 暗夜燃烧的篝火</div>
+            <div class="t-desc">废墟东京终局对决，文明真相的最终闭环</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 章节导航 ============ -->
+  <section class="block" id="parts" data-reveal-group="parts">
+    <div class="section-head">
+      <span class="section-tag">§ 03 CONTENTS</span>
+      <h2>分部知识点手册</h2>
+    </div>
+    <p class="section-desc">按小说前传与正传六部拆分，每一部内均以三方对照卡片深入具体知识点。</p>
+    <div class="part-grid">
+      <a class="part-card" href="part-01-young-leaves.html"><div class="p-num">PART 01</div><h3>若叶时节</h3><div class="p-jp-title">若葉の季節</div><p class="p-desc">神栖66町的社会结构、咒力初显、图书馆机器人揭示的禁忌历史。</p><div class="p-tags"><span class="pill tag-science">神经科学</span><span class="pill tag-culture">信息管制史</span></div></a>
+      <a class="part-card" href="part-02-summer-dark.html"><div class="p-num">PART 02</div><h3>夏闇</h3><div class="p-jp-title">夏闇</div><p class="p-desc">化鼠巢穴遇险，真社会性生物社会与蜂类隐喻的初步展开。</p><div class="p-tags"><span class="pill tag-science">真社会性生物学</span></div></a>
+      <a class="part-card" href="part-03-deep-autumn.html"><div class="p-num">PART 03</div><h3>深秋</h3><div class="p-jp-title">深秋</div><p class="p-desc">业魔诞生与瞬之死，惊恐障碍与失控心理机制的文学转译。</p><div class="p-tags"><span class="pill tag-danger">精神病理学</span></div></a>
+      <a class="part-card" href="part-04-winter-thunder.html"><div class="p-num">PART 04</div><h3>冬之远雷</h3><div class="p-jp-title">冬の遠雷</div><p class="p-desc">伦理委员会的社会筛选机制，逃亡叙事与化鼠势力格局变化。</p><div class="p-tags"><span class="pill tag-culture">优生学史</span></div></a>
+      <a class="part-card" href="part-05-conflagration.html"><div class="p-num">PART 05</div><h3>劫火</h3><div class="p-jp-title">劫火</div><p class="p-desc">化鼠全面叛乱，生物武器"赛科巴斯特"与攻击抑制的伦理极限。</p><div class="p-tags"><span class="pill tag-danger">生物武器史</span></div></a>
+      <a class="part-card" href="part-06-bonfire-in-darkness.html"><div class="p-num">PART 06</div><h3>暗夜燃烧的篝火</h3><div class="p-jp-title">闇に燃えし篝火は</div><p class="p-desc">废墟东京的终局对决，化鼠真相大白与文明重建的哲学收束。</p><div class="p-tags"><span class="pill tag-culture">基因伦理学</span></div></a>
+      <a class="part-card" href="prequel-zero-year.html"><div class="p-num">PREQUEL · 前传</div><h3>新世界零年</h3><div class="p-jp-title">新世界ゼロ年</div><p class="p-desc">咒力被科学证实的黎明期，社会失序与"暗黑时代"的开端。</p><div class="p-tags"><span class="pill">超心理学史</span><span class="pill">社会失序</span></div></a>
+    </div>
+  </section>
+
+  <!-- ============ 学科分布图表 ============ -->
+  <section class="block" id="domains" data-reveal-group="domains">
+    <div class="section-head">
+      <span class="section-tag">§ 04 DOMAINS</span>
+      <h2>知识领域分布地图</h2>
+    </div>
+    <p class="section-desc">本手册所涉及的现实知识领域大致可归纳为以下类别（相对占比基于各部知识点密度的整体估算，用于呈现手册的学科重心，而非精确统计）。</p>
+    <div class="chart-frame">
+      <div class="chart-title" id="domain-chart-title">DOMAIN DISTRIBUTION · 学科相对权重</div>
+      <div id="domain-chart" class="chart-canvas" role="img" aria-labelledby="domain-chart-title" aria-describedby="domain-chart-desc"></div>
+      <p id="domain-chart-desc" class="sr-only">
+        环形图：本手册涉及的现实知识领域相对占比，由高到低依次为——
+        生物学与真社会性理论 22%、神经与精神病理学 16%、
+        物理学与超心理学史 14%、社会学与政治哲学 14%、
+        历史学与文明兴衰 12%、伦理学与生命伦理 10%、
+        军事与生物武器史 7%、音乐与文化源流 5%。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 辅助页快捷入口 ============ -->
+  <section class="block" id="companions" data-reveal-group="companions">
+    <div class="section-head">
+      <span class="section-tag">§ 05 COMPANION</span>
+      <h2>辅助阅读页</h2>
+    </div>
+    <div class="quicklink-grid">
+      <a class="quicklink" href="characters.html"><div class="ql-icon">👤</div><div><h4>人物图鉴</h4><p>主要人物与化鼠阵营设定解析</p></div></a>
+      <a class="quicklink" href="worldbuilding-glossary.html"><div class="ql-icon">📖</div><div><h4>世界观术语全解</h4><p>咒力体系、地理与社会制度详解</p></div></a>
+      <a class="quicklink" href="adaptations-compare.html"><div class="ql-icon">🎬</div><div><h4>改编对照</h4><p>小说 · 漫画 · 动画的叙事差异</p></div></a>
+      <a class="quicklink" href="references.html"><div class="ql-icon">📚</div><div><h4>参考文献</h4><p>延伸阅读与学术资料索引</p></div></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer"></footer>
+
+<button class="back-to-top" aria-label="返回顶部">↑</button>
+
+<script src="_shared/script.js"></script>
+<script>
+  var domainChart = echarts.init(document.getElementById('domain-chart'));
+  var domainOption = {
+    tooltip: { trigger: 'item' },
+    legend: {
+      bottom: 0,
+      textStyle: { color: '#3a3a38', fontFamily: 'Noto Sans SC' },
+      itemWidth: 12, itemHeight: 12
+    },
+    color: ['#4c6b4f', '#d97a3d', '#8c2f2f', '#1b2a3a', '#8a9a6f', '#c99a52', '#6b4226', '#557a99'],
+    series: [{
+      name: '知识领域',
+      type: 'pie',
+      radius: ['38%', '68%'],
+      center: ['50%', '44%'],
+      itemStyle: { borderRadius: 8, borderColor: '#f3ecd8', borderWidth: 3 },
+      label: { color: '#3a3a38', fontFamily: 'Noto Sans SC', fontSize: 12 },
+      data: [
+        { value: 22, name: '生物学 / 真社会性理论' },
+        { value: 16, name: '神经与精神病理学' },
+        { value: 14, name: '物理学 / 超心理学史' },
+        { value: 14, name: '社会学 / 政治哲学' },
+        { value: 12, name: '历史学 / 文明兴衰' },
+        { value: 10, name: '伦理学 / 生命伦理' },
+        { value: 7,  name: '军事 / 生物武器史' },
+        { value: 5,  name: '音乐与文化源流' }
+      ]
+    }]
+  };
+  domainChart.setOption(domainOption);
+  window.addEventListener('resize', function () { domainChart.resize(); });
+</script>
+</body>
+</html>

@@ -1,31 +1,31 @@
 {
-  "totalHandbooks": 6,
-  "totalPages": 113,
+  "totalHandbooks": 7,
+  "totalPages": 125,
   "totalDomains": 6,
-  "totalContentLikePages": 90,
-  "totalSupportPages": 17,
+  "totalContentLikePages": 99,
+  "totalSupportPages": 19,
   "uncategorizedHandbooks": 0,
   "fallbackMediumHandbooks": 0,
   "domainCounts": {
     "formal": 0,
-    "natural": 5,
-    "social": 3,
-    "humanities": 2,
+    "natural": 6,
+    "social": 4,
+    "humanities": 3,
     "applied": 5,
     "other": 0
   },
   "domainPageCounts": {
     "formal": 0,
-    "natural": 101,
-    "social": 43,
-    "humanities": 35,
+    "natural": 113,
+    "social": 55,
+    "humanities": 47,
     "applied": 101,
     "other": 0
   },
   "mediumCounts": {
-    "manga": 6,
-    "anime": 6,
-    "novel": 1
+    "manga": 7,
+    "anime": 7,
+    "novel": 2
   },
   "registeredFolders": [
     "cells-at-work",
@@ -33,6 +33,7 @@
     "shokugeki-no-soma",
     "planet-es",
     "nausicaa",
+    "shinsekai-yori",
     "maoyuu"
   ],
   "handbooks": [
@@ -118,6 +119,24 @@
       "pageCount": 23,
       "contentLikePages": 18,
       "supportPages": 4
+    },
+    {
+      "folder": "shinsekai-yori",
+      "title": "来自新世界",
+      "domain": "natural",
+      "domains": [
+        "natural",
+        "social",
+        "humanities"
+      ],
+      "medium": [
+        "novel",
+        "manga",
+        "anime"
+      ],
+      "pageCount": 12,
+      "contentLikePages": 9,
+      "supportPages": 2
     },
     {
       "folder": "maoyuu",
