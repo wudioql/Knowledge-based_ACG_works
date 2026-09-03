@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>术语表 · 手册标题</title>
+<link rel="stylesheet" href="_shared/style.css">
+<script defer src="_shared/script.js"></script>
+</head>
+<body data-nav="left" data-outline="sticky">
+    <!-- 目录方位与大纲形态：改这两个属性即可换视图，不必重写结构。
+         可选 data-nav=left|right|top|inline、data-outline=sticky|static|scroll|details|drawer（见 _shared/style.css 顶部注释） -->
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="site-head">
+  <p class="site-kicker">ACGN 知识手册</p>
+  <p class="site-title">作品名</p>
+</header>
+
+<nav class="site-nav" aria-label="手册主导航">
+  <ul>
+    <li><a href="index.html">总览</a></li>
+    <li><a href="chapter-01.html">第一篇</a></li>
+    <li><a href="characters.html">人物志</a></li>
+    <li><a href="glossary.html" aria-current="page">术语表</a></li>
+    <li><a href="references.html">参考来源</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <h1>术语表</h1>
+  <p>每个术语有独立锚点，正文首次出现处回链到这里。</p>
+
+  <div class="filter-bar" role="group" aria-label="术语筛选">
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" class="filter" data-filter="science" aria-pressed="false">科学</button>
+    <button type="button" class="filter" data-filter="in-work" aria-pressed="false">作中设定</button>
+  </div>
+  <p class="filter-status" data-filter-status aria-live="polite">显示全部 1 条</p>
+
+  <section id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title">术语条目</h2>
+    <dl class="term-list">
+      <div class="term" id="tm-001" data-tags="science">
+        <dt>示例术语（原名）</dt>
+        <dd>解释。<span class="cred" data-cred="confirmed">确证</span> 出处：<a href="references.html#ref-s002">S-002</a></dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>数据截止：YYYY-MM-DD</p>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="回到本页顶部">↑</button>
+</body>
+</html>

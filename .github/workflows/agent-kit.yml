@@ -1,0 +1,46 @@
+name: Agent Kit self-check
+
+# 只盯 agent-kit/ 自己的改动：它是仓库内的独立工具链，不参与 Pages 部署，
+# 但它的文档与脚本常量必须互相对得上（漂移了检查就会给出过期结论）。
+
+on:
+  push:
+    paths:
+      - 'agent-kit/**'
+  pull_request:
+    paths:
+      - 'agent-kit/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-kit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # 只用标准库，ubuntu-latest 自带的 python3 足够；要固定版本就解开下面两行
+      # - name: Setup Python
+      #   uses: actions/setup-python@v6
+      #   with:
+      #     python-version: '3.12'
+
+      - name: Kit 文档 ↔ 脚本 一致性自检
+        run: python3 agent-kit/tools/check_doc_consistency.py
+
+      - name: 静态层脚本可运行性（对起步骨架跑一次，要求零 FAIL 零 WARN）
+        run: |
+          python3 -m py_compile agent-kit/acgn-handbook-builder-skill/scripts/check_*.py
+          python3 agent-kit/acgn-handbook-builder-skill/scripts/check_structure.py \
+            agent-kit/acgn-handbook-builder-skill/assets/scaffold
+          python3 agent-kit/acgn-handbook-builder-skill/scripts/check_links.py \
+            agent-kit/acgn-handbook-builder-skill/assets/scaffold
+          python3 agent-kit/acgn-handbook-builder-skill/scripts/check_float_zone.py \
+            agent-kit/acgn-handbook-builder-skill/assets/scaffold

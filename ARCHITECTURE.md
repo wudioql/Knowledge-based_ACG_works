@@ -30,6 +30,10 @@
 │       ├── index.html              # 对应手册主页
 │       ├── ...其他页面...
 │       └── _shared/                # 该手册自己的样式 / 脚本
+├── agent-kit/                      # Agent 侧手册构建工具链（不参与部署，项目工具不改写它）
+│   ├── 01 / 02 / 03 / 04 四份根文档  # 委托模板、规则、经验清单、取舍与验证记录
+│   ├── acgn-handbook-builder-skill/  # 可独立安装的 skill：脚本 + 起步骨架 + 工作台模板
+│   └── tools/check_doc_consistency.py  # kit 文档与脚本常量的漂移自检
 ├── scripts/
 │   ├── project_tools.py            # 项目级统一工具入口
 │   └── project_tools_lib/          # 内部按职责拆分的实现模块
@@ -194,6 +198,18 @@ python scripts/project_tools.py update-cdn-versions --dry-run
 - 查询最新版本后替换仓库中所有匹配的 CDN 引用
 - 支持 `--dry-run` 预览模式（只打印变更，不写入文件）
 - 替换后输出变更摘要
+### 与 Agent 侧工具链（`agent-kit/`）的关系
+`agent-kit/` 不是第 8 个子命令，它是一套**面向「写手册」这件事**的规则与工具：规则文件 + 可独立安装的 skill + 六个检查脚本。它与项目工具的关系是并列而非嵌套。
+
+| | 判什么 | 写什么 | 依赖 |
+|---|---|---|---|
+| `project_tools.py` | 仓库级一致性：注册表、首页生成、返回按钮注入、本地链接、CDN 版本 | `index.html`、`_data/project-metrics.json`、`doc/**/*.html` 的按钮标签 | 标准库 |
+| `agent-kit/` 的六个脚本 | 单本手册的内部质量：结构、编号、链接、索引覆盖、右下角保留区、渲染态版式比对、真实浏览器运行时项 | 只写报告，默认落 `.agent-audits/`（在站点仓库里会自动避开 `doc/`） | 前四个只需 Python 3 标准库；后两个要 node + playwright，缺则记 SKIP |
+
+三条边界：
+- 两套工具互不调用：`agent-kit` 不改 `doc/` 下任何页面，项目工具也不读 `agent-kit/`
+- `agent-kit` 的运行产物固定落仓库根 `.agent-audits/`（已在 `.gitignore` 内），不会在 `doc/` 下凭空长出一个被注册表当成手册的目录
+- `agent-kit/` 内有 `.html` 与 `.css`，但都在 `agent-kit/acgn-handbook-builder-skill/assets/scaffold/` 下，`inject-home-buttons` 只作用于 `doc/**/*.html`，因此不会被注入按钮；`check-cdn-versions` 的扫描也命不中它们（骨架不引用任何 CDN 库）。新增 `agent-kit/` 内容时请保持这条约定
 ---
 ## 6. 新增手册接入模型
 当前系统目标是：

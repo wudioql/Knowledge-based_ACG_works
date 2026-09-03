@@ -1,30 +1,30 @@
 {
-  "totalHandbooks": 7,
-  "totalPages": 125,
+  "totalHandbooks": 8,
+  "totalPages": 137,
   "totalDomains": 6,
-  "totalContentLikePages": 99,
-  "totalSupportPages": 19,
+  "totalContentLikePages": 106,
+  "totalSupportPages": 23,
   "uncategorizedHandbooks": 0,
   "fallbackMediumHandbooks": 0,
   "domainCounts": {
     "formal": 0,
-    "natural": 6,
+    "natural": 7,
     "social": 4,
-    "humanities": 3,
-    "applied": 5,
+    "humanities": 4,
+    "applied": 6,
     "other": 0
   },
   "domainPageCounts": {
     "formal": 0,
-    "natural": 113,
+    "natural": 125,
     "social": 55,
-    "humanities": 47,
-    "applied": 101,
+    "humanities": 59,
+    "applied": 113,
     "other": 0
   },
   "mediumCounts": {
-    "manga": 7,
-    "anime": 7,
+    "manga": 8,
+    "anime": 8,
     "novel": 2
   },
   "registeredFolders": [
@@ -34,6 +34,7 @@
     "planet-es",
     "nausicaa",
     "shinsekai-yori",
+    "orb",
     "maoyuu"
   ],
   "handbooks": [
@@ -137,6 +138,23 @@
       "pageCount": 12,
       "contentLikePages": 9,
       "supportPages": 2
+    },
+    {
+      "folder": "orb",
+      "title": "地。-关于地球的运动-",
+      "domain": "natural",
+      "domains": [
+        "natural",
+        "humanities",
+        "applied"
+      ],
+      "medium": [
+        "manga",
+        "anime"
+      ],
+      "pageCount": 12,
+      "contentLikePages": 7,
+      "supportPages": 4
     },
     {
       "folder": "maoyuu",

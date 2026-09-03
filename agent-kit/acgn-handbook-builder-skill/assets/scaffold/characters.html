@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物志 · 手册标题</title>
+<link rel="stylesheet" href="_shared/style.css">
+<script defer src="_shared/script.js"></script>
+</head>
+<body data-nav="left" data-outline="sticky">
+    <!-- 目录方位与大纲形态：改这两个属性即可换视图，不必重写结构。
+         可选 data-nav=left|right|top|inline、data-outline=sticky|static|scroll|details|drawer（见 _shared/style.css 顶部注释） -->
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="site-head">
+  <p class="site-kicker">ACGN 知识手册</p>
+  <p class="site-title">作品名</p>
+</header>
+
+<nav class="site-nav" aria-label="手册主导航">
+  <ul>
+    <li><a href="index.html">总览</a></li>
+    <li><a href="chapter-01.html">第一篇</a></li>
+    <li><a href="characters.html" aria-current="page">人物志</a></li>
+    <li><a href="glossary.html">术语表</a></li>
+    <li><a href="references.html">参考来源</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <h1>人物志</h1>
+  <p>人物按其在知识体系中的功能组织，不只是资料卡罗列。相关知识单元见 <a href="chapter-01.html#m-001">M-001</a>。</p>
+
+  <section id="main-cast" aria-labelledby="main-cast-title">
+    <h2 id="main-cast-title">主要人物</h2>
+
+    <article id="ch-001" class="unit" tabindex="0" aria-labelledby="ch-001-title">
+      <h3 id="ch-001-title">CH-001 中文名（原名）</h3>
+      <dl class="unit-fields">
+        <dt>登场</dt>
+        <dd>第 1 卷第 1 话</dd>
+        <dt>在知识体系中的功能</dt>
+        <dd>这个角色承担了哪一类知识的展开。<span class="cred" data-cred="in-work">作中设定</span></dd>
+        <dt>命名来源</dt>
+        <dd>译名依据与别名。<span class="cred" data-cred="unverified">未确证</span></dd>
+      </dl>
+    </article>
+  </section>
+
+  <section id="relations" aria-labelledby="relations-title">
+    <h2 id="relations-title">关系对照</h2>
+    <p>人物之间的关系比单人字段更能说明为什么需要这个角色；表格是这里最合适的形态，硬套卡片反而拉长页面。</p>
+    <table>
+      <caption>主要人物关系（示例数据，替换为真实关系）</caption>
+      <thead>
+          <tr>
+            <th scope="col">甲</th>
+            <th scope="col">乙</th>
+            <th scope="col">关系</th>
+            <th scope="col">出处</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CH-001 中文名</td>
+            <td>CH-002 中文名</td>
+            <td>对照：两人对同一规则的理解相反</td>
+            <td>第 1 卷第 3 话 <span class="cred" data-cred="in-work">作中设定</span></td>
+          </tr>
+          <tr>
+            <td>CH-001 中文名</td>
+            <td>SC-001 地点/装置</td>
+            <td>绑定：该角色的知识只在特定场所展开</td>
+            <td>设定集第 2 章 <span class="cred" data-cred="confirmed">已确证</span></td>
+          </tr>
+        </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>数据截止：YYYY-MM-DD</p>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="回到本页顶部">↑</button>
+</body>
+</html>

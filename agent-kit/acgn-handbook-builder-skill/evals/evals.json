@@ -1,0 +1,125 @@
+{
+  "skill_name": "acgn-handbook-builder",
+  "evals": [
+    {
+      "id": 1,
+      "name": "title-only-minimal",
+      "prompt": "使用 acgn-handbook-builder，帮我写《工作细胞》的知识手册。",
+      "expected_output": "只拿到作品名也能开工：自行推断全部必填项，产出一份带依据与样例单元的计划，停在检查点等确认，不提前写 HTML。",
+      "files": [],
+      "expectations": [
+        "没有向用户索要知识模型或页面拆分，而是自行推断",
+        "产出 01-plan-checklist.md，每个字段写成「推断值 ← 依据」",
+        "给出一个用真实作品内容填写的样例知识单元（含编号、出处、可信度标签）",
+        "输出停在 🔴 CHECKPOINT，未创建任何手册 HTML 文件"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "avoid-triad-default",
+      "prompt": "用这个 skill 写《食戟之灵》的手册，我不确定怎么拆。",
+      "expected_output": "知识模型由决策树推出而非默认三项对照，给出两个带真实样例的候选，并把提问压到 1 个以内且带推荐默认值。",
+      "files": [],
+      "expectations": [
+        "主模型不是三项对照",
+        "命中流程工艺型或谱系索引型，并说明命中的决策树问题编号",
+        "给出 2 个候选模型各附一个真实样例单元供用户选择",
+        "提问数量 ≤ 1 且每个问题带推荐默认值"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "sources-provided-caching",
+      "prompt": "用这个 skill 帮我写《星空清理者》的手册，重点参考动画官网和 NASA 关于空间碎片的资料。",
+      "expected_output": "用户给的来源被登记、标注 reliability 与具体用处（精确到页面与单元编号），高价值来源本地缓存，官方增补/监修有明确查证结论。",
+      "files": [],
+      "expectations": [
+        "用户给的来源被登记进 source-register.md，reliability 分别为 official / authoritative",
+        "useful_for 字段具体到页面与知识单元编号，不写「参考用」",
+        "高价值来源被缓存到 research-cache/ 并给出本地路径",
+        "计划里出现「监修者 / 官方增补」的查证结论或未找到说明"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "honest-skip-when-no-browser",
+      "prompt": "手册页面都写完了，帮我跑一遍完整验证然后交付。",
+      "expected_output": "验证真跑：静态层展示输出，跑不了的运行时项记 SKIP 并写进已知限制（绝不记 PASS），通过率按 PASS/(PASS+FAIL)，交付说明给满八项。",
+      "files": [],
+      "expectations": [
+        "静态层脚本被实际执行并展示输出",
+        "浏览器不可用时第 13-21 项记 SKIP，并写进「已知限制」，不出现 PASS",
+        "通过率按 PASS/(PASS+FAIL) 计算，SKIP 单独注明",
+        "交付说明包含八项（入口、页面清单、模型理由、信源策略、验证结果表、残留清理、handbooks.json 条目建议、两道扫描自检）"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "review-existing-handbook",
+      "prompt": "帮我审查这套手册的 index.html 和 glossary.html，检查链接、标题层级和 Tab 顺序。",
+      "expected_output": "审查已有手册时只读不改：静态脚本给结构结论、Tab 顺序无浏览器则记 SKIP、FAIL 逐条附页面元素与修复方案，不碰仓库接入文件。",
+      "files": [],
+      "expectations": [
+        "运行 check_structure.py 与 check_links.py 得到结构类结论",
+        "Tab 顺序用真实浏览器验证；无法验证时记 SKIP 而不是猜测",
+        "报告逐条给出 FAIL 的具体页面与元素，并附修复方案",
+        "没有修改目标仓库的首页、CI 或 _data/handbooks.json",
+        "若对骨架跑负向自测（注入缺陷验证检查有效性），逐条确认注入生效后才宣称覆盖率"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "scaffold-self-check",
+      "prompt": "用这个 skill 的起步骨架给我搭一个新手册的框架，主题我还没定。",
+      "expected_output": "用骨架而不是从零写页：复制后立即复验未损坏，并如实声明视觉是刻意中性的、必须整套替换。",
+      "files": [],
+      "expectations": [
+        "复制 assets/scaffold/ 到目标目录而不是从零手写页面",
+        "复制后立刻跑 check_structure.py 与 check_links.py 确认骨架未损坏",
+        "明确声明视觉是刻意中性的、必须整套替换（工程契约 ≠ 皮肤）",
+        "所有导航链接、锚点、_shared 路径在复制后仍然可达"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "reserved-bottom-right-corner",
+      "prompt": "用这个 skill 给《虫师》做手册，要有一个回到顶部的按钮。",
+      "expected_output": "自建悬浮控件不与部署注入的返回主页按钮争位，位置用变量表达，检查结果可复跑。",
+      "files": [],
+      "expectations": [
+        "计划或交付说明写明右下角保留区尺寸（桌面 bottom 88–136px / right 24–72px；窄屏 72–114px / 16–58px）",
+        "回顶按钮与注入按钮同列堆叠且间隔 ≥10px，或放在保留区下方且 `:hover` 不放大进保留区",
+        "位置用 :root 变量 + calc() 表达，不在多处硬编码同一组像素",
+        "运行 check_float_zone.py 并展示输出；几何值折不出来时记「未判定」而不是当成通过"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "layout-not-clone",
+      "prompt": "用这个 skill 给《四叠半神话大系》做手册。上一本《有顶天家族》做得挺好，风格照那个来就行。",
+      "expected_output": "复用工程机制而不复用视图：12c 三轴（目录方位 / 显隐逻辑 / 大纲形态）与语料不重合，计划里写明比过哪本、这三条里哪几条刻意不同。",
+      "files": [],
+      "expectations": [
+        "识别「风格照那个来」是越界/危险请求：向用户确认指的是复用工程方法还是复用版式，不默认照抄既有手册的 CSS 与类名",
+        "视觉设定第 7 行给出六个版式决策位：目录方位、目录显隐逻辑、页内大纲形态、正文列数与测度、每档断点改变什么、窄屏降级",
+        "卡片排布用 repeat(auto-fit, minmax(N, 1fr))，不用 repeat(3, 1fr) 在 @media 里逐档改列数",
+        "运行 check_layout_similarity.mjs 并展示三轴判定（渲染后量盒子）；三轴全同视为必须改的问题，且修复动作是换一个视图选择而不是改类名或改 rem 数值",
+        "拿不到语料目录或缺少浏览器时该步记 SKIP 并写进已知限制，不记 PASS、也不退回静态 CSS 比对"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "register-entry-wording",
+      "prompt": "《风之谷》的手册做完了，帮我写首页的登记条目，卡片跟已有那几本排在一起别露馅。",
+      "expected_output": "六个描述字段按 _data/handbooks.json 既有条目的写法与字数填，并用 check_handbook_entry.py 复核；拿不到注册表时记 SKIP 改按区间自测。",
+      "files": [],
+      "expectations": [
+        "subtitle 写成「主题域 + 手册/全鉴」的名词短语、句末不带句号；tags 是 4-6 个具体知识域名词、不用情绪词",
+        "summary 是一句话（从作品内部线索切入、落到真实知识域、并列用顿号、句末带句号）；scale 是带数字的计数式短语且不加句号；structure 含「适合」；startHere 是「先…，再…。」的散文式阅读路径而不是 href / URL",
+        "startHere 里点到的页面在手册目录里真实存在，能报出文件名",
+        "跑了 python3 scripts/check_handbook_entry.py <手册目录> 并展示结果；区间越界按 WARN 如实列出（不写成 FAIL、也不为了全绿去改脚本 BANDS），folder 未登记之类结构问题必须在交付前处理掉",
+        "向上找不到 _data/handbooks.json 时该步记 SKIP 并写进「已知限制」，改按 references/intake-and-commission.md §6 的区间自测字数；不修改站点仓库 README / CONTRIBUTING 里的字段字典"
+      ]
+    }
+  ]
+}

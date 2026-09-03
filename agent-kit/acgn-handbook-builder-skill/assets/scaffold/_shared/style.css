@@ -1,0 +1,296 @@
+/* ACGN 手册基础样式骨架
+ *
+ * 这不是一套要照抄的皮肤，而是一份「工程契约」：
+ * 变量名和结构可以留，色值、字体、组件长相必须按 references/visual-theme-factory.md
+ * 的六行视觉设定整套换掉。复用工程方法，不复用视觉皮肤。
+ */
+
+:root {
+  /* —— 换主题时只改这一段 —— */
+  --ink: #1f2328;
+  --ink-soft: #4a5158;
+  --paper: #faf7f0;
+  --paper-raise: #fffdf8;
+  --rule: #d8d0c2;
+  --accent: #8c3b2e;
+  --accent-2: #2f6b5e;
+  --warn: #a8621b;
+  --unverified: #5f646b;
+  --focus: #1256c4;
+
+  /* 常驻顶栏的高度：把 .site-head / .site-nav 改成 sticky|fixed 时必须改成它的实测高度，
+     窄屏换行变高就在断点里再写一次。0px = 顶栏随正文滚走，跳转不需要让位。 */
+  --topbar-h: 0px;
+
+  --step: 0.5rem;
+  --radius: 3px;
+  --measure: 70ch;
+  --font-text: system-ui, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.78;
+}
+
+/* —— skip link：必须是首个可聚焦元素 —— */
+.skip-link {
+  position: absolute;
+  left: var(--step);
+  top: calc(var(--step) * -8);
+  z-index: 100;
+  padding: var(--step) calc(var(--step) * 2);
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  transition: top .15s;
+}
+.skip-link:focus { top: var(--step); }
+
+/* —— focus-visible 必须清楚可见，且不被祖先 overflow 裁掉 —— */
+:where(a, button, [tabindex], summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.site-head { padding: calc(var(--step) * 3) calc(var(--step) * 3) var(--step); }
+
+/* 常驻顶栏会盖住「锚点跳转的目标」和「Tab / Shift+Tab 的焦点落点」——浏览器把它们
+ * 对齐到视口上沿，而不是顶栏下沿。偏移一律从 --topbar-h 走（02 §7.6b）：
+ * scroll-padding 管滚动容器（锚点跳转与焦点滚动都吃它，写在祖先上的 scroll-margin 管不到
+ * 焦点滚动），scroll-margin 只给需要额外呼吸位的目标加一点。 */
+html { scroll-padding-top: var(--topbar-h, 0px); }
+main [id] { scroll-margin-top: calc(var(--topbar-h, 0px) + var(--step)); }
+.site-kicker { margin: 0; font-size: .8rem; letter-spacing: .18em; color: var(--ink-soft); text-transform: uppercase; }
+.site-title { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+.site-nav { border-block: 1px solid var(--rule); background: var(--paper-raise); }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: calc(var(--step) * 2); margin: 0; padding: var(--step) calc(var(--step) * 3); list-style: none; }
+.site-nav a { color: var(--ink-soft); text-decoration: none; padding: calc(var(--step) / 2) 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+/* aria-current 是状态的唯一真源，样式跟着它走，不另设一个只有视觉的 class */
+.site-nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* —— 布局：目录在哪 + 大纲怎么工作，是两个开关，不是重写 ——
+ *   body[data-nav]     = 方位：left | right | top | inline（不占独立栏，与正文同列）
+ *   body[data-outline] = 工作方式：sticky | static | scroll | details | drawer
+ *   --nav-w            = 目录列宽，按本作内容量，别沿用别本的数值
+ * 缺省 = `left` + `sticky`（即骨架原本那一格）。为什么要留开关：实测 8 本手册里 4 本
+ * 的宽屏目录都在左栏、3 本都是「sticky 侧轨 + 目录与大纲共用一栏」，而同质化的入口从来
+ * 不是「缺一条禁令」，是「只有一条路能跑通」。12c 在渲染后比的就是这两个开关的选择。
+ * Grid 轨道一律 minmax(0, …)：裸 1fr 带隐式 min-width:auto，会被宽内容撑出页面级横向滚动。
+ */
+body { --nav-w: 15rem; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--step) * 3);
+  padding: calc(var(--step) * 3);
+}
+.layout > main { padding: 0; }
+main { max-width: var(--measure); padding: calc(var(--step) * 3); }
+main :is(h1, h2, h3) { line-height: 1.35; }
+main h1 { font-size: 1.85rem; margin-block: 0 calc(var(--step) * 2); }
+main h2 { font-size: 1.3rem; margin-block: calc(var(--step) * 5) calc(var(--step) * 2); padding-bottom: var(--step); border-bottom: 1px solid var(--rule); }
+main h3 { font-size: 1.05rem; margin-block: calc(var(--step) * 3) var(--step); }
+
+.toc { font-size: .9rem; }
+.toc-title { font-size: .8rem; letter-spacing: .1em; color: var(--ink-soft); margin: 0 0 var(--step); }
+.toc ul { margin: 0; padding-left: calc(var(--step) * 2); }
+.toc a { color: var(--ink-soft); text-decoration: none; }
+.toc a[aria-current] { color: var(--accent); font-weight: 600; }
+/* 抽屉唤出按钮只在 drawer 工作方式下存在；其余形态既不占位也不进 Tab 顺序 */
+.toc-toggle { display: none; }
+
+@media (min-width: 60rem) {
+  body[data-nav="left"] .layout,
+  body:not([data-nav]) .layout { grid-template-columns: var(--nav-w) minmax(0, 1fr); align-items: start; }
+  /* 右栏用 order 换轨，DOM 顺序不动：目录仍在正文之前，跳转与朗读顺序才有意义 */
+  body[data-nav="right"] .layout { grid-template-columns: minmax(0, 1fr) var(--nav-w); align-items: start; }
+  body[data-nav="right"] .layout > .toc { order: 2; }
+  body[data-nav="right"] .layout > main { order: 1; }
+  /* top：目录变成正文之上的一条横向栏 */
+  body[data-nav="top"] .layout > .toc { order: -1; }
+  body[data-nav="top"] .toc ul { display: flex; flex-wrap: wrap; gap: 0 calc(var(--step) * 3); padding-left: 0; list-style: none; }
+  body[data-nav="top"] .toc-title { margin: 0; }
+  /* 占栏位的方位默认粘住，免得整栏跟着正文滚走 */
+  body[data-nav="left"] .toc,
+  body[data-nav="right"] .toc,
+  body:not([data-nav]) .toc { position: sticky; top: var(--step); }
+}
+
+/* —— 工作方式（与方位正交）—— */
+body[data-nav="inline"] .layout { grid-template-columns: minmax(0, 1fr); }
+body[data-nav="inline"] .layout > .toc { order: -1; max-width: var(--measure); }
+body[data-nav="inline"] .toc ul { columns: 2; column-gap: calc(var(--step) * 4); }
+
+body[data-outline="static"] .toc { position: static; max-height: none; overflow: visible; }
+@media (min-width: 60rem) {
+  body[data-outline="sticky"] .toc,
+  body:not([data-outline]) .toc { position: sticky; top: var(--step); }
+  /* scroll：粘住 + 目录本身可内部滚动，正文很长时不会出现「目录比屏幕长，滚到底才看得全」 */
+  body[data-outline="scroll"] .toc { position: sticky; top: var(--step); max-height: calc(100vh - var(--step) * 4); overflow: auto; }
+}
+/* details：把目录写成 <details class="toc" data-toc> 即可自带折叠，不需要额外脚本 */
+body[data-outline="details"] .toc > summary { cursor: pointer; list-style: none; }
+body[data-outline="details"] .toc > summary::-webkit-details-marker { display: none; }
+body[data-outline="details"] .toc > summary::before { content: '\25B8\00a0'; color: var(--ink-soft); }
+body[data-outline="details"] .toc[open] > summary::before { content: '\25BE\00a0'; }
+/* drawer：整栏收起，由 .toc-toggle 唤出。开合沿用骨架已有的折叠契约
+ *（aria-expanded + hidden + inert 由 script.js 统一管），这里只决定它长在哪：
+ * 靠左，不与右下角 CI 注入的返回主页按钮争位置。 */
+body[data-outline="drawer"] .layout { grid-template-columns: minmax(0, 1fr); }
+body[data-outline="drawer"] .toc-toggle { display: inline-flex; align-items: center; gap: .4em; }
+/* [data-bound] 由目录绑定打上：抽屉只在脚本在场时成立，否则会出现一个关不掉的固定面板
+ * 压住正文；没脚本时目录留在正文流里照样可读。 */
+body[data-outline="drawer"] .toc[data-bound] {
+  position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 60;
+  width: min(20rem, 84vw); margin: 0; padding: calc(var(--step) * 3); overflow: auto;
+  background: var(--paper-raise); border-inline-end: 1px solid var(--rule);
+}
+body[data-outline="drawer"] .toc[hidden] { display: none; }
+
+.spoiler-note {
+  padding: var(--step) calc(var(--step) * 2);
+  border-left: 3px solid var(--warn);
+  background: var(--paper-raise);
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+/* —— 知识单元：标志组件从这里长出来 —— */
+.unit {
+  margin-block: calc(var(--step) * 3);
+  padding: calc(var(--step) * 2.5);
+  background: var(--paper-raise);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.unit-fields { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: var(--step) calc(var(--step) * 2); margin: 0; }
+.unit-fields dt { color: var(--ink-soft); font-size: .85rem; }
+.unit-fields dd { margin: 0; }
+.unit-src { margin-block: calc(var(--step) * 2) 0; font-size: .85rem; color: var(--ink-soft); }
+
+/* —— 可信度标签：语义不能只靠颜色，标签本身带文字 —— */
+.cred { display: inline-block; padding: 0 .4em; border-radius: 2px; font-size: .78rem; border: 1px solid currentColor; }
+.cred[data-cred="confirmed"]  { color: var(--accent-2); }
+.cred[data-cred="in-work"]    { color: var(--accent); }
+.cred[data-cred="inferred"]   { color: var(--ink-soft); }
+.cred[data-cred="disputed"]   { color: var(--warn); }
+.cred[data-cred="unverified"] { color: var(--unverified); }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: var(--step); margin-block: calc(var(--step) * 2); }
+.filter {
+  padding: calc(var(--step) / 2) calc(var(--step) * 1.5);
+  font: inherit; font-size: .9rem;
+  color: var(--ink-soft);
+  background: var(--paper-raise);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.filter:hover { color: var(--ink); border-color: var(--ink-soft); }
+/* 视觉状态绑定 aria-pressed —— 屏幕阅读器与眼睛看到的是同一个真源 */
+.filter[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.filter-status { font-size: .85rem; color: var(--ink-soft); }
+
+.term-list .term { padding-block: var(--step); border-bottom: 1px solid var(--rule); }
+.term-list dt { font-weight: 600; }
+.term-list dd { margin: 0; color: var(--ink-soft); }
+
+/* —— 折叠触发器：样式跟着 aria-expanded 走，状态只有一处真源 —— */
+.disclosure { font: inherit; padding: calc(var(--step) / 2) var(--step); background: var(--paper-raise); border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; }
+.disclosure:hover { border-color: var(--ink-soft); }
+.disclosure[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.disclosure::before { content: "▸ "; }
+.disclosure[aria-expanded="true"]::before { content: "▾ "; }
+
+.ref-list { padding-left: calc(var(--step) * 2.5); }
+.ref-list li { margin-block: var(--step); }
+.ref-use { display: block; font-size: .85rem; color: var(--ink-soft); }
+
+/* —— 宽内容：保留真实尺度 + 局部横向滚动 + 键盘可达 —— */
+.scroll-x { overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--rule); border-radius: var(--radius); }
+.scroll-x > * { min-width: 0; }
+.chart-wide > svg { flex: 0 0 auto; max-width: none; }
+.chart { min-height: 2rem; }
+.chart-fallback { margin-block: calc(var(--step) * 2); padding: calc(var(--step) * 2); background: var(--paper-raise); border: 1px dashed var(--rule); border-radius: var(--radius); }
+.chart-fallback h3 { margin-top: 0; font-size: .95rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--step); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+/* 注意：给 th 加背景色时要重新测对比度——把 td 改成 th 会连带套上这条规则 */
+th { color: var(--ink); font-weight: 600; }
+
+.site-foot { padding: calc(var(--step) * 3); border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: .85rem; }
+
+/* —— 视觉隐藏必须同时切断可聚焦性：opacity:0 不会移出 Tab 顺序 —— */
+.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* —— 右下角保留区（部署时 CI 注入的「返回项目主页」按钮）——
+ *
+ * 站点部署会给除 index.html 外的每一页注入 #home-button：
+ *   桌面  bottom 5.5rem / right 1.5rem / 48×48 / z-index 90
+ *   窄屏（≤768px）bottom 4.5rem / right 1rem / 42×42
+ * 本地打开看不到它，所以这里把它占的位照抄成变量，让本手册的悬浮元素与它同源。
+ * 改这里不会改变注入按钮的位置——它由站点仓库的 _shared/home-button.css 决定；
+ * 换主题或改布局后，用 `python3 scripts/check_float_zone.py <dir>` 复核仍然不冲突。
+ */
+:root {
+  --home-reserve: 5.5rem;   /* 注入按钮的 bottom */
+  --home-inset: 1.5rem;     /* 注入按钮的 right */
+  --home-size: 48px;        /* 注入按钮的边长 */
+  --float-gap: 12px;        /* 与注入按钮同列堆叠时的间隔（≥10px） */
+}
+
+.back-to-top {
+  position: fixed;
+  right: var(--home-inset);
+  /* 同列堆叠：坐在注入按钮正上方，一起算出保留区上缘 + 间隔 */
+  bottom: calc(var(--home-reserve) + var(--home-size) + var(--float-gap));
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper-raise);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;          /* 不是 opacity:0 就完事：要真移出 Tab 顺序 */
+  transition: opacity .18s ease, visibility 0s linear .18s;
+  z-index: 80;                 /* 低于注入按钮的 90 */
+}
+/* 出现时立刻可见（无过渡）：淡入会在几十毫秒里留下 opacity≈0 的中间态，
+   键盘用户与自动化验收都可能在那一刻取到「看不见但可聚焦」的假状态。 */
+.back-to-top.is-visible { opacity: 1; visibility: visible; transition: none; }
+.back-to-top:hover { border-color: var(--accent); color: var(--accent); }  /* 只变色：不 scale，免得伸进保留区 */
+.back-to-top:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  :root { --home-reserve: 4.5rem; --home-inset: 1rem; --home-size: 42px; }
+  .back-to-top { width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

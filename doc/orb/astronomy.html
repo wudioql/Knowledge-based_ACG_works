@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242E42">
+<meta name="color-scheme" content="dark">
+<title>专题 天动说与日心说 · 地。-关于地球的运动- 知识手册</title>
+<meta name="description" content="专题 天动说与日心说 —— 托勒密四台机器、逆行与金星相位的几何、原作模型判定（哥白尼而非第谷），以及地心／日心／第谷三模式交互演示">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="_shared/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="tb-brand" href="index.html">
+      <span class="tb-chi" aria-hidden="true">チ<i>。</i></span>
+      <span class="tb-name">地。-关于地球的运动-<b>知识手册</b></span>
+    </a>
+    <button class="tb-toggle" type="button" aria-expanded="false" aria-controls="tb-nav">
+      手册 12 页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <nav class="tb-nav" id="tb-nav" aria-label="手册导航">
+        <a class="tb-item g0" href="index.html"><b>00</b><span class="s">总览</span><span class="l">总览：手册导引</span></a>
+        <a class="tb-item g1 tb-item--brk" href="ch1-origin.html"><b>01</b><span class="s">第1章 缘起</span><span class="l">第1章 缘起·星火初燃</span></a>
+        <a class="tb-item g1" href="ch2a-inheritance.html"><b>02</b><span class="s">第2章 上</span><span class="l">第2章 脉续·薪尽火传 上</span></a>
+        <a class="tb-item g1" href="ch2b-proof.html"><b>03</b><span class="s">第2章 下</span><span class="l">第2章 脉续·薪尽火传 下</span></a>
+        <a class="tb-item g1" href="ch3-liberation.html"><b>04</b><span class="s">第3章 解放</span><span class="l">第3章 解放·烈火燎原</span></a>
+        <a class="tb-item g1" href="final-echo.html"><b>05</b><span class="s">最终章</span><span class="l">最终章 尾声·历史回响</span></a>
+        <a class="tb-item g2 tb-item--brk" href="astronomy.html" aria-current="page"><b>06</b><span class="s">天动说与日心说</span><span class="l">专题 天动说与日心说</span></a>
+        <a class="tb-item g2" href="timeline.html"><b>07</b><span class="s">千年时间线</span><span class="l">专题 千年时间线</span></a>
+        <a class="tb-item g2" href="themes.html"><b>08</b><span class="s">主题深论</span><span class="l">专题 主题深论</span></a>
+        <a class="tb-item g3 tb-item--brk" href="characters.html"><b>09</b><span class="s">人物志</span><span class="l">人物志</span></a>
+        <a class="tb-item g3" href="glossary.html"><b>10</b><span class="s">术语对照</span><span class="l">术语与设定对照</span></a>
+        <a class="tb-item g3" href="references.html"><b>11</b><span class="s">参考来源</span><span class="l">参考来源</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+<main class="main" id="main">
+<section class="spread">
+  <div class="spread__grid">
+    <div>
+      <div class="spread__eyebrow">知识手册</div>
+      <div class="spread__vol">06 · 知识专题 · 含三模式交互演示</div>
+      <h1 class="spread__title">专题 天动说与日心说</h1>
+      <div class="spread__jp">天動説から地動説へ</div>
+      <div class="spread__meta"><span class="chip chip--blue">类型 <b>知识专题</b></span>
+      <span class="chip">台账 <b>10 组</b></span>
+      <span class="chip chip--gold">交互 <b>三模式演示</b></span>
+      <span class="chip chip--red">无需外部库</span></div>
+    </div>
+    <div><svg class="dial" viewBox="0 0 200 200" role="img"
+     aria-label="星图刻度盘：专题 / 天文">
+  <circle class="d-ring" cx="100" cy="100" r="96"/>
+  <circle class="d-ring-2" cx="100" cy="100" r="79"/>
+  <g><line class="d-tick d-tick-major" x1="100.0" y1="14.0" x2="100.0" y2="4.0"/><line class="d-tick" x1="109.4" y1="10.5" x2="110.0" y2="4.5"/><line class="d-tick" x1="118.7" y1="12.0" x2="120.0" y2="6.1"/><line class="d-tick" x1="127.8" y1="14.4" x2="129.7" y2="8.7"/><line class="d-tick" x1="136.6" y1="17.8" x2="139.0" y2="12.3"/><line class="d-tick d-tick-major" x1="143.0" y1="25.5" x2="148.0" y2="16.9"/><line class="d-tick" x1="152.9" y1="27.2" x2="156.4" y2="22.3"/><line class="d-tick" x1="160.2" y1="33.1" x2="164.2" y2="28.7"/><line class="d-tick" x1="166.9" y1="39.8" x2="171.3" y2="35.8"/><line class="d-tick" x1="172.8" y1="47.1" x2="177.7" y2="43.6"/><line class="d-tick d-tick-major" x1="174.5" y1="57.0" x2="183.1" y2="52.0"/><line class="d-tick" x1="182.2" y1="63.4" x2="187.7" y2="61.0"/><line class="d-tick" x1="185.6" y1="72.2" x2="191.3" y2="70.3"/><line class="d-tick" x1="188.0" y1="81.3" x2="193.9" y2="80.0"/><line class="d-tick" x1="189.5" y1="90.6" x2="195.5" y2="90.0"/><line class="d-tick d-tick-major" x1="186.0" y1="100.0" x2="196.0" y2="100.0"/><line class="d-tick" x1="189.5" y1="109.4" x2="195.5" y2="110.0"/><line class="d-tick" x1="188.0" y1="118.7" x2="193.9" y2="120.0"/><line class="d-tick" x1="185.6" y1="127.8" x2="191.3" y2="129.7"/><line class="d-tick" x1="182.2" y1="136.6" x2="187.7" y2="139.0"/><line class="d-tick d-tick-major" x1="174.5" y1="143.0" x2="183.1" y2="148.0"/><line class="d-tick" x1="172.8" y1="152.9" x2="177.7" y2="156.4"/><line class="d-tick" x1="166.9" y1="160.2" x2="171.3" y2="164.2"/><line class="d-tick" x1="160.2" y1="166.9" x2="164.2" y2="171.3"/><line class="d-tick" x1="152.9" y1="172.8" x2="156.4" y2="177.7"/><line class="d-tick d-tick-major" x1="143.0" y1="174.5" x2="148.0" y2="183.1"/><line class="d-tick" x1="136.6" y1="182.2" x2="139.0" y2="187.7"/><line class="d-tick" x1="127.8" y1="185.6" x2="129.7" y2="191.3"/><line class="d-tick" x1="118.7" y1="188.0" x2="120.0" y2="193.9"/><line class="d-tick" x1="109.4" y1="189.5" x2="110.0" y2="195.5"/><line class="d-tick d-tick-major" x1="100.0" y1="186.0" x2="100.0" y2="196.0"/><line class="d-tick" x1="90.6" y1="189.5" x2="90.0" y2="195.5"/><line class="d-tick" x1="81.3" y1="188.0" x2="80.0" y2="193.9"/><line class="d-tick" x1="72.2" y1="185.6" x2="70.3" y2="191.3"/><line class="d-tick" x1="63.4" y1="182.2" x2="61.0" y2="187.7"/><line class="d-tick d-tick-major" x1="57.0" y1="174.5" x2="52.0" y2="183.1"/><line class="d-tick" x1="47.1" y1="172.8" x2="43.6" y2="177.7"/><line class="d-tick" x1="39.8" y1="166.9" x2="35.8" y2="171.3"/><line class="d-tick" x1="33.1" y1="160.2" x2="28.7" y2="164.2"/><line class="d-tick" x1="27.2" y1="152.9" x2="22.3" y2="156.4"/><line class="d-tick d-tick-major" x1="25.5" y1="143.0" x2="16.9" y2="148.0"/><line class="d-tick" x1="17.8" y1="136.6" x2="12.3" y2="139.0"/><line class="d-tick" x1="14.4" y1="127.8" x2="8.7" y2="129.7"/><line class="d-tick" x1="12.0" y1="118.7" x2="6.1" y2="120.0"/><line class="d-tick" x1="10.5" y1="109.4" x2="4.5" y2="110.0"/><line class="d-tick d-tick-major" x1="14.0" y1="100.0" x2="4.0" y2="100.0"/><line class="d-tick" x1="10.5" y1="90.6" x2="4.5" y2="90.0"/><line class="d-tick" x1="12.0" y1="81.3" x2="6.1" y2="80.0"/><line class="d-tick" x1="14.4" y1="72.2" x2="8.7" y2="70.3"/><line class="d-tick" x1="17.8" y1="63.4" x2="12.3" y2="61.0"/><line class="d-tick d-tick-major" x1="25.5" y1="57.0" x2="16.9" y2="52.0"/><line class="d-tick" x1="27.2" y1="47.1" x2="22.3" y2="43.6"/><line class="d-tick" x1="33.1" y1="39.8" x2="28.7" y2="35.8"/><line class="d-tick" x1="39.8" y1="33.1" x2="35.8" y2="28.7"/><line class="d-tick" x1="47.1" y1="27.2" x2="43.6" y2="22.3"/><line class="d-tick d-tick-major" x1="57.0" y1="25.5" x2="52.0" y2="16.9"/><line class="d-tick" x1="63.4" y1="17.8" x2="61.0" y2="12.3"/><line class="d-tick" x1="72.2" y1="14.4" x2="70.3" y2="8.7"/><line class="d-tick" x1="81.3" y1="12.0" x2="80.0" y2="6.1"/><line class="d-tick" x1="90.6" y1="10.5" x2="90.0" y2="4.5"/></g>
+  <g class="dial__spin" style="transform-box:fill-box;transform-origin:center">
+    <circle class="d-orbit" cx="100" cy="100" r="62"/>
+    <circle class="d-planet" cx="100" cy="38" r="3.4"/>
+  </g>
+  <path class="d-arc" d="M 100.0 21.0 A 79 79 0 1 1 100.0 21.0"/>
+  <circle class="d-core" cx="100" cy="100" r="46"/>
+  <circle class="d-sun" cx="100" cy="100" r="3"/>
+  <text class="d-chi" x="100" y="109">チ<tspan>。</tspan></text>
+  <text class="d-label" x="100" y="26">专题</text>
+  <text class="d-label" x="100" y="182">天文</text>
+</svg></div>
+  </div>
+  <p class="lede">望远镜 1608 年才出现。在此之前，人类关于宇宙的全部知识来自肉眼、量角器，和几百年累积的记录——这一页解释作品里所有的「证明不了」为什么不是道德问题。</p>
+</section>
+<section class="sec reveal" id="s1">
+  <h2 class="fol-head"><span class="no">01</span>先说清一件事：他们只有眼睛<span class="jp">肉眼天文の限界</span></h2>
+  <p class="lede">理解这一页的所有内容，只需要记住一个前提：<strong>望远镜 1608 年才出现</strong>。在此之前，人类关于宇宙的全部知识，来自肉眼、量角器，和几百年累积下来的记录。</p>
+  <div class="kp">
+    <div class="kp__head"><h3 class="kp__name">肉眼天文的四个硬约束</h3></div>
+    <p><strong>① 角分辨率有限</strong>：人眼能分辨的极限约 <strong>1 角分</strong>（1/60 度）。小于这个尺度的结构一律看不见——所以金星的相位（角直径不足 1 角分）在 1609 年之前<strong>不可能被看到</strong>。</p>
+    <p><strong>② 没有绝对测量，只有相对位置</strong>：能测的是两颗星之间的角距、行星相对恒星背景的位置，测不出距离。</p>
+    <p><strong>③ 受天气与地平线限制</strong>：一颗行星一年里可观测的窗口有限，而关键现象（如冲日）可能连续几年遇上阴天。</p>
+    <p><strong>④ 误差会累积</strong>：单次测量误差在数角分量级，只能靠<strong>几百年跨度的记录</strong>把误差平均掉。这就是为什么古代观测记录如此重要——它们是不可再生的数据。</p>
+  </div>
+  <div class="margin-note">
+    <b>这解释了作品里几乎所有的"失败"</b>
+    第2章皮耶斯特伯爵要的"满相的金星"，肉眼<strong>物理上看不见</strong>；第2章巴德尼完成理论却无法证明，因为他缺的不是聪明，是<strong>1608 年之后才有的工具</strong>。作品反复让人为"证明不了"而死——那不是道德失败，是技术条件未到。
+  </div>
+</section>
+
+<section class="sec reveal" id="s2">
+  <h2 class="fol-head"><span class="no">02</span>托勒密体系：四台机器<span class="jp">プトレマイオス系の四つの装置</span></h2>
+  <p class="lede">托勒密体系常被简化成"地球在中心，别的绕着转"。这不对。它其实是四台精密叠加的几何机器，每一台都是为了解决一个具体的观测难题。</p>
+
+  <div class="kp">
+    <div class="kp__head"><h3 class="kp__name">本轮 epicycle</h3><span class="kp__lat">ἐπίκυκλος</span></div>
+    <p>行星在一个小圆上转，小圆的圆心再沿大圆绕地球转。<strong>解决的问题</strong>：行星的逆行与亮度变化——靠近地球时更亮，且视运动反向。</p>
+  </div>
+  <div class="kp">
+    <div class="kp__head"><h3 class="kp__name">均轮 deferent</h3><span class="kp__lat">deferens</span></div>
+    <p>就是上面那个大圆。<strong>解决的问题</strong>：给行星一个平均运动轨道。</p>
+  </div>
+  <div class="kp">
+    <div class="kp__head"><h3 class="kp__name">偏心圆 eccentric</h3><span class="kp__lat">ἔκκεντρος</span></div>
+    <p>均轮的圆心<strong>不在地球上</strong>，而是偏离一段距离。<strong>解决的问题</strong>：四季长度不等（太阳视运动快慢不均）。</p>
+  </div>
+  <div class="kp kp--red">
+    <div class="kp__head"><h3 class="kp__name">均衡点 equant —— 全部争议的核心</h3><span class="kp__lat">punctum aequans</span></div>
+    <p>一个<strong>既不是地球、也不是均轮圆心</strong>的虚构点。规定：本轮圆心<strong>相对这个点</strong>才是匀速的。</p>
+    <p>这就是问题所在：希腊天文学的美学基石是"匀速圆周运动"，而均衡点等于承认——<strong>从任何一个真实的点看，运动都不是匀速的</strong>。匀速只对一个不存在的地方成立。</p>
+    <p><strong>第1章拉法尔（ラファウ）抱怨"行星轨迹不够美"，指的就是这个。</strong></p>
+  </div>
+
+  <div class="viz">
+    <div class="viz__cap"><h3>四台机器的几何关系</h3><span>SVG · 静态示意</span></div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 560 300" width="560" height="300" role="img"
+           aria-label="托勒密体系示意图：均轮、本轮、偏心圆圆心与均衡点三者的几何位置关系">
+        <circle cx="250" cy="150" r="110" fill="none" stroke="#46546F" stroke-width="1"/>
+        <text x="250" y="34" text-anchor="middle" fill="#B4B6A8" font-size="12.5">均轮 deferent</text>
+        <circle cx="250" cy="150" r="3.4" fill="#82AECB"/>
+        <text x="250" y="172" text-anchor="middle" fill="#82AECB" font-size="12.5">地球</text>
+        <circle cx="286" cy="150" r="3" fill="#B4B6A8"/>
+        <text x="286" y="140" text-anchor="middle" fill="#B4B6A8" font-size="12">均轮圆心（偏心）</text>
+        <circle cx="214" cy="150" r="3" fill="#F7674A"/>
+        <text x="196" y="140" text-anchor="middle" fill="#F7674A" font-size="12">均衡点 equant</text>
+        <line x1="214" y1="150" x2="286" y2="150" stroke="#B4B6A8" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="330" cy="72" r="3.4" fill="#B4B6A8"/>
+        <text x="348" y="68" fill="#B4B6A8" font-size="12">本轮圆心</text>
+        <circle cx="330" cy="72" r="30" fill="none" stroke="#46546F" stroke-width="1"/>
+        <circle cx="352" cy="52" r="5.5" fill="#E9C05A"/>
+        <text x="372" y="50" fill="#E9C05A" font-size="12.5">行星</text>
+        <line x1="214" y1="150" x2="330" y2="72" stroke="#F7674A" stroke-width="1.2"/>
+        <text x="252" y="100" fill="#F7674A" font-size="12">匀速是相对这个点定义的</text>
+        <path d="M 214 150 A 78 78 0 0 1 236 96" fill="none" stroke="#F7674A" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="120" y="252" fill="#B4B6A8" font-size="12.5">红线：匀速角速度的参照线。地球与均轮圆心都不是参照点。</text>
+        <text x="120" y="272" fill="#D4C9AF" font-size="12.5">这就是"美"被破坏的地方。</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tblwrap">
+    <table class="tbl">
+      <caption>四台机器各自解决什么</caption>
+      <thead><tr><th>装置</th><th>解决的观测难题</th><th>代价</th></tr></thead>
+      <tbody>
+        <tr><td>本轮 epicycle</td><td>逆行与亮度变化</td><td>每颗行星都要单独调参，参数越来越多</td></tr>
+        <tr><td>均轮 deferent</td><td>平均运动</td><td>本身没问题</td></tr>
+        <tr><td>偏心圆 eccentric</td><td>四季长度不等</td><td>地球不在自己宇宙的中心，略有尴尬</td></tr>
+        <tr><td><strong>均衡点 equant</strong></td><td>行星角速度不均</td><td><strong>匀速圆周这条基石被放弃了</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec reveal" id="s3">
+  <h2 class="fol-head"><span class="no">03</span>两个判决性现象：逆行与金星相位<span class="jp">二つの決定的現象</span></h2>
+
+  <h3 class="sub" id="s3-1">逆行：同一个现象，两种解释</h3>
+  <p>行星在恒星背景上通常自西向东移动，但每隔一段时间会短暂<strong>反向</strong>，划出一个环或 Z 字。火星约每 <strong>780 天</strong>（会合周期）出现一次。</p>
+  <p><strong>托勒密的解释</strong>：让行星在本轮上转，本轮圆心沿均轮绕地球转。叠加结果自然出现环——但每颗行星的环都要单独调参。</p>
+  <p><strong>哥白尼的解释</strong>：环<strong>根本不存在</strong>。地球在内圈跑得更快，超越外行星的那段时间里，外行星看起来在倒退。这是纯粹的<strong>视差效应</strong>——不需要任何新装置。</p>
+  <div class="margin-note">
+    <b>作品里最漂亮的一场戏</b>
+    第2章，奥科吉的同僚格拉斯用自己的身体演示这件事：<strong>自己绕圈走，让奥科吉在内圈跑</strong>——地球超越火星的那一瞬间，火星看起来在倒退。一个代斗士用跑步解释了天文学。这也是"不需要仪器也能理解"的极少数例子。
+  </div>
+
+  <h3 class="sub" id="s3-2">金星相位：真正能判生死的那个</h3>
+  <p>逆行是"哪个更简洁"的问题，金星相位是"哪个是错的"的问题。几何关系很干脆：</p>
+  <p><strong>托勒密体系</strong>：金星本轮的圆心始终位于日地连线上 ⇒ 金星永远处于地球与太阳之间 ⇒ 相位角恒 ≥ 90° ⇒ <strong>被照比例恒 ≤ 50%，凸相不可能出现</strong>。</p>
+  <p><strong>哥白尼体系</strong>：金星绕日、轨道在地球之内 ⇒ 相位角可取 0°–180° ⇒ 凸相与满相必然出现。</p>
+  <p>所以在作中的模型设定下：<strong>观测到一次凸相，托勒密式地心说即被排除。</strong>这就是第2章皮耶斯特伯爵（ピャスト伯）提出"满相的金星"作为条件的原因——它是一个设计完美的判决性观测。</p>
+  <div class="margin-note margin-note--warn">
+    <b>但这个论证的适用范围需要说清（本页补充，非原作内容）</b>
+    它几何上排除的是<strong>托勒密式地心说</strong>这一整类模型：在《天文学大成》里，水星与金星的本轮圆心始终位于（平）太阳连线上，且传统宇宙排序把金星整体放在太阳之下侧——金星<strong>永远到不了太阳背后</strong>，凸相与满相<strong>几何上就不会出现</strong>，不只是"看不到"。<span class="tag tag--sure">确证</span><br>
+    而<strong>第谷体系</strong>（金星绕太阳、太阳绕地球）给出<strong>与哥白尼完全相同的相位几何</strong>——满相照样出现。<strong>1610 年伽利略看到完整相位后出局的是托勒密式体系，第谷与哥白尼都存活</strong>；这一观测区分不了后两者。<span class="tag tag--sure">确证</span><br>
+    作品把"满相的金星"径直当作"地球在动"的判据，跳过了"它只证明金星绕太阳"这一步——史实上它只能钉死"金星的中心是太阳"。作中的二元对立是对论战的提纯。<span class="tag tag--warn">本页分析</span>
+  </div>
+  <div class="kp kp--red">
+    <div class="kp__head"><h3 class="kp__name">但它有一个致命的实际困难</h3></div>
+    <p>金星满相发生在<strong>上合</strong>，此时它在太阳<strong>背后</strong>（日金地距约 1.72 AU、角直径最小），<strong>不可见</strong>；而半相出现在最大离角（约 46°），此时最容易观测。</p>
+    <p>更要紧的是：金星角直径<strong>不足 1 角分</strong>，人眼分辨率约 1 角分——<strong>相位肉眼根本无法分辨</strong>。人类要等到 <strong>1610 年末伽利略</strong>把望远镜转向金星，才第一次看到它的相位（<strong>1613</strong> 年《关于太阳黑子的书信》正式发表；<strong>1611 年 4 月</strong>罗马学院耶稣会天文学家应贝拉明要求独立确认）。</p>
+    <p>所以第2章无论奥科吉（オクジー）视力多好都不可能完成这个观测。<strong>他们缺的不是眼睛，是一百四十年后才会造出来的工具。</strong></p>
+  </div>
+</section>
+
+<section class="sec reveal" id="s3b">
+  <h2 class="fol-head"><span class="no">03+</span>原作说的到底是哪个模型<span class="jp">原作のモデル</span></h2>
+  <p class="lede">历史上"地球不是中心"其实有<strong>两个</strong>候选模型，很容易被混为一谈。本节把原作的主张钉死，并逐条给出依据。</p>
+
+  <div class="tblwrap">
+    <table class="tbl">
+      <caption>三个体系的判别特征</caption>
+      <thead><tr><th>体系</th><th>地球</th><th>太阳</th><th>火星</th><th>金星能否满相</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>托勒密（地心）</strong></td>
+          <td>静止于中心</td>
+          <td>绕地球，1 年一周</td>
+          <td>绕地球（本轮 + 均轮），687 日一周，<strong>与太阳无关联</strong></td>
+          <td><strong>不能</strong>（本轮圆心绑在太阳连线方向、金星始终在太阳近侧 ⇒ 凸相／满相几何上不出现）</td>
+        </tr>
+        <tr>
+          <td><strong>第谷（地心—日心混合）</strong></td>
+          <td>静止于中心</td>
+          <td>绕地球，1 年一周</td>
+          <td><strong>绕太阳</strong></td>
+          <td><strong>能</strong>（金星绕太阳 ⇒ 与哥白尼同样的相位几何）</td>
+        </tr>
+        <tr>
+          <td><strong>哥白尼（日心）</strong></td>
+          <td><strong>绕太阳，1 年一周，并自转</strong></td>
+          <td>位于中心</td>
+          <td>绕太阳，687 日一周</td>
+          <td><strong>能</strong>（且必然出现）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kp">
+    <div class="kp__head"><h3 class="kp__name">结论：原作说的是哥白尼日心说，不是第谷体系</h3></div>
+    <p>四条依据，逐条可核：</p>
+    <p><strong>① 术语</strong>：全作一律使用「<strong>地動説</strong>」——字面意思是"地球<strong>动</strong>"。第谷体系恰恰把地球留在中心<strong>静止不动</strong>，用它命名自相矛盾。中文维基亦写作「地動說（<strong>又稱日心說</strong>）」，且「第谷」在全条目中出现 <strong>0 次</strong>。<span class="tag tag--sure">已核</span></p>
+    <p><strong>② 叙事核心</strong>：作品的命题始终是"<strong>地球在动</strong>"——从题名「チ。」（作者自述：句点表示大地静止，「チ」的一撇切入后静止之物开始运动），到 EP 2 的标题「今から、地球を動かす」（从现在开始，推动地球）。第谷体系不涉及地球运动。<span class="tag tag--sure">已核</span></p>
+    <p><strong>③ 史实锚点</strong>：作中那本书叫《关于地球的运动》，对应哥白尼 <span class="yr">1543</span> 年的 <em>De revolutionibus orbium coelestium</em>；最终章的阿尔伯特·布鲁泽夫斯基（アルベルト・ブルゼフスキ）是<strong>哥白尼的老师</strong>。而第谷生于 <span class="yr">1546</span> 年，比这本书还晚三年。<span class="tag tag--sure">已核</span></p>
+    <p><strong>④ 判据逻辑</strong>：石箱主张"行星的中心是太阳"，并以"满相的金星"为判据。几何上它确证的正是"金星绕太阳"——足以排除托勒密式地心说；但第谷体系同样满足这条判据，<strong>单凭它区分不了第谷与哥白尼</strong>（1610 年后的史实正是如此）。作品以"地球在动"为目标而把它用作直接判据，是叙事上的提纯；结合 ①–③ 的语境，原作所指仍是哥白尼体系。<span class="tag tag--warn">本页分析</span></p>
+  </div>
+
+  <div class="margin-note">
+    <b>那第谷体系为什么值得单独一提</b>
+    因为它是<strong>历史上真实存在过、而且一度是主流</strong>的折中方案：它接受了哥白尼的大部分几何（行星绕太阳），却保住了地球静止，因此<strong>不触动神学</strong>。17 世纪耶稣会天文学家大量采用它。<br>
+    对本作而言它是一个有用的对照：<strong>如果作品中的人提出的是第谷体系，他们大概不会被处死</strong>——因为那个模型不主张地球在动。作品选择让他们主张哥白尼体系，正是选择了代价最高的那一条路。<span class="tag tag--warn">本页分析</span>
+  </div>
+</section>
+
+<section class="sec reveal" id="s4">
+  <h2 class="fol-head"><span class="no">04</span>交互演示：本轮-均轮<span class="jp">対話デモ</span></h2>
+  <p class="lede">下面这个演示可以自己动手：切换"地心／日心／第谷"三种模型，看同一颗行星在同一时间里的轨迹差别。日心模式下会出现一条<strong>视轨迹带</strong>——那就是从地球看出去，火星在恒星背景上画出的路径，包括它的逆行段。</p>
+
+  <div class="viz">
+    <div class="viz__cap">
+      <h3>本轮-均轮交互演示</h3>
+      <span>火星参数：恒星周期 687 日 · 会合周期 780 日 · 轨道半径比 1 : 1.524 · 偏心率 0.093（此处简化为正圆）</span>
+    </div>
+
+    <div class="toolbar" role="group" aria-label="演示控制">
+      <button type="button" class="pill" id="demo-toggle" aria-pressed="true">暂停</button>
+      <button type="button" class="pill" id="demo-reset">重置</button>
+      <label for="demo-speed">速度（1× ＝ 5 秒走完地球一年）</label>
+      <input type="range" class="field" id="demo-speed" min="1" max="12" value="1" step="1"
+             style="flex:0 1 160px" aria-describedby="demo-speed-hint">
+      <span id="demo-speed-hint" class="count">1×</span>
+      <span class="count" id="demo-day">第 0 日</span>
+      <span class="count" id="demo-earth">地球 0.0 周</span>
+    </div>
+
+    <div class="svgwrap">
+      <svg id="demo-svg" viewBox="0 0 720 360" width="720" height="360" role="img"
+           aria-label="本轮-均轮交互演示：左侧为行星轨道动画，右侧为从地球观测的视轨迹带">
+        <defs>
+          <clipPath id="strip-clip"><rect x="430" y="30" width="270" height="300"/></clipPath>
+        </defs>
+        <text id="demo-title" x="180" y="22" text-anchor="middle" fill="#D4C9AF" font-size="13">地心：均轮 + 本轮</text>
+        <text x="565" y="22" text-anchor="middle" fill="#D4C9AF" font-size="13">从地球看：火星的视轨迹</text>
+
+        <g id="geo-layer">
+          <circle id="geo-deferent" cx="180" cy="180" r="73.2" fill="none" stroke="#46546F" stroke-width="1"/>
+          <circle cx="180" cy="180" r="4" fill="#82AECB"/>
+          <text x="180" y="200" text-anchor="middle" fill="#82AECB" font-size="12.5">地球</text>
+          <line id="geo-sunline" x1="180" y1="180" x2="228" y2="180" stroke="#E9C05A" stroke-width="1.2" opacity=".7"/>
+          <line id="geo-radius" x1="180" y1="180" x2="180" y2="180" stroke="#B4B6A8" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle id="geo-sun" cx="228" cy="180" r="5" fill="#E9C05A"/>
+          <circle id="geo-epi-center" cx="253.2" cy="180" r="3" fill="#A9CEE6"/>
+          <circle id="geo-epi" cx="253.2" cy="180" r="48" fill="none" stroke="#46546F" stroke-width="1"/>
+          <path id="geo-path" d="" fill="none" stroke="#E9C05A" stroke-width="1.6" opacity=".85"/>
+          <circle id="geo-planet" cx="205.2" cy="180" r="6" fill="#E9C05A"/>
+          <text id="geo-cap-1" x="180" y="310" text-anchor="middle" fill="#B4B6A8" font-size="12">黄线＝日地连线（端点即太阳）　蓝点＝本轮圆心（687 日）</text>
+          <text id="geo-cap-2" x="180" y="326" text-anchor="middle" fill="#D4C9AF" font-size="12">两者不同心也不同速——托勒密体系里火星与太阳毫无关联</text>
+        </g>
+
+        <g id="tycho-layer" style="display:none">
+          <circle id="tycho-mars-orbit" cx="228" cy="180" r="73.2" fill="none" stroke="#F7674A" stroke-width="1" opacity=".7"/>
+          <circle id="tycho-mars" cx="301.2" cy="180" r="5.5" fill="#F7674A"/>
+          <text id="tycho-mars-l" x="313.2" y="176" fill="#F7674A" font-size="12.5" text-anchor="start">火星</text>
+          <text x="180" y="310" text-anchor="middle" fill="#B4B6A8" font-size="12">黄线＝日地连线　红圈＝火星绕太阳的轨道（687 日）</text>
+          <text x="180" y="326" text-anchor="middle" fill="#D4C9AF" font-size="12">地球静止，行星绕太阳 ⇒ 视轨迹与日心模式完全相同</text>
+        </g>
+
+        <g id="helio-layer" style="display:none">
+          <circle cx="180" cy="180" r="4.5" fill="#E9C05A"/>
+          <text x="180" y="200" text-anchor="middle" fill="#E9C05A" font-size="12.5">太阳</text>
+          <circle cx="180" cy="180" r="48" fill="none" stroke="#46546F" stroke-width="1"/>
+          <circle cx="180" cy="180" r="73.2" fill="none" stroke="#46546F" stroke-width="1"/>
+          <line id="helio-sight" x1="228" y1="180" x2="253.2" y2="180" stroke="#FF9C86" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle id="helio-earth" cx="228" cy="180" r="5" fill="#82AECB"/>
+          <text id="helio-earth-l" x="240" y="176" fill="#82AECB" font-size="12">地球</text>
+          <circle id="helio-mars" cx="253.2" cy="180" r="5.5" fill="#FF9C86"/>
+          <text id="helio-mars-l" x="265.2" y="176" fill="#FF9C86" font-size="12">火星</text>
+          <path id="helio-path" d="" fill="none" stroke="#FF9C86" stroke-width="1.6" opacity=".8"/>
+          <text x="180" y="316" text-anchor="middle" fill="#B4B6A8" font-size="12.5">粉线：火星绕日的真实轨道（圆）</text>
+        </g>
+
+        <g clip-path="url(#strip-clip)">
+          <rect x="430" y="30" width="270" height="300" fill="rgba(27,35,52,.35)" stroke="#46546F" stroke-width="1"/>
+          <g id="star-bg"></g>
+          <path id="apparent-path" d="" fill="none" stroke="#82AECB" stroke-width="1.8"/>
+          <circle id="apparent-dot" cx="565" cy="300" r="6" fill="#A9CEE6"/>
+          <line x1="430" y1="180" x2="700" y2="180" stroke="#3B475F" stroke-width="1" stroke-dasharray="2 4"/>
+        </g>
+        <text x="565" y="346" text-anchor="middle" fill="#B4B6A8" font-size="12.5">青线：火星的视位置，向左弯处＝逆行</text>
+      </svg>
+    </div>
+
+    <div class="toolbar" role="group" aria-label="模型切换">
+      <button type="button" class="pill" id="mode-geo" aria-pressed="true">地心：均轮 + 本轮</button>
+      <button type="button" class="pill" id="mode-helio" aria-pressed="false">日心：地球超越火星</button>
+      <button type="button" class="pill" id="mode-tycho" aria-pressed="false">第谷：地球静止（补充）</button>
+      <span class="count" id="demo-note">本轮 780 日一周（相对均轮）</span>
+    </div>
+
+    <div class="viz__static">
+      <p><strong>这个演示要说明的三件事（静态版）：</strong></p>
+      <p>① 地心模式下，行星在空间里的真实路径是<strong>一串环</strong>（本轮叠加均轮的结果）。环不是错觉，是这个模型的必然产物。</p>
+      <p><strong>注意地心模式里的两个参照物转速不同</strong>：金线上的太阳 <strong>1 年一周</strong>，蓝点（火星本轮圆心）<strong>687 日一周</strong>。它们既不同心也不同速——因为在托勒密体系里，<strong>火星的运动与太阳毫无关联</strong>，每颗行星都有自己独立调参的一套本轮与均轮。日心体系把这一切收拢成一个原因（地球在动），这正是它的解释力所在。</p>
+      <p>② 日心模式下，火星的真实轨道是一个<strong>圆</strong>，没有环。环只出现在"从地球看"的投影里——当地球在内圈超越火星时，火星看起来在倒退。</p>
+      <p><strong>第谷模式（补充）</strong>：地球静止，太阳绕地球（1 年一周），火星绕太阳（687 日一周）。它给出的<strong>视轨迹与日心模式完全相同</strong>——因为两者的相对几何等价。区别只在于：第谷体系不需要地球动，因此<strong>不触动神学</strong>，历史上曾长期是主流折中方案。金星的满相它<strong>同样给得出</strong>（金星也绕太阳）——满相金星排除的是托勒密式地心说，区分不了第谷与哥白尼。</p>
+      <p>③ 右侧那条青线是<strong>视轨迹</strong>：它在两种模式下完全一样（因为观测事实不随模型改变），差别只在于<strong>哪个模型能更简单地解释它</strong>。</p>
+    </div>
+    <p class="viz__note">参数：火星恒星周期 687 日、会合周期 780 日；均轮半径＝火星轨道 1.524 AU、本轮半径＝地球轨道 1 AU，本轮相对均轮 780 日回转一周（绝对方向 1 年一周、始终背对太阳）；日心模式轨道半径比 1 : 1.524；轨道偏心率 0.093（演示中简化为正圆）。视轨迹带为示意投影：横轴＝视黄经，纵轴＝时间，向左弯曲处即逆行段。</p>
+  </div>
+</section>
+
+<section class="sec reveal" id="s5">
+  <h2 class="fol-head"><span class="no">05</span>三栏台账：10 个知识点<span class="jp">三つ巴の対応表</span></h2>
+
+  <div class="ledger" id="L-01">
+    <div class="ledger__title"><span class="idx">L-01</span><h3>日心说不是哥白尼的发明</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>石箱里的资料来自一条"自远古一路交下来"的链——第2章官方简介用的词是「はるか以前から信念ある者らによって連綿と託されてきた」。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>"日心"这个想法确实非常古老。哥白尼的贡献不是<strong>提出</strong>它，而是给出一个<strong>可计算的数学模型</strong>——这两件事在科学史上差着一千八百年。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">约前 270</span> 萨摩斯的阿里斯塔克斯（Aristarchus of Samos）提出地球绕日、并自转的假说。他的原书已佚，我们是通过<strong>阿基米德《数沙者》</strong>的转述才知道的。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">前 2 世纪</span> 塞琉西亚的塞琉古（Seleucus of Seleucia）据称为该体系做过论证 <span class="tag tag--warn">记载有限</span>。</p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>从阿里斯塔克斯到哥白尼隔了约 1,800 年。中间不是没人想到，是<strong>想到了也算不出来</strong>。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-02">
+    <div class="ledger__title"><span class="idx">L-02</span><h3>《天文学大成》：一本书统治了一千四百年</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>作中的"天动说"是被宗教背书的绝对真理。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>真实情况是：它的权威主要来自<strong>一部技术著作</strong>，而不是教义。这部著作强在能算——预测行星位置、日月食，精度足够用。能用的东西不会被轻易换掉。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">约 150</span> 托勒密在亚历山大里亚写成《数学汇编》（<em>Μαθηματικὴ Σύνταξις</em>）。阿拉伯语传承后被称为 <em>al-majisṭī</em>，拉丁化即 <em>Almagest</em>。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">约 1175</span> 克雷莫纳的杰拉德（Gerard of Cremona）在托莱多把它从阿拉伯语译成拉丁文，欧洲才重新拥有这部书。<span class="tag tag--sure">确证</span></p>
+        <p>书中含 <strong>1,022 颗恒星</strong>的星表（承自希帕霍斯约 850 颗的观测），并记载了<strong>岁差</strong>现象。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>注意这条传承路径：希腊 → 阿拉伯 → 拉丁。如果没有阿拉伯世界的保存与注释，欧洲在 12 世纪根本没有这部书可用。"西方科学"的这条根，是从东方接回来的。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-03">
+    <div class="ledger__title"><span class="idx">L-03</span><h3>均衡点：从托勒密到哥白尼，批评的是同一个东西</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>第1章：拉法尔（ラファウ）长期苦恼于"行星轨迹不够美"。第2章：巴德尼（バデーニ）判定石箱资料"完成度不足以发表"。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>"美"在天文学史上不是修辞，是一个<strong>具体的技术判据</strong>：匀速圆周运动。放弃它等于承认天界不完美——这在当时的自然哲学里是重大让步。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">14 世纪</span> 大马士革的伊本·沙提尔（Ibn al-Shatir）用双本轮消除了均衡点，其数学结构与哥白尼后来的方案高度相似 <span class="tag tag--warn">影响路径学界有争议</span>。</p>
+        <p><span class="yr">1482/83</span> 布鲁泽夫斯基（Wojciech Brudzewski）在克拉科夫批评波伊巴赫体系中"本轮在一个圆上运动、其匀速却以另一个圆为参照"之处；<span class="yr">约 1514</span> 哥白尼《短论》明确表示自己关心的是<strong>同一个问题</strong>。科学史研究（Malpangotto, <em>AHES</em>, <span class="yr">2016</span>）据此认为这是哥白尼研究的原始动机。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">1543</span> 哥白尼在《天体运行论》中反复攻击均衡点，称其"既不均匀，也不合理"。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>哥白尼的主要动机是<strong>恢复匀速圆周的美</strong>，不是提高预测精度——他的模型精度并不显著优于托勒密。这是"美学判据驱动科学革命"最清楚的案例之一。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-04">
+    <div class="ledger__title"><span class="idx">L-04</span><h3>哥白尼也没有剃掉本轮</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>石箱的三条主张：① 行星的中心是太阳　② 轨道是真圆　③ 行星等速运行。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>这三条里<strong>只有第一条是对的</strong>。哥白尼保留了正圆与匀速，因此仍然需要本轮与偏心圆——他的模型并不比托勒密"简单"多少。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">1609</span> 开普勒《新天文学》提出第一定律（<strong>椭圆轨道</strong>，太阳在一个焦点上）与第二定律（<strong>面积速度恒定</strong>）；<span class="yr">1619</span>《世界的和谐》提出第三定律。<span class="tag tag--sure">确证</span></p>
+        <p>也就是说：真正剃掉本轮的是开普勒，而他能做到，是因为用了<strong>第谷·布拉赫</strong>精度达 1–2 角分的观测数据——比前人高一个量级。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>所以"日心说胜利"不是一次事件，是三步：换参考系（哥白尼 1543）→ 换轨道形状（开普勒 1609）→ 换解释框架（牛顿 1687）。作品只写到第一步之前。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-05">
+    <div class="ledger__title"><span class="idx">L-05</span><h3>为什么"测不到视差"曾被视为反证</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>作品没有正面处理这个问题，但它是全书沉默的背景：他们连"证明"的门槛都摸不到。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>如果地球真的绕日运动，那么近处恒星相对远处背景应该有<strong>周年视差</strong>。托勒密正是用"观测不到视差"来论证地球静止。</p>
+        <p>这个论证在逻辑上完全有效——问题在于前提：<strong>恒星远比当时任何人想象的更远</strong>。视差不是不存在，是小到肉眼与早期仪器都测不出来。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">1838</span> 贝塞尔（Friedrich Bessel）测得<strong>天鹅座 61</strong> 的视差约 0.314 角秒，这是首个被确认的恒星视差。<span class="tag tag--sure">确证</span></p>
+        <p>作为尺度参考：比邻星视差 0.768 角秒（最近的恒星），天狼星 0.379 角秒。而人眼分辨率约 <strong>60 角秒</strong>——差了<strong>两个数量级以上</strong>。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>这是科学史上"阴性证据"最著名的一次误用：<strong>没测到 ≠ 不存在</strong>，只说明仪器不够。第2章皮耶斯特伯爵要的观测，性质上完全一样。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-06">
+    <div class="ledger__title"><span class="idx">L-06</span><h3>仪器：从星盘到象限仪</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>作中的天文研究所有观测记录、有研究助手、有"宇宙论大家"——但没有任何望远镜。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>望远镜之前的观测靠三类工具：<strong>星盘</strong>（astrolabe，可解球面天文问题）、<strong>象限仪</strong>（quadrant，测高度角）、<strong>十字测天仪</strong>（cross-staff / 雅各布杖，测角距）。它们都是<strong>角度测量装置</strong>，测不出距离。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">1252</span> 前后卡斯蒂利亚的阿方索十世主持编成<strong>《阿方索星表》</strong>，成为此后近三百年的标准星表。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">1463</span> 波伊巴赫（Peurbach）《行星新理论》；其弟子雷吉奥蒙塔努斯（Regiomontanus）续成《方位表》，并自 <span class="yr">1474</span> 起在纽伦堡刊行<strong>星历表</strong>。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">1576–1597</span> 第谷·布拉赫在汶岛天文台（Uraniborg）把肉眼观测精度推到 <strong>1–2 角分</strong>——这是望远镜之前的天花板。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>第2章巴德尼之所以能"完成"地动说，靠的是皮耶斯特伯爵留下的庞大观测记录。<strong>数据比理论先存在</strong>——这是天文学史的常态。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-07">
+    <div class="ledger__title"><span class="idx">L-07</span><h3>历法：天文学为什么是教会的刚需</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>作中的教会迫害天文学，同时又有天文研究所、有"宇宙论大家"。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>这个矛盾在史实里并不存在，因为教会是天文学<strong>最大的资助方之一</strong>。原因很实际：<strong>复活节的日期必须算</strong>。儒略历每年比回归年长约 11 分钟，累积到 16 世纪已偏差十天，而复活节依赖于春分——这是必须修的技术问题。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">1473</span> 克拉科夫第一件印刷品就是一部<strong>天文历</strong>（<em>Almanach Cracoviense ad annum 1474</em>）——历书是当时最稳定的印刷商品之一。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">1582</span> 格里高利十三世颁行<strong>格里高利历</strong>，删除 10 天并修改闰年规则。<span class="tag tag--sure">确证</span></p>
+        <p>哥白尼本人也参与过历法改革讨论；耶稣会天文学家在 17–18 世纪是欧洲最活跃的天文观测群体之一。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>这条直接反驳"教会＝反科学"：迫害天文学的机构，同时也是给它发工资、给它建天文台、给它印历书的机构。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-08">
+    <div class="ledger__title"><span class="idx">L-08</span><h3>金星：一颗行星的两个名字，与它的 584 天</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>「満ちた金星」（满相的金星）是第2章的核心条件。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>金星是<strong>内行星</strong>（轨道在地球之内），因此它与太阳的角距有上限——<strong>最大离角约 46°</strong>（因轨道偏心率在 45–47° 间变动）。这就是为什么金星只能在黄昏或黎明出现，从不在午夜。</p>
+        <p>它的<strong>会合周期为 584 天</strong>：从一次"新"到下一次"新"。古人早就注意到这个周期，也因此把它当成两个天体（晨星与昏星）。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">9 世纪</span> 巴塔尼（al-Battani）通过系统观测把金星会合周期精化到约 <strong>584.5 天</strong>。<span class="tag tag--sure">确证</span></p>
+        <p>古代与中世纪记录普遍注意到金星的亮度变化，但因肉眼无法分辨相位，<strong>没有人把它归因于位相</strong>。<span class="tag tag--sure">确证</span></p>
+        <p>相位序列：上合（满，不可见）→ 凸相 → 大距（半相，最易观测）→ 眉月（最亮、视直径最大）→ 下合（新，不可见）。</p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>"最亮的时候是眉月、最圆的时候看不见"——这个反差正是判决性观测难做的根本原因。自然界没有义务把证据放在容易看到的地方。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-09">
+    <div class="ledger__title"><span class="idx">L-09</span><h3>火星：780 天的钟，与它的偏心轨道</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>第2章：格拉斯（グラス）因观测<strong>火星</strong>而重新找到活下去的理由。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>选火星不是随机的。在所有肉眼行星里，<strong>火星的轨道偏心率最大（0.093）</strong>，因此它的运动偏离匀速圆周最严重——它是最能暴露托勒密体系问题的行星。开普勒正是靠火星数据推出椭圆轨道的。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p>火星恒星周期 <strong>687 日</strong>、会合周期 <strong>780 日</strong>；均轮 687 日一周，本轮相对均轮 780 日一周（绝对方向 1 年一周、始终背对太阳）。<span class="tag tag--sure">确证</span></p>
+        <p><span class="yr">1600</span> 第谷去世前把二十年火星观测数据交给开普勒；<span class="yr">1609</span> 开普勒据此发表椭圆轨道——他自述曾<strong>与"火星的 8 角分误差"缠斗多年</strong>，正是这个不肯消失的小误差逼他放弃了正圆。<span class="tag tag--sure">确证</span></p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>作品让一个想死的人因为观测火星而活下来，而火星恰好是历史上真正推翻天动说的那颗行星。这个选角不是巧合。</div>
+    </div>
+  </div>
+
+  <div class="ledger" id="L-10">
+    <div class="ledger__title"><span class="idx">L-10</span><h3>傅科摆：一个不需要星星的证明</h3></div>
+    <div class="ledger__grid">
+      <div class="ledger__cell is-fiction"><div class="ledger__label">原作</div>
+        <p>作品在 1468 年结束。它没有写到任何"证明成功"的时刻。</p>
+      </div>
+      <div class="ledger__cell is-theory"><div class="ledger__label">现实</div>
+        <p>"地球在动"其实包含两个不同的命题：<strong>公转</strong>与<strong>自转</strong>。它们的证据来得很晚，而且是分开来的——公转靠恒星视差（1838），自转靠一个不需要看星星的实验。</p>
+      </div>
+      <div class="ledger__cell is-history"><div class="ledger__label">史实</div>
+        <p><span class="yr">1851</span> 傅科（Léon Foucault）在巴黎先贤祠用 67 米长的摆公开演示：摆动平面相对地面缓慢转动，其速率随纬度变化——这是<strong>地球自转的直接力学证明</strong>，且不需要任何天文观测。<span class="tag tag--sure">确证</span></p>
+        <p>时间线：公转证据 <span class="yr">1838</span>（贝塞尔）→ 自转证据 <span class="yr">1851</span>（傅科）。距离哥白尼出版已过去 <strong>308 年</strong>与 <strong>308 年</strong>。</p>
+      </div>
+      <div class="ledger__ask"><b>延伸追问</b>一个命题从提出到被直接证明花了 2,100 年，而在这期间它已经改变了整个欧洲的世界观。<strong>观念的改变不需要等到证明。</strong>这既是本作最动人的地方，也是它最危险的地方。</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal" id="s6">
+  <h2 class="fol-head"><span class="no">06</span>图：尺度对比<span class="jp">図解・スケール</span></h2>
+  <p class="lede">本页反复出现"看不见"三个字。下面把关键角尺度放在同一把尺子上。</p>
+  <div class="viz">
+    <div class="viz__cap"><h3>肉眼能分辨的，与需要望远镜的</h3><span>ECharts · 对数刻度 · 单位：角秒</span></div>
+    <div id="astro-scale" class="chart"></div>
+    <div class="viz__static">
+      <p><strong>若图表库未加载，这里是同一张图的文字版（角尺度，单位角秒）：</strong></p>
+      <table class="tbl">
+        <thead><tr><th>对象</th><th class="num">角尺度</th><th>肉眼可见？</th></tr></thead>
+        <tbody>
+          <tr><td>满月直径</td><td class="num">1,800″（30 角分）</td><td>可见</td></tr>
+          <tr><td>木星视直径（冲日时）</td><td class="num">约 50″</td><td>勉强可辨为圆面</td></tr>
+          <tr><td><strong>人眼分辨率极限</strong></td><td class="num"><strong>约 60″（1 角分）</strong></td><td>—</td></tr>
+          <tr><td>火星视直径（大冲）</td><td class="num">约 25″</td><td>不可辨</td></tr>
+          <tr><td>金星最大视直径</td><td class="num">约 60″</td><td>临界，相位不可辨</td></tr>
+          <tr><td>第谷观测精度</td><td class="num">60–120″</td><td>—</td></tr>
+          <tr><td>天狼星视差</td><td class="num">0.379″</td><td>不可</td></tr>
+          <tr><td>天鹅座 61 视差</td><td class="num">0.314″</td><td>不可（1838 年测得）</td></tr>
+          <tr><td>比邻星视差</td><td class="num">0.768″</td><td>不可</td></tr>
+        </tbody>
+      </table>
+      <p>人眼极限（约 60 角秒）与恒星视差（约 0.3–0.8 角秒）之间差<strong>约两个数量级</strong>。</p>
+    </div>
+    <p class="viz__note">这就是"测不到视差"长期被当作地球静止的证据的原因：不是逻辑错，是尺度差太远。<span class="tag tag--warn">各项数值为通行参考值，随观测条件有小幅变动</span></p>
+  </div>
+</section>
+
+<section class="sec reveal" id="s7">
+  <h2 class="fol-head"><span class="no">07</span>对位：作品的天文设定 ↔ 史实<span class="jp">対応表</span></h2>
+  <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>作品中的设定</th><th>史实对应</th><th>准确性</th></tr></thead>
+      <tbody>
+        <tr><td>拉法尔（ラファウ）苦恼于"行星轨迹不够美"</td><td>均衡点破坏匀速圆周；哥白尼攻击的正是这一点</td><td><span class="tag tag--sure">准确</span></td></tr>
+        <tr><td>石箱三条主张：日心 / 真圆 / 等速</td><td>哥白尼保留正圆与匀速，因此仍需本轮</td><td><span class="tag tag--sure">准确</span>（含"只有第一条对"）</td></tr>
+        <tr><td>巴德尼（バデーニ）"完成"了地动说</td><td>1543 年之前无人完成；开普勒 1609 才剃掉本轮</td><td><span class="tag tag--warn">虚构许可</span></td></tr>
+        <tr><td>"满相的金星"作为判决性观测</td><td>几何上完全成立：托勒密下被照比例恒 ≤ 50%</td><td><span class="tag tag--sure">准确</span></td></tr>
+        <tr><td>奥科吉（オクジー）的视力再好也做不到</td><td>金星角直径 &lt; 1 角分，相位肉眼不可分辨</td><td><span class="tag tag--sure">准确</span>（作品未必刻意，但成立）</td></tr>
+        <tr><td>格拉斯（グラス）用跑步演示火星逆行</td><td>地球超越外行星的视差效应，无需仪器即可理解</td><td><span class="tag tag--sure">准确</span></td></tr>
+        <tr><td>选火星作为观测对象</td><td>火星偏心率 0.093 最大，最能暴露体系问题；开普勒正是靠火星数据</td><td><span class="tag tag--sure">准确</span></td></tr>
+        <tr><td>作中书名《关于地球的运动》</td><td><em>De revolutionibus orbium coelestium</em>，1543，日译『天球回転について』</td><td><span class="tag tag--sure">准确</span></td></tr>
+        <tr><td>阿尔伯特写《行星新理论》注释书</td><td>布鲁泽夫斯基《Commentariolum super Theoricas novas Georgii Purbachii》</td><td><span class="tag tag--sure">准确</span></td></tr>
+        <tr><td>教会有天文研究所却迫害天文学</td><td>史实上教会是天文最大资助方之一（历法、耶稣会天文台、大教堂子午线）</td><td><span class="tag tag--myth">虚构，且与史实相反</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="margin-note margin-note--warn">
+    <b>最后一行的意思</b>
+    本作在<strong>技术细节</strong>上异常准确（几何、周期、判据、仪器限制全部成立），却在<strong>社会背景</strong>上与史实相反。这不是疏忽——作者明确说过迫害是虚构，而且"人们误以为有过迫害"这件事本身就是主题之一。<br>
+    正确的读法：<strong>把它当作一部天文学史极其严谨、而社会史刻意虚构的作品。</strong>
+  </div>
+</section>
+
+<script>
+(function () {
+  function __chartsInit() {
+  if (!window.CHI) return;
+  var T = CHI.THEME;
+
+  /* ============ 1. 尺度对比图 ============ */
+  CHI.chart('astro-scale', function (inst) {
+    var rows = [
+      ['满月直径', 1800, '30 角分 · 肉眼可见'],
+      ['人眼分辨率极限', 60, '约 1 角分'],
+      ['金星最大视直径', 60, '临界；相位不可分辨'],
+      ['木星视直径（冲日）', 50, '勉强可辨圆面'],
+      ['火星视直径（大冲）', 25, '不可辨'],
+      ['比邻星视差', 0.768, '最近的恒星'],
+      ['天狼星视差', 0.379, '—'],
+      ['天鹅座 61 视差', 0.314, '1838 年贝塞尔测得']
+    ];
+    inst.setOption(CHI.baseOption({
+      grid: { left: 20, right: 40, top: 30, bottom: 56, containLabel: true },
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: '#1B2334', borderColor: T.inkLine, borderWidth: 1,
+        textStyle: { color: T.vellum, fontFamily: T.fontUI, fontSize: 12 },
+        formatter: function (p) {
+          return '<b>' + p.name + '</b><br>' + p.value + ' 角秒<br>' + rows[p.dataIndex][2];
+        }
+      },
+      xAxis: CHI.axisStyle({
+        type: 'log', min: 0.2, max: 5000,
+        name: '角尺度（角秒，对数刻度）', nameLocation: 'middle', nameGap: 34,
+        axisLabel: { color: T.vellumFaint, fontFamily: T.fontMono, fontSize: 11 }
+      }),
+      yAxis: CHI.axisStyle({
+        type: 'category',
+        data: rows.map(function (r) { return r[0]; }).reverse(),
+        axisLabel: { color: T.vellumDim, fontFamily: T.fontUI, fontSize: 11.5 },
+        splitLine: { show: false }
+      }),
+      series: [{
+        type: 'bar',
+        barWidth: 15,
+        data: rows.map(function (r) {
+          return {
+            value: r[1],
+            itemStyle: { color: r[1] >= 60 ? T.gold : T.cinnabar }
+          };
+        }).reverse(),
+        label: {
+          show: true, position: 'right', distance: 8,
+          color: T.vellumDim, fontFamily: T.fontMono, fontSize: 11,
+          formatter: function (p) { return p.value + '″'; }
+        },
+        markLine: {
+          silent: true, symbol: 'none',
+          lineStyle: { color: T.azuriteSoft, width: 1.4, type: 'dashed' },
+          label: {
+            color: T.azuriteSoft, fontFamily: T.fontUI, fontSize: 11,
+            formatter: '人眼极限 ≈ 60″'
+          },
+          data: [{ xAxis: 60 }]
+        }
+      }]
+    }));
+  });
+}
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __chartsInit);
+  } else {
+    __chartsInit();
+  }
+})();
+</script>
+
+<script>
+/* 交互演示：完全不依赖任何外部库，也不需要 window.CHI。
+   必须与图表脚本分离——图表库加载失败不应让按钮失效。 */
+(function () {
+  /* ============ 2. 本轮-均轮交互演示（无外部库） ============ */
+  var svg = document.getElementById('demo-svg');
+  if (!svg) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var CX = 180, CY = 180;
+  var AU = 48;                 /* 比例尺：1 AU ＝ 48 px */
+  var R_DEF = AU * 1.524;      /* 均轮半径＝火星轨道 1.524 AU */
+  var R_EPI = AU;              /* 本轮半径＝地球轨道 1 AU */
+  var P_MARS = 687, P_EARTH = 365.25;
+  var R_E_ORB = AU, R_M_ORB = R_DEF;   /* 日心模式：地球 1 AU、火星 1.524 AU（真实比例） */
+  /* 第谷模式：太阳绕地球（半径 AU），火星绕太阳（半径 R_T_MARS＝1.524 AU）。
+     与日心模式仅差一个坐标原点，视轨迹逐点相同。 */
+  var R_T_MARS = R_DEF;
+
+  var el = {
+    title: document.getElementById('demo-title'),
+    geoLayer: document.getElementById('geo-layer'),
+    helioLayer: document.getElementById('helio-layer'),
+    geoRadius: document.getElementById('geo-radius'),
+    geoEpiCenter: document.getElementById('geo-epi-center'),
+    geoEpi: document.getElementById('geo-epi'),
+    geoPath: document.getElementById('geo-path'),
+    geoPlanet: document.getElementById('geo-planet'),
+    helioSight: document.getElementById('helio-sight'),
+    helioEarth: document.getElementById('helio-earth'),
+    helioEarthL: document.getElementById('helio-earth-l'),
+    helioMars: document.getElementById('helio-mars'),
+    helioMarsL: document.getElementById('helio-mars-l'),
+    helioPath: document.getElementById('helio-path'),
+    apparentPath: document.getElementById('apparent-path'),
+    apparentDot: document.getElementById('apparent-dot'),
+    starBg: document.getElementById('star-bg'),
+    day: document.getElementById('demo-day'),
+    earth: document.getElementById('demo-earth'),
+    geoSun: document.getElementById('geo-sun'),
+    geoSunLine: document.getElementById('geo-sunline'),
+    note: document.getElementById('demo-note'),
+    toggle: document.getElementById('demo-toggle'),
+    reset: document.getElementById('demo-reset'),
+    speed: document.getElementById('demo-speed'),
+    speedHint: document.getElementById('demo-speed-hint'),
+    modeGeo: document.getElementById('mode-geo'),
+    modeHelio: document.getElementById('mode-helio'),
+    modeTycho: document.getElementById('mode-tycho'),
+    tychoLayer: document.getElementById('tycho-layer'),
+    tychoMars: document.getElementById('tycho-mars'),
+    tychoMarsL: document.getElementById('tycho-mars-l'),
+    geoCap1: document.getElementById('geo-cap-1'),
+    geoCap2: document.getElementById('geo-cap-2'),
+    tychoMarsOrbit: document.getElementById('tycho-mars-orbit'),
+    geoDeferent: document.getElementById('geo-deferent')
+  };
+
+  /* 恒星背景（固定，用于凸显逆行） */
+  (function stars() {
+    var frag = '';
+    var seed = 7;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for (var i = 0; i < 46; i++) {
+      var x = 432 + rnd() * 266, y = 34 + rnd() * 292, r = rnd() < 0.22 ? 1.5 : 0.9;
+      frag += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="#B4B6A8" opacity="' + (0.28 + rnd() * 0.4).toFixed(2) + '"/>';
+    }
+    el.starBg.innerHTML = frag;
+  })();
+
+  /* 智能标签放置：候选位依次试探，避开静态标注与已放置标签，且不出左盘面板。 */
+  var DYN_LABELS = ['helio-earth-l', 'helio-mars-l', 'tycho-mars-l'];
+  var staticBoxes = null;
+  function getStaticBoxes() {
+    if (!staticBoxes) {
+      staticBoxes = [];
+      svg.querySelectorAll('text').forEach(function (t) {
+        if (DYN_LABELS.indexOf(t.id) >= 0) return;
+        if (!t.getBBox) return;   // 无 SVG 布局引擎的环境（jsdom）跳过，退化为固定放置
+        var b = t.getBBox();
+        staticBoxes.push({ x: b.x - 3, y: b.y - 3, w: b.width + 6, h: b.height + 6 });
+      });
+    }
+    return staticBoxes;
+  }
+  function boxHits(b, list) {
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      if (!(b.x + b.w < f.x || f.x + f.w < b.x || b.y + b.h < f.y || f.y + f.h < b.y)) return true;
+    }
+    return false;
+  }
+  function placeLabel(node, x, y, extra) {
+    var w = 26;
+    if (node.getBBox) { try { w = node.getBBox().width || 26; } catch (e) { w = 26; } }
+    var cands = [[12, -14, 'start'], [-12, -14, 'end'], [12, 4, 'start'], [-12, 4, 'end'], [0, 26, 'middle']];
+    var forb = getStaticBoxes().concat(extra || []);
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var bx = c[2] === 'start' ? x + c[0] : c[2] === 'end' ? x + c[0] - w : x - w / 2;
+      var box = { x: bx, y: y + c[1], w: w, h: 15 };
+      if (box.x < 14 || box.x + box.w > 346) continue;
+      if (!boxHits(box, forb)) {
+        node.setAttribute('x', bx.toFixed(1));
+        node.setAttribute('y', (y + c[1] + 12).toFixed(1));
+        node.setAttribute('text-anchor', c[2]);
+        return box;
+      }
+    }
+    node.setAttribute('x', (x + 12).toFixed(1));
+    node.setAttribute('y', (y - 2).toFixed(1));
+    node.setAttribute('text-anchor', 'start');
+    return { x: x + 12, y: y - 14, w: w, h: 15 };
+  }
+
+  var mode = 'geo';
+  var t = 0;                 // 模拟时间（日）
+  var playing = !reduced;
+  var speed = 1;             // 倍率
+  /* 以地球角速度为基准：1× 时地球走完一圈（365.25 日）耗时 5 秒
+     ⇒ 基准速率 = 365.25 / 5 = 73.05 日/秒。与帧率无关。 */
+  var BASE_DAYS_PER_SEC = P_EARTH / 5;
+  var MAXT = 780 * 4;        // 四个会合周期
+  var raf = null;
+  var lastTs = null;
+
+  function geoPos(day) {
+    var a = 2 * Math.PI * day / P_MARS;
+    var cx = CX + R_DEF * Math.cos(a), cy = CY + R_DEF * Math.sin(a);
+    /* 本轮的绝对方向＝反太阳方向（1 年一周）⇒ 相对均轮恰为会合周期 780 日一周，
+       与日心几何给出的火星地心轨迹逐点一致（逆行环约每 780 日一次）。 */
+    var b = 2 * Math.PI * day / P_EARTH + Math.PI;
+    return { px: cx + R_EPI * Math.cos(b), py: cy + R_EPI * Math.sin(b), cx: cx, cy: cy };
+  }
+
+  function helioPos(day) {
+    var ae = 2 * Math.PI * day / P_EARTH;
+    var am = 2 * Math.PI * day / P_MARS;
+    return {
+      ex: CX + R_E_ORB * Math.cos(ae), ey: CY + R_E_ORB * Math.sin(ae),
+      mx: CX + R_M_ORB * Math.cos(am), my: CY + R_M_ORB * Math.sin(am)
+    };
+  }
+
+  /* 视黄经（两种模式给出相同结果，这里用日心几何计算） */
+  function apparentLon(day) {
+    var h = helioPos(day);
+    return Math.atan2(h.my - h.ey, h.mx - h.ex);
+  }
+
+  var STRIP_X0 = 430, STRIP_W = 270, STRIP_Y0 = 30, STRIP_H = 300;
+
+  function stripPoint(day) {
+    var lon = apparentLon(day);
+    var x = STRIP_X0 + ((lon + Math.PI) / (2 * Math.PI)) * STRIP_W;
+    var y = STRIP_Y0 + STRIP_H - (day / MAXT) * STRIP_H;
+    return { x: x, y: y };
+  }
+
+  function pathUpTo(day, step) {
+    var d = '', first = true;
+    for (var k = 0; k <= day; k += step) {
+      var p = stripPoint(k);
+      d += (first ? 'M ' : ' L ') + p.x.toFixed(1) + ',' + p.y.toFixed(1);
+      first = false;
+    }
+    return d;
+  }
+
+  function render() {
+    var isHelio = mode === 'helio';
+    var isTycho = mode === 'tycho';
+    /* 第谷模式复用地心图层的地球与太阳（两者都是"太阳绕地球"），
+       但隐藏托勒密专有的均轮与本轮。 */
+    el.geoLayer.style.display = isHelio ? 'none' : '';
+    el.helioLayer.style.display = isHelio ? '' : 'none';
+    el.tychoLayer.style.display = isTycho ? '' : 'none';
+    el.geoDeferent.style.display = isTycho ? 'none' : '';
+    el.geoEpi.style.display = isTycho ? 'none' : '';
+    el.geoEpiCenter.style.display = isTycho ? 'none' : '';
+    el.geoRadius.style.display = isTycho ? 'none' : '';
+    el.geoPlanet.style.display = isTycho ? 'none' : '';
+    el.geoPath.style.display = isTycho ? 'none' : '';
+    /* 第谷有自己的 caption；托勒密 caption 在第谷模式下隐藏，避免同坐标叠印 */
+    el.geoCap1.style.display = isTycho ? 'none' : '';
+    el.geoCap2.style.display = isTycho ? 'none' : '';
+    el.title.textContent = isHelio ? '日心：地球超越火星'
+      : (isTycho ? '第谷：地球静止，火星绕太阳' : '地心：均轮 + 本轮');
+
+    if (isTycho) {
+      /* 太阳位置由下方公共代码计算；此处只放火星（绕太阳） */
+      var sunA0 = 2 * Math.PI * t / P_EARTH;
+      var sx0 = CX + AU * Math.cos(sunA0), sy0 = CY + AU * Math.sin(sunA0);
+      var mA = 2 * Math.PI * t / P_MARS;
+      var mx = sx0 + R_T_MARS * Math.cos(mA), my = sy0 + R_T_MARS * Math.sin(mA);
+      el.tychoMars.setAttribute('cx', mx.toFixed(1));
+      el.tychoMars.setAttribute('cy', my.toFixed(1));
+      placeLabel(el.tychoMarsL, mx, my, []);
+      el.tychoMarsOrbit.setAttribute('cx', sx0.toFixed(1));
+      el.tychoMarsOrbit.setAttribute('cy', sy0.toFixed(1));
+    } else if (isHelio) {
+      var h = helioPos(t);
+      el.helioEarth.setAttribute('cx', h.ex.toFixed(1));
+      el.helioEarth.setAttribute('cy', h.ey.toFixed(1));
+      var bE = placeLabel(el.helioEarthL, h.ex, h.ey, []);
+      el.helioMars.setAttribute('cx', h.mx.toFixed(1));
+      el.helioMars.setAttribute('cy', h.my.toFixed(1));
+      placeLabel(el.helioMarsL, h.mx, h.my, bE ? [bE] : []);
+      el.helioSight.setAttribute('x1', h.ex.toFixed(1));
+      el.helioSight.setAttribute('y1', h.ey.toFixed(1));
+      el.helioSight.setAttribute('x2', h.mx.toFixed(1));
+      el.helioSight.setAttribute('y2', h.my.toFixed(1));
+      var pd = '', first = true;
+      for (var k = 0; k <= t; k += 6) {
+        var q = helioPos(k);
+        pd += (first ? 'M ' : ' L ') + q.mx.toFixed(1) + ',' + q.my.toFixed(1);
+        first = false;
+      }
+      el.helioPath.setAttribute('d', pd);
+    } else {
+      var g = geoPos(t);
+      el.geoEpiCenter.setAttribute('cx', g.cx.toFixed(1));
+      el.geoEpiCenter.setAttribute('cy', g.cy.toFixed(1));
+      el.geoEpi.setAttribute('cx', g.cx.toFixed(1));
+      el.geoEpi.setAttribute('cy', g.cy.toFixed(1));
+      el.geoPlanet.setAttribute('cx', g.px.toFixed(1));
+      el.geoPlanet.setAttribute('cy', g.py.toFixed(1));
+      el.geoRadius.setAttribute('x2', g.cx.toFixed(1));
+      el.geoRadius.setAttribute('y2', g.cy.toFixed(1));
+      var gd = '', f2 = true;
+      for (var j = 0; j <= t; j += 3) {
+        var gg = geoPos(j);
+        gd += (f2 ? 'M ' : ' L ') + gg.px.toFixed(1) + ',' + gg.py.toFixed(1);
+        f2 = false;
+      }
+      el.geoPath.setAttribute('d', gd);
+      /* 日地连线终点之外的标注都依赖 g，必须留在这个分支内 */
+    }
+
+    el.apparentPath.setAttribute('d', pathUpTo(t, 4));
+    var sp = stripPoint(t);
+    el.apparentDot.setAttribute('cx', sp.x.toFixed(1));
+    el.apparentDot.setAttribute('cy', sp.y.toFixed(1));
+    el.day.textContent = '第 ' + Math.round(t) + ' 日';
+    el.earth.textContent = '地球 ' + (t / P_EARTH).toFixed(2) + ' 周';
+
+    /* 地心模式下太阳绕地球（半径 1 AU），角速度＝日心模式下地球的角速度。
+       两种模式看同一个标记，转速必然一致。 */
+    var sunA = 2 * Math.PI * t / P_EARTH;
+    var sx = CX + AU * Math.cos(sunA), sy = CY + AU * Math.sin(sunA);
+    el.geoSun.setAttribute('cx', sx.toFixed(1));
+    el.geoSun.setAttribute('cy', sy.toFixed(1));
+    el.geoSunLine.setAttribute('x2', sx.toFixed(1));
+    el.geoSunLine.setAttribute('y2', sy.toFixed(1));
+  }
+
+  function loop(ts) {
+    if (!playing) return;
+    if (lastTs === null) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;      // 秒
+    lastTs = ts;
+    if (dt > 0.1) dt = 0.1;             // 后台标签页回来时不要跳一大步
+    t += dt * BASE_DAYS_PER_SEC * speed;
+    if (t > MAXT) t -= MAXT;
+    render();
+    raf = window.requestAnimationFrame(loop);
+  }
+
+  function setPlaying(v) {
+    playing = v;
+    el.toggle.textContent = playing ? '暂停' : '播放';
+    el.toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (playing) { lastTs = null; raf = window.requestAnimationFrame(loop); }
+    else if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+  }
+
+  el.toggle.addEventListener('click', function () { setPlaying(!playing); });
+  el.reset.addEventListener('click', function () { t = 0; render(); });
+  el.speed.addEventListener('input', function () {
+    speed = parseInt(el.speed.value, 10) || 1;
+    el.speedHint.textContent = speed + '×';
+  });
+
+  function setMode(m) {
+    mode = m;
+    el.modeGeo.setAttribute('aria-pressed', m === 'geo' ? 'true' : 'false');
+    el.modeHelio.setAttribute('aria-pressed', m === 'helio' ? 'true' : 'false');
+    el.modeTycho.setAttribute('aria-pressed', m === 'tycho' ? 'true' : 'false');
+    el.note.textContent = m === 'geo' ? '本轮 780 日一周（相对均轮）· 太阳 1 年一周'
+      : (m === 'tycho' ? '太阳绕地球 1 年 · 火星绕太阳 687 日'
+        : '火星 687 日一周 · 地球 365.25 日一周');
+    /* 刻意不重置 t：三种模式必须显示同一时刻，才能直接对比 */
+    render();
+  }
+  el.modeGeo.addEventListener('click', function () { setMode('geo'); });
+  el.modeHelio.addEventListener('click', function () { setMode('helio'); });
+  el.modeTycho.addEventListener('click', function () { setMode('tycho'); });
+
+  if (reduced) { el.toggle.textContent = '播放'; el.toggle.setAttribute('aria-pressed', 'false'); }
+  render();
+  if (playing) { raf = window.requestAnimationFrame(loop); }
+})();</script>
+
+<nav class="folio-nav" aria-label="页面切换">
+  <a class="prev" href="final-echo.html"><span class="dir">← 上一页</span><span class="ttl">最终章 尾声·历史回响</span></a>
+  <a class="next" href="timeline.html"><span class="dir">下一页 →</span><span class="ttl">专题 千年时间线</span></a>
+</nav>
+<div class="foot">
+  《地。-关于地球的运动-》作品知识点手册 · 06 专题 天动说与日心说<br>
+  本页为非官方学习整理。原作：魚豊《チ。-地球の運動について-》（小学馆）；动画：MADHOUSE 制作。
+  作品版权归原作者、出版社及相关权利方所有。史实部分均标注来源，未确证之处已显式标记。
+</div>
+</main>
+<nav class="meridian" id="toc" aria-label="页内大纲"></nav>
+</div>
+
+<button class="totop" type="button" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* 多 CDN 容错加载：任一源成功即停；onerror/超时则试下一个 */
+(function () {
+  function loadOne(urls, i) {
+    if (i >= urls.length) return;
+    var s = document.createElement('script');
+    s.src = urls[i];
+    var t = setTimeout(function () { next(); }, 4000);
+    function next() { if (t) { clearTimeout(t); t = null; } s.onload = s.onerror = null; loadOne(urls, i + 1); }
+    s.onload = function () { if (t) { clearTimeout(t); t = null; } };
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  loadOne(['https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js','https://unpkg.com/echarts@6.1.0/dist/echarts.min.js','https://cdn.staticfile.org/echarts/6.1.0/echarts.min.js'], 0);
+  loadOne(['https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js','https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js','https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js'], 0);
+})();
+</script>
+<script src="_shared/script.js" defer></script>
+</body>
+</html>

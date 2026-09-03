@@ -22,6 +22,9 @@ _site/
 __pycache__/
 *.pyc
 
+# Agent 侧工具链的运行产物（agent-kit 的验证报告默认落这里，不进版本库）
+.agent-audits/
+
 # 依赖（如果有）
 # node_modules/
 # package.json

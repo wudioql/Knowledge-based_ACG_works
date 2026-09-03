@@ -1,0 +1,4 @@
+# 运行验证脚本时的产物，不要提交
+assets/audits/
+node_modules/
+__pycache__/

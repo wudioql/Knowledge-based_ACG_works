@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一篇 · 手册标题</title>
+<link rel="stylesheet" href="_shared/style.css">
+<script defer src="_shared/script.js"></script>
+</head>
+<body data-nav="left" data-outline="sticky">
+    <!-- 目录方位与大纲形态：改这两个属性即可换视图，不必重写结构。
+         可选 data-nav=left|right|top|inline、data-outline=sticky|static|scroll|details|drawer（见 _shared/style.css 顶部注释） -->
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="site-head">
+  <p class="site-kicker">ACGN 知识手册</p>
+  <p class="site-title">作品名</p>
+</header>
+
+<nav class="site-nav" aria-label="手册主导航">
+  <ul>
+    <li><a href="index.html">总览</a></li>
+    <li><a href="chapter-01.html" aria-current="page">第一篇</a></li>
+    <li><a href="characters.html">人物志</a></li>
+    <li><a href="glossary.html">术语表</a></li>
+    <li><a href="references.html">参考来源</a></li>
+  </ul>
+</nav>
+
+<button class="toc-toggle" type="button" hidden data-disclosure aria-controls="page-toc" aria-expanded="false">
+  本页目录
+</button>
+
+<div class="layout">
+  <!-- 不需要在这里写 hidden：drawer 形态下由 script.js 建立「初始收起」，
+       无 JS 时目录就留在正文流里可读。换 data-outline 时标记一个字都不用改。 -->
+  <nav class="toc" id="page-toc" data-toc aria-label="本页目录">
+    <h2 class="toc-title">本页目录</h2>
+    <ul>
+      <li><a href="#sec-overview">篇章概述</a></li>
+      <li><a href="#m-001">M-001 示例知识单元</a></li>
+      <li><a href="#m-002">M-002 第二个单元</a></li>
+      <li><a href="#sec-details">剧透折叠与键盘可达</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <h1>第一篇 · 篇章标题</h1>
+    <p class="spoiler-note" role="note">本页覆盖第 1-3 卷。</p>
+
+    <section id="sec-overview" aria-labelledby="sec-overview-title">
+      <h2 id="sec-overview-title">篇章概述</h2>
+      <p>这一篇的知识重心是什么。具体机制详见 <a href="#m-001">M-001</a> 与 <a href="#m-002">M-002</a>。</p>
+    </section>
+
+    <section id="units" aria-labelledby="units-title">
+      <h2 id="units-title">知识单元</h2>
+
+      <article id="m-001" class="unit" tabindex="0" aria-labelledby="m-001-title">
+        <h3 id="m-001-title">M-001 示例知识单元标题</h3>
+        <dl class="unit-fields">
+          <dt>原作出处</dt>
+          <dd>第 1 卷第 3 话，具体场景一句话</dd>
+          <dt>原理</dt>
+          <dd>现实知识解释。<span class="cred" data-cred="confirmed">确证</span></dd>
+          <dt>关键变量</dt>
+          <dd>变量 A、变量 B</dd>
+          <dt>现实限制</dt>
+          <dd>现实中的边界条件。<span class="cred" data-cred="inferred">合理推断</span></dd>
+          <dt>作品夸张处</dt>
+          <dd>作品与现实的差异。<span class="cred" data-cred="in-work">作中设定</span></dd>
+        </dl>
+        <p class="unit-src">来源：<a href="references.html#ref-s002">S-002</a></p>
+      </article>
+
+      <article id="m-002" class="unit" tabindex="0" aria-labelledby="m-002-title">
+        <h3 id="m-002-title">M-002 第二个单元：术语与回链</h3>
+        <dl class="unit-fields">
+          <dt>原作出处</dt>
+          <dd>第 2 卷第 7 话，具体场景一句话</dd>
+          <dt>知识主体</dt>
+          <dd>正文里的术语要回链到术语表：<a href="glossary.html#tm-001">示例术语</a>。</dd>
+          <dt>边界</dt>
+          <dd>存在分歧的说法要并列。<span class="cred" data-cred="disputed">争议</span></dd>
+        </dl>
+        <p class="unit-src">来源：<a href="references.html#ref-s001">S-001</a></p>
+      </article>
+    </section>
+
+    <section id="sec-details" aria-labelledby="sec-details-title">
+      <h2 id="sec-details-title">剧透折叠与键盘可达</h2>
+      <p>「分页剧透提示」策略下，跨范围内容折进面板；<strong>用 <code>hidden</code> / <code>inert</code> 而不是 <code>opacity:0</code></strong>——后者不会把内容移出 Tab 顺序，键盘用户会在屏幕外盲扫。示例见 <a href="#m-002">M-002</a>。</p>
+      <button type="button" class="disclosure" data-disclosure aria-expanded="false" aria-controls="panel-spoiler">展开第 4 卷之后的内容</button>
+      <div id="panel-spoiler" class="unit" hidden inert>
+        <p>面板内容只在展开时进入 Tab 顺序与可访问性树。收起时共享脚本会先把焦点交回按钮，再设 <code>inert</code>，否则焦点被静默丢给 <code>&lt;body&gt;</code>。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <p>数据截止：YYYY-MM-DD</p>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="回到本页顶部">↑</button>
+</body>
+</html>

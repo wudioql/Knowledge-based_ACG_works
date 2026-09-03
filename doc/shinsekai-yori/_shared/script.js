@@ -59,6 +59,30 @@
   var scrollLockCount = 0;
   var scrollLockY = 0;
 
+  // 瞬时（无动画）滚动到指定纵向位置。
+  //
+  // 为什么不能直接 window.scrollTo(0, y)：style.css 里给 <html> 设了
+  // scroll-behavior: smooth，这会让所有"未显式指定 behavior"的程序化
+  // 滚动（包括两参数形式的 scrollTo）都被浏览器当成平滑滚动来执行。
+  // 而 unlockBodyScroll 解锁时的场景是：body 刚从 position:fixed 恢复
+  // 成普通文档流，此刻文档的滚动位置是 0（页面视觉上瞬间回到了顶端），
+  // 紧接着要把它"复原"到打开浮层前的位置——这一步必须是瞬时的，否则
+  // 用户看到的就是"从页面顶端一路平滑滚回原位"，若此时还叠加了锚点
+  // 跳转（点击大纲项），就变成"从顶端一路滚到目标"，而不是从当前
+  // 阅读位置出发。
+  //
+  // 做法：临时用内联样式把 <html> 的 scroll-behavior 压成 auto，滚完
+  // 立即还原。scrollTo 的 auto 行为是同步完成的，所以还原不会影响
+  // 本次滚动；同时兼容所有浏览器（不依赖 behavior:"instant" 枚举值，
+  // 旧版 Safari 传入未知枚举会直接抛 TypeError）。
+  function scrollToInstant(y) {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+
   function lockBodyScroll() {
     if (scrollLockCount === 0) {
       scrollLockY = window.scrollY || window.pageYOffset || 0;
@@ -80,7 +104,8 @@
       document.body.style.left = "";
       document.body.style.right = "";
       document.body.style.width = "";
-      window.scrollTo(0, scrollLockY);
+      // 必须瞬时复原，见 scrollToInstant 的说明。
+      scrollToInstant(scrollLockY);
     }
   }
 

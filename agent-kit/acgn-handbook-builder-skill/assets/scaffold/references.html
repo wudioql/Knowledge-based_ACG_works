@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考来源 · 手册标题</title>
+<link rel="stylesheet" href="_shared/style.css">
+<script defer src="_shared/script.js"></script>
+</head>
+<body data-nav="left" data-outline="sticky">
+    <!-- 目录方位与大纲形态：改这两个属性即可换视图，不必重写结构。
+         可选 data-nav=left|right|top|inline、data-outline=sticky|static|scroll|details|drawer（见 _shared/style.css 顶部注释） -->
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="site-head">
+  <p class="site-kicker">ACGN 知识手册</p>
+  <p class="site-title">作品名</p>
+</header>
+
+<nav class="site-nav" aria-label="手册主导航">
+  <ul>
+    <li><a href="index.html">总览</a></li>
+    <li><a href="chapter-01.html">第一篇</a></li>
+    <li><a href="characters.html">人物志</a></li>
+    <li><a href="glossary.html">术语表</a></li>
+    <li><a href="references.html" aria-current="page">参考来源</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <h1>参考来源</h1>
+  <p>按用途分类，不只堆 URL。每条有独立锚点，正文可精确链接到具体某一条。</p>
+
+  <section id="official" aria-labelledby="official-title">
+    <h2 id="official-title">一、原作与官方资料</h2>
+    <ul class="ref-list">
+      <li id="ref-s001">
+        <a href="https://example.com/official">作品官方网站 · 角色页</a>
+        <span class="ref-use">简中译名以此为准，支撑人物志全部命名</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="authoritative" aria-labelledby="authoritative-title">
+    <h2 id="authoritative-title">二、学术与权威资料</h2>
+    <ul class="ref-list">
+      <li id="ref-s002">
+        <a href="https://example.com/textbook">《XX 学》第 4 版 第 7 章</a>
+        <span class="ref-use">M-001 原理与关键数值的出处</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="encyclopedia" aria-labelledby="encyclopedia-title">
+    <h2 id="encyclopedia-title">三、百科与工具书</h2>
+    <ul class="ref-list"></ul>
+  </section>
+
+  <section id="commentary" aria-labelledby="commentary-title">
+    <h2 id="commentary-title">四、访谈与新闻</h2>
+    <ul class="ref-list"></ul>
+  </section>
+
+  <section id="orientation" aria-labelledby="orientation-title">
+    <h2 id="orientation-title">五、辅助整理</h2>
+    <p>以下仅用于定位线索，不作为事实依据。</p>
+    <ul class="ref-list"></ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>数据截止：YYYY-MM-DD</p>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="回到本页顶部">↑</button>
+</body>
+</html>

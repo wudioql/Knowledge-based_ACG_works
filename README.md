@@ -50,6 +50,13 @@
 │       ├── index.html              # 对应手册主页
 │       ├── ...其他页面...
 │       └── _shared/                # 该手册自己的样式 / 脚本
+├── agent-kit/                      # Agent 侧手册构建工具链（不参与部署，不被项目工具改写）
+│   ├── 01-ACGN手册构建委托模板.md  # 三档委托格式（一句话 / 标准 / 完整 YAML）
+│   ├── 02-ACGN手册构建规则文件.md  # 通用规则，可整份贴进对话
+│   ├── 03-ACGN手册构建经验总结.md  # 审查已有手册时的对照清单
+│   ├── 04-设计取舍与验证记录.md    # 取舍理由与实跑记录
+│   ├── acgn-handbook-builder-skill/  # 可独立安装的 skill（脚本 + 起步骨架 + 模板）
+│   └── tools/check_doc_consistency.py  # kit 自身文档与脚本常量的漂移自检
 ├── scripts/
 │   ├── project_tools.py            # 项目级统一工具入口
 │   └── project_tools_lib/          # 内部按职责拆分的实现模块
@@ -152,6 +159,20 @@ python scripts/project_tools.py update-cdn-versions --dry-run
 ---
 
 ## 新增手册的最低成本流程
+
+### 第零步（可选）：让 Agent 从零开工
+
+如果这本手册准备交给 Agent（Claude / Codex 一类）从零生成，规则与工具都在 `agent-kit/` 里，仓库自身的行为不变：
+
+1. 委托：取 `agent-kit/01-ACGN手册构建委托模板.md` 的合适档位（极简 / 标准 / 完整 YAML）填好；
+2. 规则：把 `agent-kit/02-ACGN手册构建规则文件.md` 整份贴进对话，或直接把 `agent-kit/acgn-handbook-builder-skill/` 装成 skill；
+3. 交付前验证（在项目根目录跑，两个可选参数都不必传）：
+
+```bash
+bash agent-kit/acgn-handbook-builder-skill/scripts/verify_all.sh doc/<folder>
+```
+
+它自动认出兄弟手册当语料、把报告落到仓库根的 `.agent-audits/`（不会往 `doc/` 里塞目录）。这一步与下面三步互不替代：项目级门槛始终是 `project_tools.py verify`。
 
 ### 第一步：放入手册目录
 
@@ -264,6 +285,7 @@ python scripts/project_tools.py update-cdn-versions
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md)：结构、数据流、部署流、维护边界
 - [CONTRIBUTING.md](./CONTRIBUTING.md)：接入与修改流程
+- [agent-kit/README.md](./agent-kit/README.md)：Agent 侧手册构建 kit 的入口（委托模板、规则、skill 与六个检查脚本怎么用）
 
 ---
 

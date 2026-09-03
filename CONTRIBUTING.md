@@ -20,6 +20,14 @@
 如果你准备修改的是某个具体手册内部页面，请先确认那确实是必要行为，而不是项目级问题。
 ---
 ## 2. 新增手册的最简流程
+### 第零步（可选）：委托与规则从 `agent-kit/` 取
+如果这本手册是让 Agent 从零生成的，先从 `agent-kit/` 取三样东西：委托模板（`agent-kit/01-ACGN手册构建委托模板.md`）、规则文件（`agent-kit/02-ACGN手册构建规则文件.md`，可整份贴进对话）、可独立安装的 skill（`agent-kit/acgn-handbook-builder-skill/`）。
+新手册的交付前验证建议直接跑 kit 的六步（在项目根目录，后两个参数都可以省）：
+```bash
+bash agent-kit/acgn-handbook-builder-skill/scripts/verify_all.sh doc/<folder>
+```
+它判的是手册内部质量：结构、链接、索引覆盖、右下角保留区、与兄弟手册的渲染态版式比对、真实浏览器运行时项。报告落 `.agent-audits/`，不写进 `doc/`。
+两套工具互不嵌套：`agent-kit` 不调用 `project_tools.py`，项目工具也不读 `agent-kit/`；仓库级门槛仍是下面第三步的 `python scripts/project_tools.py verify`。
 ### 第一步：放入手册目录
 把新手册放到：
 ```text
@@ -220,6 +228,15 @@ python scripts/project_tools.py strip-home-buttons
 - 本地可先注入到源码中，便于预览最终效果
 - CI 部署前会再次执行注入
 - 因为注入逻辑是幂等的，重复执行不会导致按钮标签不断叠加
+### 6.1 改 `_shared/home-button.css` 时要连带同步的东西
+`agent-kit/` 里那份「右下角保留区」的尺寸是从这个 CSS 抄来的（桌面 `bottom 5.5rem / right 1.5rem / 48×48`，`max-width:768px` 档 `4.5rem / 1rem / 42×42`）。改了它就请连带改三处，否则 kit 的检查会给出过期结论：
+- `agent-kit/acgn-handbook-builder-skill/scripts/check_float_zone.py` 里的 `ZONE` 常量表
+- `agent-kit/acgn-handbook-builder-skill/references/frontend-engineering.md` §10 的数值表
+- `agent-kit/02-ACGN手册构建规则文件.md` §6.8 里写死的尺寸与保留区
+改完跑一遍 kit 自检，它会把文档与常量对不上的地方逐条打出来（期望 `0 项不一致`）：
+```bash
+python3 agent-kit/tools/check_doc_consistency.py
+```
 ---
 ## 7. CDN 外部库版本管理
 
@@ -300,4 +317,5 @@ python scripts/project_tools.py update-cdn-versions
 - `_data/handbooks.json`
 - `scripts/project_tools.py`
 - `.github/workflows/deploy.yml`
+- `agent-kit/README.md`（Agent 侧规则与检查脚本）
 如果你不确定应该改哪里，优先从这几处开始，而不是直接改手册内部页面。

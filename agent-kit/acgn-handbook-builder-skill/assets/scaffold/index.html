@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总览 · 手册标题</title>
+<meta name="description" content="一句话说明这个手册覆盖什么作品、什么范围、能学到什么。">
+<link rel="stylesheet" href="_shared/style.css">
+<script defer src="_shared/script.js"></script>
+</head>
+<body data-nav="left" data-outline="sticky">
+    <!-- 目录方位与大纲形态：改这两个属性即可换视图，不必重写结构。
+         可选 data-nav=left|right|top|inline、data-outline=sticky|static|scroll|details|drawer（见 _shared/style.css 顶部注释） -->
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="site-head">
+  <p class="site-kicker">ACGN 知识手册</p>
+  <p class="site-title">作品名</p>
+</header>
+
+<nav class="site-nav" aria-label="手册主导航">
+  <ul>
+    <li><a href="index.html" aria-current="page">总览</a></li>
+    <li><a href="chapter-01.html">第一篇</a></li>
+    <li><a href="characters.html">人物志</a></li>
+    <li><a href="glossary.html">术语表</a></li>
+    <li><a href="references.html">参考来源</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <h1>作品名 · 知识手册</h1>
+
+  <p class="spoiler-note" role="note">本手册覆盖全部剧情，含结局内容。</p>
+
+  <section id="how-to-read" aria-labelledby="how-to-read-title">
+    <h2 id="how-to-read-title">怎么读这本手册</h2>
+    <p>说明知识模型是什么、为什么这样拆页、推荐从哪里读起。术语首次出现时回链到<a href="glossary.html#tm-001">术语表</a>。</p>
+  </section>
+
+  <section id="knowledge-map" aria-labelledby="knowledge-map-title">
+    <h2 id="knowledge-map-title">知识体系</h2>
+
+    <div class="scroll-x" tabindex="0" role="region" aria-label="知识体系关系图（可横向滚动）">
+      <div class="chart chart-wide" id="chart-map" data-chart="map" style="min-width:960px"></div>
+    </div>
+    <div class="chart-fallback" id="chart-map-fallback">
+      <h3>知识体系（文字版）</h3>
+      <p>人工撰写的文字说明。图表加载失败时显示这段，内容与图表一致，不另写新文案。</p>
+    </div>
+
+    <ul class="unit-list">
+      <li><a href="chapter-01.html#m-001">M-001 示例知识单元</a></li>
+      <li><a href="chapter-01.html#m-002">M-002 第二个单元</a></li>
+    </ul>
+  </section>
+
+  <section id="index-by-domain" aria-labelledby="index-by-domain-title">
+    <h2 id="index-by-domain-title">按知识域索引</h2>
+    <p>每个知识单元至少要从这里或目录被发现一次，否则内容存在但读者永远找不到。</p>
+    <ul>
+      <li><a href="chapter-01.html#m-001">M-001 示例知识单元</a> — 一句话摘要</li>
+      <li><a href="chapter-01.html#m-002">M-002 第二个单元</a> — 术语回链与争议并列</li>
+      <li><a href="characters.html#ch-001">CH-001 中文名（原名）</a> — 该角色承担哪一类知识的展开</li>
+      <li><a href="glossary.html#tm-001">TM-001 示例术语</a> — 一句话释义</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>数据截止：YYYY-MM-DD · 译名规则：简中官方 &gt; 原文 &gt; 英文通行 &gt; 暂译</p>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="回到本页顶部">↑</button>
+</body>
+</html>
