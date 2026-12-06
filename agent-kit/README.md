@@ -55,7 +55,7 @@ Skill 会自动研究、推断覆盖范围与知识模型与视觉主题，产�
 | `03-ACGN手册构建经验总结.md` | 13 节可执行检查点 + 12b 五条过程兜底（幻觉命令 / 失忆 / 作弊达标 / 一条道走到黑 / 静默事故），每条给「怎么测」并标出对应脚本 | 复杂手册或审查阶段附上 |
 | `04-设计取舍与验证记录.md` | 四份产物怎么分工、每条规则落在哪一层、明确不做的事、实跑数字、已知限制 | 想知道「为什么是这一套」时读 |
 | `acgn-handbook-builder-skill/` | 可安装的 Agent Skill：规则的可执行版本（脚本 + 骨架 + 模板 + evals） | 直接调用 |
-| `tools/check_doc_consistency.py` | kit 自检：`01`-`04` ↔ skill ↔ 脚本的共享事实一致性（47 项断言，零依赖） | 改完任何一侧之后跑一遍 |
+| `tools/check_doc_consistency.py` | kit 自检：`01`-`04` ↔ skill ↔ 脚本的共享事实一致性（48 项断言，零依赖） | 改完任何一侧之后跑一遍 |
 
 ---
 
@@ -116,7 +116,7 @@ bash scripts/verify_all.sh assets/scaffold      → PASS 5 · FAIL 0 · SKIP 1�
    有 chromium 但把 node 摘掉（PATH 收窄）    → PASS 4 · FAIL 0 · SKIP 2（12c 与运行时两步如实记 SKIP）
 右下角保留区负向测试（把回顶按钮塞进注入按钮的矩形）→ check_float_zone FAIL 1 + 浏览器审查 4 视口 FAIL，改回后双 0
 注入缺陷负向测试                                → html-lang / disclosure-contract / unit-number-visible 三项检查全部命中
-文档一致性自检 python3 tools/check_doc_consistency.py → 47 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
+文档一致性自检 python3 tools/check_doc_consistency.py → 48 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
 运行时中立扫描 + 软化措辞扫描                   → 双绿灯，零命中（含 2026-09-02 优化后复跑）
 折叠控件真实交互（playwright 点按）             → 收起时 hidden+inert，展开后 aria-expanded=true，收起后焦点留在按钮
 对已交付的 7 本手册实跑保留区检查               → FAIL 2（重叠）· WARN 2（无法静态判定）

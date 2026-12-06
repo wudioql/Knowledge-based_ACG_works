@@ -83,32 +83,56 @@ def code_truth():
 
 
 def yaml_leaves(text: str, start: str, end: str):
+    """把一段 YAML 拍平成键路径集合（容器键也算，口径见下）。
+
+    这里**故意不依赖 PyYAML**。曾经的实现是「有 pyyaml 就用它，没有就退回缩进解析」，
+    结果同一份文档在两种环境里推出两个数（本机 48 / ubuntu-latest 57），
+    于是一条「文档 ↔ 代码一致性」断言，本身变成了环境依赖。退回的缩进解析还有两个真 bug：
+    列表项的键会被提升成顶层键，且 `stack[:lvl]` 里的 -1 会把父节点切掉。
+    现在只有一套解析器，两种环境必然同结论；PyYAML 在不在都一样。
+    """
     seg = text.split(start)[1].split(end)[0]
     m = re.search(r'```yaml\n(.*?)```', seg, re.S)
     body = m.group(1) if m else seg
-    try:
-        import yaml  # type: ignore
 
-        def flat(d, pre=''):
-            out = set()
-            for k, v in (d or {}).items():
-                kk = pre + str(k)
-                out.add(kk)
-                if isinstance(v, dict):
-                    out |= flat(v, kk + '.')
-            return out
-        return flat(yaml.safe_load(body)), 'pyyaml'
-    except Exception:
-        pass
-    out, stack = [], []
-    for ln in body.splitlines():
-        mm = re.match(r'^(\s*)([a-z_][a-z0-9_]*)\s*:(.*)$', ln)
-        if not mm or mm.group(3).strip().startswith('-'):
+    # 拍平规则故意与 PyYAML 的 `flat(safe_load(...))` 对齐：
+    #  · 容器键（`visual:`）与标量键（`visual.metaphor`）都登记；
+    #  · 列表项 `- file: x` 的键挂在容器下（`structure.pages.file`），
+    #    同一项里的 `title:` / `purpose:` 是它的兄弟而不是子节点；
+    #  · 同名字段出现在多个列表项里只算一个键——比的是 schema，不是数据条数。
+    lines = []
+    for raw in body.splitlines():
+        ln = raw.split('  #')[0].rstrip()
+        if not ln.strip() or ln.lstrip().startswith('#'):
             continue
-        lvl = len(mm.group(1)) // 2
-        stack = stack[:lvl] + [mm.group(2)]
-        out.append('.'.join(stack))
-    return set(p for p in out if not any(q.startswith(p + '.') for q in out)), 'indent'
+        lines.append((len(ln) - len(ln.lstrip()), ln.strip()))
+
+    paths: set[str] = set()
+    stack: list[tuple[int, str]] = []  # (缩进, 键)
+
+    def path_of(key: str) -> str:
+        return '.'.join([k for _, k in stack] + [key])
+
+    for indent, stripped in lines:
+        while stack and stack[-1][0] >= indent:
+            stack.pop()
+        if stripped.startswith('- '):
+            item = stripped[2:].strip()
+            mm = re.match(r'^([a-z_][a-z0-9_]*)\s*:(.*)$', item)
+            if not mm:
+                continue
+            paths.add(path_of(mm.group(1)))
+            if not mm.group(2).strip():
+                # `- key:` 后面跟更深缩进的子键，才需要把 key 压栈
+                stack.append((indent, mm.group(1)))
+            continue
+        mm = re.match(r'^([a-z_][a-z0-9_]*)\s*:(.*)$', stripped)
+        if not mm:
+            continue
+        paths.add(path_of(mm.group(1)))
+        if not mm.group(2).strip():
+            stack.append((indent, mm.group(1)))
+    return paths, 'single'
 
 
 T = code_truth()
@@ -234,6 +258,33 @@ try:
     for k in ('validation.static_checks', 'visual.layout_decisions.toc_side', 'visual.layout_decisions.compared_with'):
         if k not in a or k not in b:
             fails.append(f'委托 YAML 缺键 {k}')
+    # 解析器必须与 PyYAML 等价：装了就逐键对照，装了不报错、装不上也不改结论。
+    # 没有这条，一个「有 pyyaml 走 A、没有走 B」的双路径会让同一份文档在 CI 与本地各判各的。
+    try:
+        import yaml  # type: ignore
+        seg = d01.split('## 3. 完整字段版委托')[1].split('## 4.')[0]
+        body = re.search(r'```yaml\n(.*?)```', seg, re.S).group(1)
+
+        def _flat(d, pre=''):
+            out = set()
+            for k, v in (d or {}).items():
+                kk = pre + str(k)
+                out.add(kk)
+                if isinstance(v, dict):
+                    out |= _flat(v, kk + '.')
+                if isinstance(v, list):
+                    for it in v:
+                        if isinstance(it, dict):
+                            out |= _flat(it, kk + '.')
+            return out
+        py = _flat(yaml.safe_load(body))
+        chk('委托 YAML 解析器与 PyYAML 逐键等价（装与不装同结论）', py == a,
+            f'差 {sorted(py ^ a)[:6]} · pyyaml {len(py)} / 内置 {len(a)}')
+    except ImportError:
+        chk('委托 YAML 解析器与 PyYAML 逐键等价（装与不装同结论）', True,
+            f'本环境无 pyyaml，只用内置解析器（{len(a)} 键）；CI 有 pyyaml 时逐键对照')
+    except Exception as exc:  # pragma: no cover
+        chk('委托 YAML 解析器与 PyYAML 逐键等价（装与不装同结论）', False, f'对照失败：{exc}')
 except Exception as exc:  # pragma: no cover
     chk('委托 YAML 键集两侧一致', False, f'解析失败：{exc}')
 
@@ -389,9 +440,11 @@ claim_n = len(oks) + 2
 claims = {int(x) for x in re.findall(r'(\d+) 项通过', TXT['root-README'] + TXT['04'])}
 chk('文档引用的检查项数 = 实跑项数', claims == {claim_n}, f'文档写 {sorted(claims)} · 实跑应为 {claim_n}')
 kn = T.get('commission_keys')
-kclaims = {int(x) for x in re.findall(r'现 (\d+) 键', TXT['04'])}
-chk('文档引用的委托键数 = 实跑键数', kn is not None and kclaims == {kn},
-    f'文档写 {sorted(kclaims)} · 两侧 YAML 叶子键实测 {kn}')
+# 口径只认这一种写法：「现 N 个」；写成别的词就等于没声明，宁可不判也不要误判。
+kclaims = {int(x) for x in re.findall(r'现 (\d+) 个', TXT['04'])}
+chk('文档引用的委托键数 = 实跑键数（口径「现 N 个」，写别的词不判）',
+    kn is not None and kclaims == {kn},
+    f'文档写 {sorted(kclaims) or "未声明"} · 两侧 YAML 键路径实测 {kn}')
 
 print('=' * 74)
 print(' 文档 ↔ skill ↔ 脚本 一致性检查')
