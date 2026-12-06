@@ -45,6 +45,7 @@
   --font-jp:      'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
 
   /* 尺寸 */
+  --bar-height:    130px;
   --max-width:     1320px;
   --content-width: 1140px;
   --gutter:        1.5rem;
@@ -58,7 +59,7 @@
 
 /* --- Reset & Base --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; font-size: 16px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-height, 130px) + 16px); font-size: 16px; }
 body {
   font-family: var(--font-body);
   font-size: 1rem;

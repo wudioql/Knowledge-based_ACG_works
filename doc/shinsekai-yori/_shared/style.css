@@ -95,7 +95,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 80px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -161,7 +161,6 @@ button:focus-visible,
    用容器自身对齐，容器完整的顶部内边距会保留在顶栏下方，不会有
    任何内容被遮挡。*/
 .tab-anchor {
-  scroll-margin-top: 84px;
   outline-offset: 6px;
 }
 
@@ -554,7 +553,7 @@ main {
   position: relative;
 }
 
-section.block { margin-top: 48px; scroll-margin-top: 84px; }
+section.block { margin-top: 48px; }
 section.block:first-child { margin-top: 32px; }
 
 .section-head {
@@ -592,7 +591,6 @@ section.block:first-child { margin-top: 32px; }
 
 .kcard {
   position: relative;
-  scroll-margin-top: 84px;
   background: var(--paper);
   border-radius: var(--radius-outer);
   box-shadow: var(--shadow-card);
@@ -804,7 +802,6 @@ table.info-table:focus-visible {
    ============================================================ */
 
 .chart-frame {
-  scroll-margin-top: 84px;
   background: var(--paper);
   border-radius: var(--radius-outer);
   box-shadow: var(--shadow-card);
@@ -930,7 +927,6 @@ table.info-table tr:hover td { background: rgba(217, 122, 61, 0.05); }
   gap: 20px;
 }
 .person-card {
-  scroll-margin-top: 84px;
   background: var(--paper);
   border-radius: var(--radius-outer);
   box-shadow: var(--shadow-card);
@@ -951,7 +947,6 @@ table.info-table tr:hover td { background: rgba(217, 122, 61, 0.05); }
 
 /* 术语条目 */
 .glossary-item {
-  scroll-margin-top: 84px;
   background: var(--paper);
   border-radius: var(--radius-inner);
   padding: 18px 20px;

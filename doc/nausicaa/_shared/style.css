@@ -65,7 +65,7 @@
 
 /* —————— 重置与基底 —————— */
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 1rem); -webkit-text-size-adjust:100%; }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + .85rem); -webkit-text-size-adjust:100%; }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
@@ -180,6 +180,7 @@ small,.sm{ font-size:.82rem; color:var(--ink-faint); }
 
 .rail-toggle{ display:none; }
 @media (max-width:62rem){
+  html{ scroll-padding-top:calc(var(--header-h) + 3.2rem); }
   /* 注意：这里必须用 minmax(0,1fr) 而非裸 1fr——Grid 轨道在 1fr 写法下
      仍带有隐式的内容最小宽度（min-width:auto），一旦轨道内出现比视口更宽的
      子元素（如本页横向滚动的 Mermaid 图表），整个网格轨道会被撑宽，导致
@@ -399,7 +400,7 @@ h3.fol-head::before{ content:"◈ "; color:var(--spore); font-size:.85em; }
 .folio-nav .nav-title{ font-family:var(--font-display); font-size:.98rem; color:var(--ink); display:block; margin-top:.2rem; }
 .folio-nav .next{ text-align:right; }
 
-.spread,h2.fol-head,h3.fol-head{ scroll-margin-top:calc(var(--header-h) + .8rem); }
+/* 锚点与焦点滚动偏移统一由 html.scroll-padding-top 控制，避免双重叠加 */
 
 /* 跳到主内容：键盘用户的无障碍快捷跳转，默认视觉隐藏（但保留在焦点顺序与可访问性树中），
    聚焦时恢复可见，避免每次都要连续 Tab 跳过顶栏与侧边目录才能进入正文 */

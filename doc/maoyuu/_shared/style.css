@@ -47,7 +47,7 @@
 
 /* —————— 重置与基底 —————— */
 *,*::before,*::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 2.8rem) + .85rem); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -282,8 +282,7 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
 .folio-nav .nav-title { font-family: var(--font-heading); font-size: 1rem; color: var(--ink); display: block; margin-top: .2rem; }
 .folio-nav .next { text-align: right; }
 
-/* —— 页内锚点偏移：避免 sticky 顶栏遮住目标标题 —— */
-.spread, h2.fol-head, h3.fol-head { scroll-margin-top: 4.5rem; }
+/* —— 页内锚点与焦点偏移统一由 html.scroll-padding-top 控制，避免双重叠加 —— */
 
 /* —— 共享导航挂载点：与上方「本卷脉络」用细分隔线区隔 —— */
 .rail__nav { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--rule); }
@@ -371,6 +370,7 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
    ===================================================================== */
 .rail-toggle { display: none; }
 @media (max-width: 62rem) {
+  html { scroll-padding-top: calc(var(--header-h, 2.8rem) + 3.2rem); }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .folio { min-width: 0; max-width: 100%; }
   /* 目录栏停靠区：粘在顶栏正下方，目录入口不再随页面滚走。

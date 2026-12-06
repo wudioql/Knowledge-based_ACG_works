@@ -62,7 +62,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 2.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
+@media (max-width: 1023px) {
+  html { scroll-padding-top: 5rem; }
+}
 
 body {
   margin: 0;
@@ -402,18 +405,9 @@ pre, code, .mermaid {
 .pl-log.is-visible::before {
   transform: scaleY(1);
 }
-.pl-episode { 
-  position: relative; 
-  margin-bottom: 2.6rem; 
-  /* —— 优化：只有在移动端/平板（有吸顶栏）时才需要跳转偏移 —— */
-  scroll-margin-top: 80px; 
-}
-
-/* 宽屏 PC 模式：移除跳转偏移，因为顶栏已隐藏 */
-@media (min-width: 1024px) {
-  .pl-episode {
-    scroll-margin-top: 0;
-  }
+.pl-episode {
+  position: relative;
+  margin-bottom: 2.6rem;
 }
 .pl-episode::before {
   content: "";

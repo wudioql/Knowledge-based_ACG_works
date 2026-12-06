@@ -60,7 +60,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 74px;
   background-color: #161E2D;
   -webkit-text-size-adjust: 100%;
 }
@@ -415,7 +415,6 @@ body::-webkit-scrollbar-thumb:hover { background: #4B5B7C; }
 .main {
   min-width: 0;
   padding: 0 clamp(18px, 4vw, 62px) 100px;
-  scroll-margin-top: 76px;   /* 吸顶仪器栏高度 */
 }
 .main p { max-width: 68ch; }
 
@@ -551,12 +550,8 @@ body::-webkit-scrollbar-thumb:hover { background: #4B5B7C; }
 .dial__spin { animation: dial-spin 78s linear infinite; }
 @keyframes dial-spin { to { transform: rotate(360deg); } }
 
-/* ---------- 7. 正文通用 ---------- */
-.sec { padding: 40px 0 6px; scroll-margin-top: 84px; }
-.ledger[id] { scroll-margin-top: 84px; }  /* 台账锚点（L-xx）跳转偏移 */  /* 顶栏吸顶后锚点下移 */
-/* 键盘 Tab／Shift+Tab 的全部停靠点（链接、按钮、输入、JS 加 tabindex 的卡片与图表容器等）
-   聚焦时由浏览器滚入视口——统一留出吸顶仪器栏净空，避免倒退聚焦时被顶栏遮住一截 */
-a, button, input, select, textarea, [tabindex] { scroll-margin-top: 84px; }
+/* ---------- 7. 正文通用（吸顶偏移统一由 html.scroll-padding-top 控制，避免双重叠加） ---------- */
+.sec { padding: 40px 0 6px; }
 .sec + .sec { border-top: 1px dashed rgba(70,84,111,.85); }
 
 .fol-head {
@@ -595,10 +590,6 @@ a, button, input, select, textarea, [tabindex] { scroll-margin-top: 84px; }
 
 /* 键盘停靠点：标题与正文/内容块被 Tab 到时留出呼吸空间，并给出清晰的聚焦视觉。
    区块大停靠点已改为各自标题，故这些不会造成“跳到区块中部”。 */
-.fol-head, h3.sub, .spread__title,
-.lede, .kp, .margin-note, .pullquote {
-  scroll-margin-top: 84px;
-}
 .fol-head:focus-visible, h3.sub:focus-visible, .spread__title:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
@@ -617,7 +608,6 @@ h3.sub {
   margin: 30px 0 10px;
   padding-left: 13px;
   border-left: 2px solid rgba(233,192,90,.55);
-  scroll-margin-top: 84px;
 }
 h4.mini {
   font-family: var(--font-ui);

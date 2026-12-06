@@ -109,6 +109,14 @@
     });
   }
 
+  /* --- 同步吸顶标本栏高度到 --bar-height，保证锚点/焦点跳转贴齐 --- */
+  function syncBarHeight() {
+    var bar = document.querySelector('.specimen-bar');
+    if (!bar) return;
+    var h = Math.ceil(bar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--bar-height', h + 'px');
+  }
+
   /* --- 平滑滚动（标本目录的锚点链接） --- */
   function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -119,9 +127,10 @@
         var target = document.getElementById(id);
         if (target) {
           e.preventDefault();
-          var offset = 110; // 标本栏 + 面包屑偏移
+          var bar = document.querySelector('.specimen-bar');
+          var offset = (bar ? Math.ceil(bar.getBoundingClientRect().height) : 130) + 16;
           var top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top: top, behavior: 'smooth' });
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           // 更新 URL hash 但不跳转
           if (history.pushState) history.pushState(null, '', '#' + id);
         }
@@ -180,6 +189,8 @@
   /* --- 启动 --- */
   function boot() {
     initSpecimenNavToggle();
+    syncBarHeight();
+    window.addEventListener('resize', syncBarHeight);
     buildMobileTabs();
     initSpecimenTabs();
     initAtlasScrollSpy();

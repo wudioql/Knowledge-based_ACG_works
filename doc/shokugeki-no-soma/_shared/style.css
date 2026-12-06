@@ -53,7 +53,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--total-offset, 60px) + 1.25rem);
+  scroll-padding-top: calc(var(--total-offset, 60px) + 1rem);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -1005,13 +1005,7 @@ a:hover {
   transform: translateY(0);
 }
 
-/* 优化锚点跳转位置，预留 (顶栏 + 筛选栏) 高度 + 1.5rem 呼吸间距 */
-.dish-card,
-.battle-section,
-.arc-overview,
-.section-title {
-  scroll-margin-top: calc(var(--total-offset, 60px) + 1.5rem);
-}
+/* 锚点与焦点滚动偏移统一由 html { scroll-padding-top } 控制，避免与 scroll-margin-top 叠加偏下 */
 
 .back-to-top {
   position: fixed;
