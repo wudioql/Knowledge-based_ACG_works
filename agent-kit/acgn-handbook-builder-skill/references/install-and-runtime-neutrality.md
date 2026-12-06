@@ -44,7 +44,7 @@
 
 | 层 | 依赖 | 装不上时 |
 |---|---|---|
-| 静态层（4 个脚本：结构 / 链接 / 索引 / 保留区） | 仅 Python 3 标准库 | **没有借口 SKIP**；缺 `python3` 就装 `python3` |
+| 静态层（5 个脚本：结构 / 链接 / 索引 / 保留区 / 视觉身份） | 仅 Python 3 标准库 | **没有借口 SKIP**；缺 `python3` 就装 `python3`；视觉身份比对缺兄弟手册时记 SKIP（不是 PASS） |
 | 运行时层一：`browser_audit.mjs`（第 13-23 项） | Node 18+ 与 playwright；首次需下载浏览器二进制 | `npx playwright install chromium`；缺系统库再 `npx playwright install-deps chromium`（需 root）；仍不行 → 第 13-23 项记 SKIP 并写进「已知限制」 |
 | 运行时层二：`check_layout_similarity.mjs`（12c） | Node 18+ 与 playwright，外加兄弟手册语料目录 | 缺浏览器或缺语料 → 12c 记 SKIP。**不许退回静态解析**：静态只能证明代码是否同源，判不出视图是否雷同 |
 | 手册产物 | 无 | 原生 HTML/CSS/JS，图表库走 CDN（锁小版本）+ 文字降级 |
@@ -63,12 +63,12 @@ acgn-handbook-builder/
 ├── SKILL.md                    主流程 Phase 0-6 + 边界 + 失败模式表 + 反模式黑名单
 ├── README.md                   安装、用法、验证、设计要点
 ├── test-prompts.json           12 条测试场景（典型/边界/失败）
-├── evals/evals.json            10 条具名 eval（expected_output + expectations）
+├── evals/evals.json            11 条具名 eval（expected_output + expectations）
 ├── references/                 渐进披露：按 Phase 按需读取（8 个文件）
 ├── assets/
-│   ├── scaffold/               起步骨架（5 页 + 共享 CSS/JS，六步验证全通过）
+│   ├── scaffold/               起步骨架（5 页 + 共享 CSS/JS，七步验证全通过）
 │   └── workbench/              计划清单、来源登记表、研究笔记、验证结果表、progress.md、blocked.md 模板
-└── scripts/                    verify_all.sh + 4 个 Python 静态检查 + 1 个登记条目检查（独立入口）+ 2 个 .mjs 浏览器脚本（运行时审查 / 跨本版式比对）
+└── scripts/                    verify_all.sh + 5 个 Python 静态检查 + 1 个登记条目检查（独立入口）+ 2 个 .mjs 浏览器脚本（运行时审查 / 跨本版式比对）
 ```
 
 `SKILL.md` 只放「流程 + 会翻车的三件事」，细节留在 `references/`；每个 reference 开头都有「何时读取」与目录行，超过 300 行的必须有目录。这是为了**不稀释**：一次性把所有规则灌进上下文，等于没有规则。

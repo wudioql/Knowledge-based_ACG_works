@@ -214,6 +214,25 @@ jsdom 可用于结构和部分事件测试，但不能替代浏览器。
 
 ---
 
+## 12c. 视觉身份：同质化是六个取值撞出来的，不是「风格没做好」
+
+审查八本已上线手册时发现的规律：它们的问题不是每本都不好看，而是**并排放在一起像同一本换了色号**。
+把这件事量化之后，原因非常具体——八本里**每一本**的字号反差都落在 2–4 倍（2.5–3.9×，无一到 4×），
+六本的动效层级都是「只做过渡」，四本的主色是同一族橙。这不是审美差异，是六个取值扎堆。
+
+| 现象 | 真实原因 | 修复 |
+|---|---|---|
+| 「看着平，说不上哪不对」 | 展示字号与正文太接近（<4×），页面没有视觉重心 | 展示级标题拉到正文的 4 倍以上；这一处改动对观感的影响大于换整套配色 |
+| 「换了好几版配色还是像」 | 换的是色号，不是色相家族 | 色相换族或接地换档（深/中/浅），改 `#f4ebd6 → #f7efe0` 在判据里是同一个颜色 |
+| 「明明版式不同却还是像姊妹本」 | 12c 只判版式骨架；视觉身份是另一层 | 12d 单独判六位。两本可以版式不同构、却同一张脸——这正是要同时过 12c 与 12d 的原因 |
+| 「关掉动效就露馅」 | 页面靠入场动画制造节奏，静帧本身没有结构 | 静帧先过关：首屏打破居中/双按钮/徽章至少一项，一页区块形态 ≥3 种 |
+
+**最反直觉的一条**：手册的「设计感」主要来自**字号反差的量级**与**接地档位**，而不是配色数量。
+获奖站实测展示 ÷ 正文约 8 倍、主色中位 4 个、几乎全用黑白做底；而 AI 生成页面的典型是
+16–48px 之间挤着一堆字号、配色五六种、紫渐变当背景。改前者是一行 CSS，改后者要重做。
+
+---
+
 ## 13. 各节对应位置
 
 | 本节 | 细则与可执行版本 |
@@ -224,6 +243,7 @@ jsdom 可用于结构和部分事件测试，但不能替代浏览器。
 | 3b 右下角保留区 | `02` §6.8 + `references/frontend-engineering.md` §10 + `check_float_zone.py`（验证矩阵 12b）、`browser_audit.mjs` 的 `float-zone` |
 | 3c 版式决策不雷同 | `02` §0.7、§5 第 7 行 + `references/visual-theme-factory.md` §1、§4 + `assets/scaffold` 的 `data-nav`/`data-outline` 开关 + `check_layout_similarity.mjs`（验证矩阵 12c，需浏览器与 `--corpus` 语料） |
 | 3d 正文节奏与行宽 | `02` §5 第 7 行、§9 第 22-23 项 + `browser_audit.mjs` 的 `measure`、`block-rhythm` |
+| 3e 视觉身份不撞车 | `02` §5 第 8 行、§9 第 12d 项 + `references/visual-theme-factory.md` §1 第 8 行、§5b、§6 C9、§8 + `check_visual_identity.py`（验证矩阵 12d，只读 CSS，不需浏览器） |
 | 4 宽图表 | `references/frontend-engineering.md` §6-§8 + `browser_audit.mjs` 的 `chart-*`、`overflow` |
 | 5 键盘访问 | `references/frontend-engineering.md` §3 + `browser_audit.mjs` 的 `tab-*`、`anchor-focus` |
 | 6 交互与脚本顺序 | `references/frontend-engineering.md` §2、§4 + `check_structure.py` 的 `cdn-pin`、`browser_audit.mjs` 的 `console`、`cdn-degrade` |
@@ -234,3 +254,4 @@ jsdom 可用于结构和部分事件测试，但不能替代浏览器。
 | 11 审查方法论 | `references/validation-playbook.md` §7 |
 | 12 流程层面 | `SKILL.md` 全流程 + `references/failure-modes.md` |
 | 12b 五条兜底 | `SKILL.md`「三条上不了脚本的纪律」+ Phase 2 止损线 + Phase 5 反向验证 + Phase 6 交付规矩 + `assets/workbench/progress.md`、`blocked.md` |
+| 12c 视觉身份同质化 | `references/visual-theme-factory.md` §5b（AI 味闸门 A1–A8）、§6（C9）、§8（手感参数）+ `check_visual_identity.py` |

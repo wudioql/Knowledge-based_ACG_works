@@ -7,16 +7,20 @@
 
 :root {
   /* —— 换主题时只改这一段 —— */
-  --ink: #1f2328;
-  --ink-soft: #4a5158;
-  --paper: #faf7f0;
-  --paper-raise: #fffdf8;
-  --rule: #d8d0c2;
-  --accent: #8c3b2e;
-  --accent-2: #2f6b5e;
-  --warn: #a8621b;
-  --unverified: #5f646b;
-  --focus: #1256c4;
+  /* 骨架自带一套「校样/勘误」主题：冷灰纸 + 靛蓝墨 + 品红勘误戳。
+     它存在的意义是**不是米白纸 + 陶土红**——那套正是八本存量里最常见的底色。
+     复制骨架后，这一段必须整套换掉（见 references/visual-theme-factory.md 第 2-3 节），
+     换完跑 scripts/check_visual_identity.py，撞位 ≥4 就说明只换了色号没换身份。 */
+  --ink: #171a1f;
+  --ink-soft: #4b525c;
+  --paper: #eef1f4;
+  --paper-raise: #f8fafb;
+  --rule: #c3cad2;
+  --accent: #a3165e;
+  --accent-2: #1f5f6b;
+  --warn: #8a4a00;
+  --unverified: #565d66;
+  --focus: #0b4f9c;
 
   /* 常驻顶栏的高度：把 .site-head / .site-nav 改成 sticky|fixed 时必须改成它的实测高度，
      窄屏换行变高就在断点里再写一次。0px = 顶栏随正文滚走，跳转不需要让位。 */
@@ -25,7 +29,10 @@
   --step: 0.5rem;
   --radius: 3px;
   --measure: 70ch;
-  --font-text: system-ui, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 骨架只声明一支无衬线主线：标题反差交给字号与字重。
+     要衬线就必须**只有衬线**或**明确的主/从分工**——「随便加一支 serif 兜底」会被
+     check_visual_identity.py 判成「混排」，而混排是目前最常见的撞位之一。 */
+  --font-text: "Inter Tight", "Helvetica Neue", Inter, system-ui, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
 }
 
@@ -98,9 +105,16 @@ body { --nav-w: 15rem; }
 .layout > main { padding: 0; }
 main { max-width: var(--measure); padding: calc(var(--step) * 3); }
 main :is(h1, h2, h3) { line-height: 1.35; }
-main h1 { font-size: 1.85rem; margin-block: 0 calc(var(--step) * 2); }
+/* 字号反差：正文 16px / 展示标题 4.25rem ≈ 4.25×。八本存量全部落在 2–4×，
+ * 这是「页面看着平」最直接的来源（见 references/visual-theme-factory.md 第 4 节）。
+ * 展示级字号只给 h1 与每章开篇的第一段，不要溢用到 h2/h3——层级靠从属关系，不靠字号竞赛。 */
+main h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.02em; margin-block: 0 calc(var(--step) * 2); text-wrap: balance; }
 main h2 { font-size: 1.3rem; margin-block: calc(var(--step) * 5) calc(var(--step) * 2); padding-bottom: var(--step); border-bottom: 1px solid var(--rule); }
 main h3 { font-size: 1.05rem; margin-block: calc(var(--step) * 3) var(--step); }
+/* 中文段落不吃 balance（只在 ≤6 行短文本上划算），用 pretty 只修末行孤字 */
+main p, main li, main figcaption, .unit-fields dd { text-wrap: pretty; }
+/* 活的数字（编号、字数、计数值）用等宽数字，滚动更新时不左右跳 */
+.unit-id, .num, time, .count { font-variant-numeric: tabular-nums; }
 
 .toc { font-size: .9rem; }
 .toc-title { font-size: .8rem; letter-spacing: .1em; color: var(--ink-soft); margin: 0 0 var(--step); }
@@ -165,6 +179,22 @@ body[data-outline="drawer"] .toc[hidden] { display: none; }
   color: var(--ink-soft);
   font-size: .9rem;
 }
+
+/* —— 入场：只给首屏那一个标题，别给每一个区块 ——
+ *
+ * 全页 `opacity 0→1 + translateY(20px)` 是 AI 味最重的动效：读者滚到第三节就学会无视它，
+ * 等于把「入场」这个信号用光了。这里只花在真正需要被先看到的那一处（首屏标题），
+ * 其余内容**本来就在**。写法上只用 transform + opacity（可合成、不触发重排），
+ * 时长走 tokens，退出曲线比进入软（ease-out 类），并且 reduced-motion 下整段失效。
+ */
+@keyframes enter-title {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to   { opacity: 1; transform: none; }
+}
+.site-kicker, main > h1:first-of-type {
+  animation: enter-title 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+main > h1:first-of-type { animation-delay: 80ms; }
 
 /* —— 知识单元：标志组件从这里长出来 —— */
 .unit {

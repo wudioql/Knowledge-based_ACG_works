@@ -277,7 +277,7 @@ handoff:
 **PASS 20 · FAIL 0 · SKIP 1 · 通过率 20/20（SKIP 不计入）**
 ```
 
-完整 25 项矩阵（编号到 23，其中第 12 项分 12 / 12b / 12c 三条）见 skill 的 `assets/workbench/02-validation-report.md` 与 `references/validation-playbook.md` 第 2 节。
+完整 26 项矩阵（编号到 23，其中第 12 项分 12 / 12b / 12c / 12d 四条）见 skill 的 `assets/workbench/02-validation-report.md` 与 `references/validation-playbook.md` 第 2 节。
 
 只要有 SKIP，验证表后面必须跟一段「已知限制」，逐条写明没跑的原因和补跑命令（不写就等于把 SKIP 说成没问题）：
 
@@ -327,4 +327,4 @@ handoff:
 为什么要卡字数：首页卡片是同排渲染的，字数差一倍时读者先看到「不齐」而不是「谁写得好」。
 这几个字段仓库都有自动兜底，留空不报错，但会掉成通用文案，与手工写过的那几条并排就露馅。
 
-可跑：`python3 acgn-handbook-builder-skill/scripts/check_handbook_entry.py doc/<folder>`（读仓库的 `_data/handbooks.json`，按上面六个区间逐字段比对；它不在六步验证里——判的是注册表文案而非手册内部；独立使用 skill 时没有注册表就记 SKIP）。
+可跑：`python3 acgn-handbook-builder-skill/scripts/check_handbook_entry.py doc/<folder>`（读仓库的 `_data/handbooks.json`，按上面六个区间逐字段比对；它不在七步验证里——判的是注册表文案而非手册内部；独立使用 skill 时没有注册表就记 SKIP）。

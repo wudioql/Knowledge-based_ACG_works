@@ -67,7 +67,7 @@ echo " ACGN 手册验证  $DIR"
 echo " 报告目录：$AUDITS"
 echo "======================================================================"
 
-# ---------- 静态层：4 个脚本，只依赖 Python 3 标准库，没有借口 SKIP ----------
+# ---------- 静态层：5 个脚本，只依赖 Python 3 标准库，没有借口 SKIP ----------
 run_static "结构检查（页面/标题/id/可信度/CDN/正文纯净）" \
   python3 "$SCRIPT_DIR/check_structure.py" "$DIR" --json "$AUDITS/structure.json"
 
@@ -79,6 +79,12 @@ run_static "索引覆盖率与承诺兑现" \
 
 run_static "右下角保留区（悬浮元素 vs CI 注入的返回主页按钮）" \
   python3 "$SCRIPT_DIR/check_float_zone.py" "$DIR" --json "$AUDITS/float-zone.json"
+
+# 视觉身份（12d）：只读 CSS，不渲染，因此留在静态层——缺浏览器也必须跑得动。
+# 12c 判「版式骨架像不像」，12d 判「视觉身份像不像」；两个都过，两本书并排才既不同构也不同脸。
+run_static "视觉身份指纹（字号反差/接地/主色/圆角/字面/动效 vs 兄弟手册）" \
+  python3 "$SCRIPT_DIR/check_visual_identity.py" "$DIR" \
+  ${CORPUS:+--corpus "$CORPUS"} --json "$AUDITS/visual-identity.json"
 
 # ---------- 静态层结束：以下是需要真实浏览器的两项 ----------
 # ---------- 运行时层：必须真实浏览器 ----------

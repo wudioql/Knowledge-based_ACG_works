@@ -1,6 +1,6 @@
 # ACGN 手册 Agent 委托包
 
-把「给 Agent 做一个新 ACGN 知识手册」标准化，并且**把规则变成能跑的东西**：填一份很短的作品需求，或直接调 skill，Agent 就会研究、推断、先给计划、等你确认，再搭骨架、逐页填内容、跑六步验证、给出注册条目建议。
+把「给 Agent 做一个新 ACGN 知识手册」标准化，并且**把规则变成能跑的东西**：填一份很短的作品需求，或直接调 skill，Agent 就会研究、推断、先给计划、等你确认，再搭骨架、逐页填内容、跑七步验证、给出注册条目建议。
 
 `01`-`04` 是人读的规则与依据，`acgn-handbook-builder-skill/` 是同一套规则的可执行版本。两侧**刻意各留一份完整叙述**（`02` 要能单独喂给 Agent，skill 要能单独安装），
 所以一致性不靠自觉，靠跑：`python3 tools/check_doc_consistency.py` 把阈值、枚举、项数、脚本清单与委托 YAML 的键集从脚本和骨架里解析出来当基准，
@@ -20,7 +20,7 @@
 使用 acgn-handbook-builder，帮我写《作品名》的知识手册。
 ```
 
-Skill 会自动研究、推断覆盖范围与知识模型与视觉主题，产出计划后**停下等你确认**，确认后搭骨架、逐页填内容、跑六步验证、给出注册条目建议。它自带验证脚本与起步骨架，`01`-`03` 里的规则都已内建。
+Skill 会自动研究、推断覆盖范围与知识模型与视觉主题，产出计划后**停下等你确认**，确认后搭骨架、逐页填内容、跑七步验证、给出注册条目建议。它自带验证脚本与起步骨架，`01`-`03` 里的规则都已内建。
 
 ### 过程纪律（两条路径都有）
 
@@ -51,7 +51,7 @@ Skill 会自动研究、推断覆盖范围与知识模型与视觉主题，产�
 | 文件 | 用途 | 什么时候用 |
 |---|---|---|
 | `01-ACGN手册构建委托模板.md` | 三档委托格式（极简/标准/完整 YAML）+ 字段留空时的默认推断表 + 交付八项与 `handbooks.json` 约束 | 每次新开作品时填 |
-| `02-ACGN手册构建规则文件.md` | 给 Agent 的通用规则：边界、研究、架构、译名、视觉、前端、可访问性、图表、验证（25 项矩阵）、交付、反模式黑名单，**含「规则 ↔ skill ↔ 脚本检查项」映射** | 每次委托都附上 |
+| `02-ACGN手册构建规则文件.md` | 给 Agent 的通用规则：边界、研究、架构、译名、视觉、前端、可访问性、图表、验证（26 项矩阵）、交付、反模式黑名单，**含「规则 ↔ skill ↔ 脚本检查项」映射** | 每次委托都附上 |
 | `03-ACGN手册构建经验总结.md` | 13 节可执行检查点 + 12b 五条过程兜底（幻觉命令 / 失忆 / 作弊达标 / 一条道走到黑 / 静默事故），每条给「怎么测」并标出对应脚本 | 复杂手册或审查阶段附上 |
 | `04-设计取舍与验证记录.md` | 四份产物怎么分工、每条规则落在哪一层、明确不做的事、实跑数字、已知限制 | 想知道「为什么是这一套」时读 |
 | `acgn-handbook-builder-skill/` | 可安装的 Agent Skill：规则的可执行版本（脚本 + 骨架 + 模板 + evals） | 直接调用 |
@@ -64,13 +64,13 @@ Skill 会自动研究、推断覆盖范围与知识模型与视觉主题，产�
 ```text
 acgn-handbook-builder-skill/
 ├── SKILL.md                  主流程 Phase 0-6 + 边界（含右下角保留区）+ 工作台交接（progress / blocked）+「我替用户拍的板」+ 止损线 + 失败模式表 + 25 条反模式黑名单 + 交付前两道扫描
-├── README.md                 安装、用法、六步验证说明、改完 skill 怎么自测
-├── test-prompts.json         12 个测试场景（典型 / 边界 / 失败，含两个越界场景、既有手册扫描、拷贝血缘与「修不动想糊过去」各一个）
-├── evals/evals.json          10 条具名 eval（id / prompt / expected_output / expectations）
+├── README.md                 安装、用法、七步验证说明、改完 skill 怎么自测
+├── test-prompts.json         13 个测试场景（典型 / 边界 / 失败，含两个越界场景、既有手册扫描、拷贝血缘、「修不动想糊过去」与「照抄别本视觉身份」各一个）
+├── evals/evals.json          11 条具名 eval（id / prompt / expected_output / expectations）
 ├── references/               8 份按需读取的详细规则（每份开头标「何时读」+ 目录）
-├── assets/scaffold/          起步骨架：5 页 + 共享 CSS/JS（含保留区变量与回顶按钮），六步验证全通过（带语料时）
+├── assets/scaffold/          起步骨架：5 页 + 共享 CSS/JS（含保留区变量与回顶按钮），七步验证全通过（带语料时）
 ├── assets/workbench/         计划清单 / 来源登记表 / 研究笔记 / 验证结果表 / 进度（progress.md）/ 受阻（blocked.md）模板
-└── scripts/                  verify_all.sh + 4 个 Python 静态检查 + 2 个真实浏览器脚本（审查 / 跨本版式比对）+ 1 个登记条目检查（独立入口，不在六步里）
+└── scripts/                  verify_all.sh + 5 个 Python 静态检查 + 2 个真实浏览器脚本（审查 / 跨本版式比对）+ 1 个登记条目检查（独立入口，不在七步里）
 ```
 
 ---
@@ -99,7 +99,7 @@ cd acgn-handbook-builder-skill
 bash scripts/verify_all.sh <handbook-dir> [审计报告目录] [站点仓库的 doc 目录]
 ```
 
-前四步只依赖 Python 3 标准库，任何环境都能跑，**没有借口 SKIP**。第五步「跨本版式决策比对」（12c）要两样东西：Node + playwright，以及兄弟手册做语料（第三个参数传站点仓库的 `doc/`）；缺任一样就记 SKIP。第六步同样需要 Node + playwright：
+静态层五个只依赖 Python 3 标准库，任何环境都能跑，**没有借口 SKIP**（视觉身份比对没有兄弟手册时才记 SKIP）。之后的两步「跨本版式决策比对」（12c）与「真实浏览器审查」要 Node + playwright，前者还要兄弟手册做语料（第三个参数传站点仓库的 `doc/`）；缺任一样就记 SKIP：
 
 ```bash
 npm i -D playwright && npx playwright install chromium
@@ -116,7 +116,7 @@ bash scripts/verify_all.sh assets/scaffold      → PASS 5 · FAIL 0 · SKIP 1�
    有 chromium 但把 node 摘掉（PATH 收窄）    → PASS 4 · FAIL 0 · SKIP 2（12c 与运行时两步如实记 SKIP）
 右下角保留区负向测试（把回顶按钮塞进注入按钮的矩形）→ check_float_zone FAIL 1 + 浏览器审查 4 视口 FAIL，改回后双 0
 注入缺陷负向测试                                → html-lang / disclosure-contract / unit-number-visible 三项检查全部命中
-文档一致性自检 python3 tools/check_doc_consistency.py → 48 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
+文档一致性自检 python3 tools/check_doc_consistency.py → 56 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
 运行时中立扫描 + 软化措辞扫描                   → 双绿灯，零命中（含 2026-09-02 优化后复跑）
 折叠控件真实交互（playwright 点按）             → 收起时 hidden+inert，展开后 aria-expanded=true，收起后焦点留在按钮
 对已交付的 7 本手册实跑保留区检查               → FAIL 2（重叠）· WARN 2（无法静态判定）
