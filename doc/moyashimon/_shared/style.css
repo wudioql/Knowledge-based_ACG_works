@@ -41,7 +41,7 @@
   /* 字体：中文优先，避免日文字体替换简体中文字形；外部字体不可用时回退到系统中文字体 */
   --font-heading: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', '宋体', serif;
   --font-body:    'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Heiti SC', sans-serif;
-  --font-mono:    'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK SC', 'Microsoft YaHei Mono', monospace;
+  --font-mono:    'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans SC', 'Noto Sans Mono CJK SC', 'PingFang SC', monospace;
   --font-jp:      'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
 
   /* 尺寸 */
@@ -58,7 +58,7 @@
 
 /* --- Reset & Base --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; font-size: 16px; }
 body {
   font-family: var(--font-body);
   font-size: 1rem;
@@ -80,6 +80,13 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--agar-deep); text-decoration: none; transition: color 0.2s; }
 a:hover { color: var(--mold); text-decoration: underline; text-decoration-color: var(--mold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--agar-deep);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+p { max-width: 68ch; text-wrap: pretty; }
+.petri-hero p, .site-footer p { margin-inline: auto; }
 
 h1, h2, h3, h4, h5 {
   font-family: var(--font-heading);
@@ -296,10 +303,12 @@ h3, h4, h5 { font-weight: 500; }
   margin-bottom: 1rem;
 }
 .petri-hero h1 {
-  font-size: clamp(2rem, 1.4rem + 2.5vw, 3.6rem);
-  margin-bottom: 0.5rem;
+  font-size: clamp(2.35rem, 1.6rem + 3vw, 4.25rem);
+  margin-bottom: 0.55rem;
   color: var(--agar-deep);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  animation: colonyRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .petri-hero .hero-sub-jp {
   font-family: var(--font-body);
@@ -310,10 +319,11 @@ h3, h4, h5 { font-weight: 500; }
 }
 .petri-hero .hero-sub-en {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
   color: var(--muted);
   text-transform: uppercase;
+  max-width: 72ch;
   margin-bottom: 2.5rem;
 }
 
@@ -323,6 +333,7 @@ h3, h4, h5 { font-weight: 500; }
   height: 280px;
   margin: 0 auto 2.5rem;
   border-radius: 50%;
+  animation: dishSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   background:
     radial-gradient(circle at 28% 24%, rgba(255,255,255,0.62) 0%, transparent 32%),
     radial-gradient(circle at 68% 36%, rgba(240, 183, 111, 0.42) 0 7px, transparent 8px),
@@ -1247,37 +1258,55 @@ h3, h4, h5 { font-weight: 500; }
 }
 
 /* ===================================================
-   【返回顶部】 — 圆形培养皿按钮
+   【返回顶部】 — 圆形培养皿按钮（避让右下角 #home-button 保留区）
    =================================================== */
 .back-to-top {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  width: 56px;
-  height: 56px;
+  bottom: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--agar-deep);
   color: var(--paper);
-  border: 3px solid var(--paper);
+  border: 2px solid var(--paper);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
   z-index: 80;
   opacity: 0;
-  transform: scale(0.6);
+  visibility: hidden;
+  transform: scale(0.82);
   pointer-events: none;
-  transition: opacity 0.25s, transform 0.25s, background 0.2s;
-  box-shadow: 0 3px 12px rgba(42, 85, 76, 0.4);
+  transition: opacity 0.22s, transform 0.22s, background-color 0.2s, visibility 0.22s;
+  box-shadow: 0 3px 12px rgba(42, 85, 76, 0.36);
 }
-.back-to-top.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
+.back-to-top.visible { opacity: 1; visibility: visible; transform: scale(1); pointer-events: auto; }
 .back-to-top:hover { background: var(--mold); }
 
 @media (max-width: 767px) {
-  .back-to-top { width: 48px; height: 48px; bottom: 1rem; right: 1rem; font-size: 1rem; }
+  .back-to-top { width: 42px; height: 42px; bottom: 16px; right: 16px; font-size: 0.95rem; }
+}
+
+@keyframes colonyRise {
+  from { opacity: 0.01; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dishSettle {
+  from { opacity: 0.01; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ===================================================

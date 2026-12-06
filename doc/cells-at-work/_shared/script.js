@@ -393,11 +393,11 @@
     if(!window.echarts){ el.innerHTML = '<p>领域分布：免疫学、微生物/病毒、血液循环、皮肤屏障、肿瘤与药物、公共卫生、发育/生殖/动物。</p>'; return; }
     var chart = echarts.init(el);
     chart.setOption({
-      color:['#0F766E','#14B8A6','#FFB000','#E85D75','#7C3AED','#2563EB','#84CC16'],
+      color:['#A81D4D','#D63B6D','#D98A00','#1D5BBF','#0F766E','#6D28D9','#4D7C0F'],
       tooltip:{trigger:'item'},
       radar:{indicator:[
         {name:'免疫学',max:20},{name:'微生物/病毒',max:20},{name:'血液循环',max:14},{name:'皮肤屏障',max:10},{name:'肿瘤/药物',max:14},{name:'公共卫生',max:14},{name:'发育/物种',max:12}
-      ],radius:'62%',axisName:{color:'#102A2A'}},
+      ],radius:'62%',axisName:{color:'#24181C'}},
       series:[{type:'radar',areaStyle:{opacity:.18},data:[{name:'知识覆盖',value:[18,19,10,7,12,11,9]}]}]
     });
     window.addEventListener('resize', function(){ chart.resize(); });
@@ -408,31 +408,31 @@
     el.innerHTML = '';
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var draw = SVG().addTo(el).viewbox(0,0,360,280).size('100%','100%');
-    draw.rect(360,280).radius(28).fill('#F8FEFC');
-    draw.circle(242).center(180,126).fill('none').stroke({color:'#0F766E',width:10,opacity:.18});
-    var scope = draw.circle(224).center(180,126).fill('#D9FFF8').stroke({color:'#0F766E',width:3});
+    draw.rect(360,280).radius(28).fill('#FEF7F9');
+    draw.circle(242).center(180,126).fill('none').stroke({color:'#A81D4D',width:10,opacity:.14});
+    var scope = draw.circle(224).center(180,126).fill('#FCEBF0').stroke({color:'#A81D4D',width:3});
     var clip = draw.clip().add(draw.circle(224).center(180,126));
     var g = draw.group().clipWith(clip);
-    g.path('M35 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#76D5CC',width:34,opacity:.7});
-    g.path('M36 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#0F766E',width:4,dasharray:'10 8',opacity:.9});
-    function red(x,y,rx,ry,rot){ return g.ellipse(rx*2,ry*2).center(x,y).fill('#F87171').opacity(.86).rotate(rot,x,y); }
-    function platelet(x,y,r){ return g.circle(r*2).center(x,y).fill('#FFB000').opacity(.95); }
+    g.path('M35 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#EDA6BC',width:34,opacity:.72});
+    g.path('M36 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#A81D4D',width:4,dasharray:'10 8',opacity:.88});
+    function red(x,y,rx,ry,rot){ return g.ellipse(rx*2,ry*2).center(x,y).fill('#C82348').opacity(.88).rotate(rot,x,y); }
+    function platelet(x,y,r){ return g.circle(r*2).center(x,y).fill('#D98A00').opacity(.96); }
     function pathogen(x,y){
       var pg = g.group().translate(x,y);
-      pg.circle(32).center(0,0).fill('#E85D75');
-      [[0,-25,0,-18],[0,18,0,25],[-25,0,-18,0],[18,0,25,0],[-18,-18,-13,-13],[18,18,13,13],[-18,18,-13,13],[18,-18,13,-13]].forEach(function(a){ pg.line(a[0],a[1],a[2],a[3]).stroke({color:'#E85D75',width:4,linecap:'round'}); });
+      pg.circle(32).center(0,0).fill('#0F766E');
+      [[0,-25,0,-18],[0,18,0,25],[-25,0,-18,0],[18,0,25,0],[-18,-18,-13,-13],[18,18,13,13],[-18,18,-13,13],[18,-18,13,-13]].forEach(function(a){ pg.line(a[0],a[1],a[2],a[3]).stroke({color:'#0F766E',width:4,linecap:'round'}); });
       return pg;
     }
     var moving = [red(86,132,23,16,-20), red(135,180,19,13,24), red(251,106,21,14,-18)];
     var white = g.group();
-    white.circle(56).center(202,91).fill('#fff').stroke({color:'#14B8A6',width:4});
-    white.path('M192 87 C202 72 221 83 211 98 C206 108 187 103 192 87Z').fill('#BFEDE6').stroke({color:'#0F766E',width:2});
+    white.circle(56).center(202,91).fill('#fff').stroke({color:'#1D5BBF',width:4});
+    white.path('M192 87 C202 72 221 83 211 98 C206 108 187 103 192 87Z').fill('#DBEAFE').stroke({color:'#1D5BBF',width:2});
     [platelet(112,91,7), platelet(125,84,5), platelet(132,98,6)];
     var bad = pathogen(276,158);
     var labels = draw.group().font({family:'Noto Sans SC, sans-serif',size:12,weight:700});
     function label(x,y,w,txt,bg,fg){ labels.rect(w,26).move(x,y).radius(13).fill(bg); labels.text(txt).center(x+w/2,y+13).fill(fg); }
-    label(28,28,76,'运输','#FEE2E2','#DC2626'); label(238,30,76,'免疫','#DCFCE7','#0F766E'); label(28,222,76,'止血','#FEF3C7','#B45309'); label(238,222,76,'病原','#FFE4E6','#E85D75');
-    draw.text('Body city under lens').font({family:'Noto Serif SC',size:16,weight:700}).fill('#0F766E').move(98,250);
+    label(28,28,76,'运输','#FCEBF0','#A81D4D'); label(238,30,76,'免疫','#DBEAFE','#1D5BBF'); label(28,222,76,'止血','#FEF3C7','#B45309'); label(238,222,76,'病原','#CCFBF1','#0F766E');
+    draw.text('Body city under lens').font({family:'Noto Sans SC, sans-serif',size:15,weight:700}).fill('#A81D4D').move(102,250);
     if(!reduce){
       moving.forEach(function(c,i){ c.animate(3200+i*350,0,'now').dmove(i%2?7:-6,i%2?-5:5).loop(true,true); });
       white.animate(4200,0,'now').dmove(5,-4).loop(true,true);
