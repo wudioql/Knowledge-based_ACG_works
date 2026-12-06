@@ -62,12 +62,12 @@
 acgn-handbook-builder/
 ├── SKILL.md                    主流程 Phase 0-6 + 边界 + 失败模式表 + 反模式黑名单
 ├── README.md                   安装、用法、验证、设计要点
-├── test-prompts.json           11 条测试场景（典型/边界/失败）
-├── evals/evals.json            9 条具名 eval（expected_output + expectations）
+├── test-prompts.json           12 条测试场景（典型/边界/失败）
+├── evals/evals.json            10 条具名 eval（expected_output + expectations）
 ├── references/                 渐进披露：按 Phase 按需读取（8 个文件）
 ├── assets/
 │   ├── scaffold/               起步骨架（5 页 + 共享 CSS/JS，六步验证全通过）
-│   └── workbench/              计划清单、来源登记表、研究笔记、验证结果表模板
+│   └── workbench/              计划清单、来源登记表、研究笔记、验证结果表、progress.md、blocked.md 模板
 └── scripts/                    verify_all.sh + 4 个 Python 静态检查 + 1 个登记条目检查（独立入口）+ 2 个 .mjs 浏览器脚本（运行时审查 / 跨本版式比对）
 ```
 

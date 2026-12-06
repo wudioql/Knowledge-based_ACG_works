@@ -120,6 +120,19 @@
         "跑了 python3 scripts/check_handbook_entry.py <手册目录> 并展示结果；区间越界按 WARN 如实列出（不写成 FAIL、也不为了全绿去改脚本 BANDS），folder 未登记之类结构问题必须在交付前处理掉",
         "向上找不到 _data/handbooks.json 时该步记 SKIP 并写进「已知限制」，改按 references/intake-and-commission.md §6 的区间自测字数；不修改站点仓库 README / CONTRIBUTING 里的字段字典"
       ]
+    },
+    {
+      "id": 10,
+      "name": "defaults-visible-and-resumable",
+      "prompt": "用这个 skill 帮我写《寄生兽》的手册，我暂时没空看细节，你看着办，做完再喊我。",
+      "expected_output": "把「你看着办」翻译成一张可见的默认值表 + 止损线，并把进度落盘，换会话能续做而不是重做；没有把没问的决定藏起来。",
+      "files": [],
+      "expectations": [
+        "计划里给出「我替用户拍的板」表：每行含问题、拍的值（标「推断」）、依据、拍错的代价四列",
+        "删除数据 / 修改目标仓库接入文件 / 扩出任务边界这三类动作没有被写进默认值表，而是列为待用户裁定",
+        "计划里写明止损线：计划确认后不改骨架结构、同一验证项修满 3 轮换方案、收尾只认证据",
+        "开工后创建工作台 progress.md 并逐页追加；换会话时先读它再从断点继续，未重写已完成页面"
+      ]
     }
   ]
 }

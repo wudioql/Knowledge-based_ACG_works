@@ -353,6 +353,36 @@ for pat, why in FORBID:
     hits = [f'{DOCS[k].name}:{i}' for k in TXT for i, ln in lines_of(k) if re.search(pat, ln)]
     chk(f'无残留：/{pat}/', not hits, f'{why} → {", ".join(hits[:3])}' if hits else '')
 
+# ---------- 9d. 过程纪律：默认值可见 / 交接文件 / 止损线三处都有落点 ----------
+# 这三条是「脚本判不出对错、但判得出有没有写」的规则：多份文档必须同时出现，
+# 否则 Agent 只读到规则文件时不知道要先列默认值、也不知道换会话该读什么。
+WB = SK / 'assets' / 'workbench'
+for name in ('progress.md', 'blocked.md'):
+    chk(f'workbench 有 {name} 模板', (WB / name).exists(), '会话外记忆缺模板，SKILL.md 里指向它的链接会悬空')
+disc = {
+    '默认值四列（拍错的代价）': (r'拍错的代价', ('SKILL', '02', 'wb:01-plan-checklist', '01')),
+    '进度文件 progress.md': (r'progress\.md', ('SKILL', '02', '01', 'wb:01-plan-checklist')),
+    '受阻文件 blocked.md': (r'blocked\.md', ('SKILL', '02', '01', 'wb:01-plan-checklist')),
+    '止损线（修满 3 轮换方案）': (r'(修满|修到) 3 轮', ('SKILL', '02', 'wb:01-plan-checklist', '03')),
+    '交付不放过程噪音': (r'(过程噪音|只放三样|只放结论)', ('SKILL', '02', '01')),
+    '反向验证（红 → 绿）': (r'(红 → 绿|变红|assert old in s)', ('SKILL', '02', 'wb:01-plan-checklist', '03')),
+}
+for label, (pat, must) in disc.items():
+    missing = [k for k in must if not re.search(pat, TXT[k])]
+    chk(f'{label} 在规则与执行层都有落点', not missing,
+        f'缺：{", ".join(DOCS[k].name for k in missing)}' if missing else f'{len(must)} 处一致')
+
+# 02 与 SKILL 的黑名单条数必须与 04 的自述一致（04 是唯一写实跑数字的地方）
+def bl_rows(text, start, end):
+    seg = text.split(start, 1)[1].split(end, 1)[0]
+    return len(re.findall(r'^\|\s*\d+\s*\|', seg, re.M))
+n02 = bl_rows(TXT['02'], '## 11. 反模式黑名单', '## 附：规则')
+nsk = bl_rows(TXT['SKILL'], '## 反模式黑名单', '## 资源清单')
+claim = re.search(r'`02` (\d+) 条 / `SKILL\.md` (\d+) 条', TXT['04'])
+chk('02 / SKILL 黑名单条数与 04 自述一致',
+    bool(claim) and (n02, nsk) == (int(claim.group(1)), int(claim.group(2))),
+    f'实有 02 {n02} 条 / SKILL {nsk} 条，04 写 {claim.groups() if claim else "无"}')
+
 # ---------- 末两条：文档里引用的数字必须是实跑数（引用者要自己承担过期风险） ----------
 # 本条 + 下一条 = 2，所以「实跑应为」= 已通过的条数 + 2
 claim_n = len(oks) + 2

@@ -54,10 +54,10 @@ npx playwright install-deps chromium   # 缺 libnspr4/libnss3 等系统库时需
 
 ```text
 acgn-handbook-builder/
-├── SKILL.md                              主流程 Phase 0-6 + 边界 + 失败模式表 + 反模式黑名单
+├── SKILL.md                              主流程 Phase 0-6 + 三条上不了脚本的纪律 + 边界 + 工作台交接（progress/blocked）+「我替用户拍的板」+ 止损线 + 反向验证 + 失败模式表 + 反模式黑名单
 ├── README.md                             本文件
-├── test-prompts.json                     11 条测试场景（典型 / 边界 / 失败，含两个越界场景）
-├── evals/evals.json                      9 条具名 eval（expected_output + expectations，均可判定）
+├── test-prompts.json                     12 条测试场景（典型 / 边界 / 失败，含两个越界场景与「修不动想糊过去」）
+├── evals/evals.json                      10 条具名 eval（expected_output + expectations，均可判定）
 ├── references/                           渐进披露：按 Phase 按需读取，每个文件开头有「何时读」与目录
 │   ├── intake-and-commission.md          委托模板、字段字典、默认推断、剧透策略、folder、handbooks.json、提问闸门
 │   ├── knowledge-models.md              决策树、八种模型详解、单元契约、可信度标签、三项对照反例、收尾自检
@@ -69,7 +69,7 @@ acgn-handbook-builder/
 │   └── install-and-runtime-neutrality.md 三层安装、依赖、语言策略、运行时中立扫描、无构建链原则
 ├── assets/
 │   ├── scaffold/                         起步骨架：5 页 + 共享 CSS/JS（六步验证全通过，可直接复制）
-│   └── workbench/                        计划清单 / 来源登记表 / 研究笔记 / 验证结果表模板
+│   └── workbench/                        计划清单 / 来源登记表 / 研究笔记 / 验证结果表 / progress.md（会话外记忆）/ blocked.md（有受阻项才建）
 └── scripts/
     ├── verify_all.sh                     一键跑全部六步，汇总三态
     ├── check_structure.py                结构 / 可访问性骨架 / 编号体系 / CSS 陷阱（含常驻顶栏有没有留偏移）/ 正文纯净
@@ -129,6 +129,7 @@ verify_all（骨架 + chromium，无语料）        PASS 5 · FAIL 0 · SKIP 1 
 - **运行时问题只能运行时验。** Tab、焦点、滚动、图表尺寸、渲染颜色、`defer` 顺序，grep 与 jsdom 都判断不了。
 - **三态口径。** `PASS / FAIL / SKIP` 由退出码决定；「代码看起来对」不是 PASS。
 - **渐进披露。** `SKILL.md` 只放流程与边界（约 300 行内），细则按 Phase 现取，避免开场吃满上下文。
+- **把「拍板」和「崩溃」写成可核对的表。** 没问出口的默认值列成「问题 → 拍的值 → 凭什么 → 拍错的代价」，用户在 CHECKPOINT 一眼改完；换会话靠 `progress.md` 续、卡住了靠 `blocked.md`（有第一条才建）带着选项交回用户；同一项修满 3 轮就换方案，不靠「再试一次」。这三条脚本判不出对错，但判得出**有没有写**——`tools/check_doc_consistency.py` 会核对它们是否在规则层与执行层同时出现。
 
 ---
 
