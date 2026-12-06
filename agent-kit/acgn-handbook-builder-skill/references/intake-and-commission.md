@@ -233,7 +233,7 @@ handoff:
 为什么要卡字数：首页卡片是同排渲染的，字数差一倍时读者先看到「不齐」而不是「谁写得好」。
 这几个字段仓库都有自动兜底，留空不报错，但会掉成通用文案，与手工写过的那几条并排就露馅。
 
-可跑：`python3 acgn-handbook-builder-skill/scripts/check_handbook_entry.py doc/<folder>`（读仓库的 `_data/handbooks.json`，按上面六个区间逐字段比对；它不在六步验证里——判的是注册表文案而非手册内部；独立使用 skill 时没有注册表就记 SKIP）。
+可跑：`python3 acgn-handbook-builder-skill/scripts/check_handbook_entry.py doc/<folder>`（读仓库的 `_data/handbooks.json`，按上面六个区间逐字段比对；它不在七步验证里——判的是注册表文案而非手册内部；独立使用 skill 时没有注册表就记 SKIP）。
 
 交付时只**输出这段 JSON 建议**，不直接修改目标仓库的 `_data/handbooks.json`。
 
@@ -267,7 +267,7 @@ handoff:
 - 译名规则：
 - 风格方向：
 - 重点内容：
-先研究并推断留空字段，产出 Plan + Checklist 后停下等我确认；确认后再搭骨架、逐页构建、跑六步验证。
+先研究并推断留空字段，产出 Plan + Checklist 后停下等我确认；确认后再搭骨架、逐页构建、跑七步验证。
 ```
 
 收到这种委托就正常走 Phase 0-2；`知识模型` 留空**不是**提问理由。

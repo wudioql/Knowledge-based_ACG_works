@@ -72,66 +72,100 @@ def code_truth():
     t['warn_axes'] = int(re.search(r'WARN_AXES_N = (\d+)', ls).group(1))
     t['axis_ratio'] = float(re.search(r'sameScored / scored >= ([\d.]+)', ls).group(1))
     t['min_groups'] = int(re.search(r'scored >= (\d+) &&', ls).group(1))
+    vi = (SCRIPTS / 'check_visual_identity.py').read_text(encoding='utf-8')
+    t['vi_fail'] = int(re.search(r'FAIL_HITS = (\d+)', vi).group(1))
+    t['vi_warn'] = int(re.search(r'WARN_HITS = (\d+)', vi).group(1))
+    t['vi_axes'] = len(re.findall(r'\("\S+", "\w+",', vi.split('AXES = [')[1].split(']')[0]))
     css = (SCAFFOLD / '_shared' / 'style.css').read_text(encoding='utf-8')
     t['nav_vals'] = sorted(set(re.findall(r'\[data-nav="([a-z]+)"\]', css)))
     t['outline_vals'] = sorted(set(re.findall(r'\[data-outline="([a-z]+)"\]', css)))
     # 检查矩阵：playbook §2 与 workbench 02 的行集
     pb = TXT['ref:validation-playbook']
     body = pb.split('## 2. 检查矩阵')[1].split('\n## ')[0]
-    t['matrix'] = sorted(set(re.findall(r'^\|\s*(\d+[a-c]?)\s*\|', body, re.M)))
+    t['matrix'] = sorted(set(re.findall(r'^\|\s*(\d+[a-d]?)\s*\|', body, re.M)))
     return t
 
 
 def yaml_leaves(text: str, start: str, end: str):
+    """把一段 YAML 拍平成键路径集合（容器键也算，口径见下）。
+
+    这里**故意不依赖 PyYAML**。曾经的实现是「有 pyyaml 就用它，没有就退回缩进解析」，
+    结果同一份文档在两种环境里推出两个数（本机 48 / ubuntu-latest 57），
+    于是一条「文档 ↔ 代码一致性」断言，本身变成了环境依赖。退回的缩进解析还有两个真 bug：
+    列表项的键会被提升成顶层键，且 `stack[:lvl]` 里的 -1 会把父节点切掉。
+    现在只有一套解析器，两种环境必然同结论；PyYAML 在不在都一样。
+    """
     seg = text.split(start)[1].split(end)[0]
     m = re.search(r'```yaml\n(.*?)```', seg, re.S)
     body = m.group(1) if m else seg
-    try:
-        import yaml  # type: ignore
 
-        def flat(d, pre=''):
-            out = set()
-            for k, v in (d or {}).items():
-                kk = pre + str(k)
-                out.add(kk)
-                if isinstance(v, dict):
-                    out |= flat(v, kk + '.')
-            return out
-        return flat(yaml.safe_load(body)), 'pyyaml'
-    except Exception:
-        pass
-    out, stack = [], []
-    for ln in body.splitlines():
-        mm = re.match(r'^(\s*)([a-z_][a-z0-9_]*)\s*:(.*)$', ln)
-        if not mm or mm.group(3).strip().startswith('-'):
+    # 拍平规则故意与 PyYAML 的 `flat(safe_load(...))` 对齐：
+    #  · 容器键（`visual:`）与标量键（`visual.metaphor`）都登记；
+    #  · 列表项 `- file: x` 的键挂在容器下（`structure.pages.file`），
+    #    同一项里的 `title:` / `purpose:` 是它的兄弟而不是子节点；
+    #  · 同名字段出现在多个列表项里只算一个键——比的是 schema，不是数据条数。
+    lines = []
+    for raw in body.splitlines():
+        ln = raw.split('  #')[0].rstrip()
+        if not ln.strip() or ln.lstrip().startswith('#'):
             continue
-        lvl = len(mm.group(1)) // 2
-        stack = stack[:lvl] + [mm.group(2)]
-        out.append('.'.join(stack))
-    return set(p for p in out if not any(q.startswith(p + '.') for q in out)), 'indent'
+        lines.append((len(ln) - len(ln.lstrip()), ln.strip()))
+
+    paths: set[str] = set()
+    stack: list[tuple[int, str]] = []  # (缩进, 键)
+
+    def path_of(key: str) -> str:
+        return '.'.join([k for _, k in stack] + [key])
+
+    for indent, stripped in lines:
+        while stack and stack[-1][0] >= indent:
+            stack.pop()
+        if stripped.startswith('- '):
+            item = stripped[2:].strip()
+            mm = re.match(r'^([a-z_][a-z0-9_]*)\s*:(.*)$', item)
+            if not mm:
+                continue
+            paths.add(path_of(mm.group(1)))
+            if not mm.group(2).strip():
+                # `- key:` 后面跟更深缩进的子键，才需要把 key 压栈
+                stack.append((indent, mm.group(1)))
+            continue
+        mm = re.match(r'^([a-z_][a-z0-9_]*)\s*:(.*)$', stripped)
+        if not mm:
+            continue
+        paths.add(path_of(mm.group(1)))
+        if not mm.group(2).strip():
+            stack.append((indent, mm.group(1)))
+    return paths, 'single'
 
 
 T = code_truth()
 
 # ---------- 1. 步数与脚本清单 ----------
 n_check = len([q for q in SCRIPTS.glob('check_*.py') if q.name not in STANDALONE])
+# 静态层脚本数不再硬编码：它以 verify_all 的 run_static 次数为真源，再要求
+# scripts/check_*.py 的数量与之一致。这样新增一个静态检查只改一处，不会出现
+# 「代码 5 个、断言写 4 个」这种只有 CI 才发得出来的假阳性。
 chk('静态层脚本数 = verify_all 的 run_static 次数',
-    T['static_steps'] == 4 and n_check == 4,
+    T['static_steps'] == n_check and n_check >= 4,
     f"静态层脚本 {n_check} 个（另有 {len(STANDALONE)} 个独立入口不计入）· run_static {T['static_steps']}")
 n_static = T['static_steps']
 for key in TXT:
     for i, ln in lines_of(key):
         for m in re.finditer(r'静态层（(\d+) 个脚本|(\d) 个脚本|([三四五六]) ?个(?: Python)?脚本', ln):
             got = next(g for g in m.groups() if g)
-            got = {'三': 3, '四': 4, '五': 5, '六': 6}.get(got, got)
+            got = {'三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8}.get(got, got)
             if int(got) != n_static:
                 fails.append(f'{DOCS[key].name}:{i} 静态层脚本数写成 {got}，代码是 {n_static}')
         if re.search(r'三层静态检查|五层静态', ln):
             fails.append(f'{DOCS[key].name}:{i} 静态层口径过期（现为 {n_static} 个 Python 脚本）')
-chk('verify_all 总步数在文档里一律写「六步」',
+# 「N 步」的中文数字从代码真源反推，文档里写别的数就红。
+_CN = {2: '两', 3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八', 9: '九', 10: '十'}
+_steps_cn = _CN.get(T['steps'], str(T['steps']))
+chk(f'verify_all 总步数在文档里一律写「{_steps_cn}步」',
     not [1 for k in TXT for i, ln in lines_of(k)
-         if re.search(r'(五|七|八|\d) ?步(验证|检查)', ln) and '六步' not in ln],
-    f"实际 {T['steps']} 步")
+         if re.search(r'([二两三四五六七八九十]|\d) ?步(验证|检查)', ln) and f'{_steps_cn}步' not in ln],
+    f"实际 {T['steps']} 步（{T['static_steps']} 静态 + {T['runtime_steps']} 运行时）")
 # 文档里引用的脚本必须存在；scripts/ 里的脚本必须被引用
 scripts = {p.name for p in SCRIPTS.iterdir() if p.suffix in ('.py', '.mjs', '.sh')}
 refs = '\n'.join(TXT.values())
@@ -150,17 +184,18 @@ chk('独立入口脚本在文档里有落点',
     ', '.join(sorted(s for s in STANDALONE if s not in TXT['ref:intake-and-commission'] or s not in TXT['skill-README'])))
 
 # ---------- 2. 检查矩阵项数 ----------
-nums = [n for n in T['matrix'] if not n.endswith(('b', 'c'))]
-chk('检查矩阵行数与「25 项」口径一致',
-    len(T['matrix']) == 25 and max(int(n) for n in nums) == 23,
+nums = [n for n in T['matrix'] if not n.endswith(('b', 'c', 'd'))]
+_N_MATRIX = 26          # 编号 1-23，其中 12 拆成 12/12b/12c/12d 四条
+chk(f'检查矩阵行数与「{_N_MATRIX} 项」口径一致',
+    len(T['matrix']) == _N_MATRIX and max(int(n) for n in nums) == 23,
     f"playbook §2 实有 {len(T['matrix'])} 行，最大编号 {max(int(n) for n in nums)}")
 for key in ('01', '02', 'skill-README', 'root-README'):
     for i, ln in lines_of(key):
         for m in re.finditer(r'(\d\d) ?项(检查)?矩阵', ln):
-            if m.group(1) != '25':
-                fails.append(f'{DOCS[key].name}:{i} 矩阵项数写成 {m.group(1)} 项')
+            if m.group(1) != str(_N_MATRIX):
+                fails.append(f'{DOCS[key].name}:{i} 矩阵项数写成 {m.group(1)} 项，应为 {_N_MATRIX}')
 chk('workbench 结果表与 playbook 矩阵同行数',
-    len(re.findall(r'^\|\s*\d+[a-c]?\s*\|', TXT['wb:02-validation-report'], re.M)) == 25,
+    len(re.findall(r'^\|\s*\d+[a-d]?\s*\|', TXT['wb:02-validation-report'], re.M)) == _N_MATRIX,
     '结果表行数')
 
 # ---------- 3. 阈值：正文测度 ----------
@@ -198,6 +233,69 @@ for key in TXT:
             fails.append(f'{DOCS[key].name}:{i} 12c 写成「{re.search(r"[两三四]轴全同", ln).group(0)}」，代码口径是「命中 ≥60% 可比组」')
         if re.search(r'(?:类名|函数名)重合[^\n]{0,10}(?:→|->)\s*FAIL', ln):
             fails.append(f'{DOCS[key].name}:{i} 把命名重合当判据（已废）')
+# ---------- 5b. 12d 视觉身份 ----------
+# 阈值以脚本常量为真源；文档里写别的数就是漂移。同时要求「六位」这个词在关键文档里出现，
+# 否则读者只知道「有个视觉检查」，不知道判的是什么。
+_vi_ok = T.get('vi_fail') == 4 and T.get('vi_warn') == 3 and T.get('vi_axes') == 6
+chk('12d 阈值取自脚本且为 4/3、六位', _vi_ok,
+    f"FAIL {T.get('vi_fail')} / WARN {T.get('vi_warn')} / {T.get('vi_axes')} 位")
+_bad_vi = []
+for _k in TXT:
+    for _i, _ln in lines_of(_k):
+        _m = re.search(r'撞\s*(?:≥\s*)?(\d+)\s*位[^\n]{0,8}(FAIL|WARN)', _ln)
+        if _m:
+            _want = T['vi_fail'] if _m.group(2) == 'FAIL' else T['vi_warn']
+            if int(_m.group(1)) != _want:
+                _bad_vi.append(f'{DOCS[_k].name}:{_i} 阈值写成 {_m.group(1)} 位 → {_m.group(2)}，脚本是 {_want}')
+chk('文档里的 12d 撞位阈值只用脚本常量 4/3', not _bad_vi, ', '.join(_bad_vi[:3]))
+_vi_docs = [k for k in ('02', 'ref:validation-playbook', 'skill-README') if '12d' in TXT[k]]
+chk('12d 在规则层、playbook 与 skill README 都有落点', len(_vi_docs) == 3, ', '.join(_vi_docs))
+
+# 12d 的三条硬口径：六位名字、阈值句式、静帧闸门。它们分别锁住「判什么」「怎么判」「先判什么」。
+# 判的是 playbook §3.3 那张表的「位」列——不是全文里出现过这个词。
+# 弱断言（全文 contains）在删掉表格行时仍会绿，因为正文别处还写着同一个词；那是自欺。
+_SIX = ['字号反差', '接地明度', '主色色相', '圆角家族', '字面', '动效层级']
+_pb = TXT['ref:validation-playbook']
+_sec33 = _pb.split('### 3.3 视觉身份')[1].split('\n### ')[0] if '### 3.3 视觉身份' in _pb else ''
+_tbl_bits = re.findall(r'^\|\s*([^|]+?)\s*\|', _sec33, re.M)
+missing = [x for x in _SIX if x not in _tbl_bits]
+chk('playbook §3.3 的表格写全 12d 六个识别位', len(_tbl_bits) >= 7 and not missing,
+    f'表内位 {_tbl_bits}；缺 {missing}' if missing else f'表内 {len(_tbl_bits)} 行')
+# 02 是规则层，判它的 12d 条目那一句必须把六位点全（这是它唯一该出现的地方）。
+_row12d = [ln for ln in TXT['02'].splitlines() if ln.startswith('12d.')]
+chk('02 的 12d 条目一句话点全六位',
+    bool(_row12d) and all(x in _row12d[0] for x in _SIX),
+    f'缺 {[x for x in _SIX if not _row12d or x not in _row12d[0]]}' if _row12d else '没有 12d. 开头的条目')
+# 「静帧先过关」是本轮的核心判据：动效再漂亮也救不了没设计的静帧。
+# 「静帧先过关」要落在**三层的判据句**里，而不是任意一句提到静帧。
+# 02 要在 §5 的视觉要求里，SKILL 要在 Phase 5 视觉段里，theme-factory 要在 §5b 的标题级位置。
+_frames = {
+    '02': ('## 5. 视觉设计', '## 6.'),
+    'SKILL': ('### 视觉', '### 验证'),
+    'ref:visual-theme-factory': ('## 5b. AI 味闸门', '## 6.'),
+}
+_still_bad = []
+for _k, (_a, _b) in _frames.items():
+    _t = TXT[_k]
+    _seg = _t.split(_a, 1)[1].split(_b, 1)[0] if _a in _t and _b in _t else ''
+    # 判据句而不是零散提及：段里必须有一处「静帧先过关」或「先判这一张」的判据开头。
+    # 只要求出现「静帧」二字的话，reduced-motion 那句也会算数——删掉整条判据仍然绿。
+    if not re.search(r'静帧先过关|先判这一张', _seg):
+        _still_bad.append(f'{DOCS[_k].name}（{_a} 段内没有「静帧先过关」判据句）')
+chk('静帧先过关 落在 02 §5 / SKILL Phase 5 / theme-factory §5b 三处判据段', not _still_bad, '；'.join(_still_bad))
+# 八行设定：行数变了要四处一起变，不许只改一处。
+# 每一层都必须**自己**写「八行」；只要有一层退回六/七行就红。
+# 旧写法允许「四层里任一提到八行即过」——单改 SKILL 一处抓不到。
+_n8_bad = [DOCS[k].name for k in ('02', 'SKILL', 'wb:01-plan-checklist', 'ref:visual-theme-factory')
+           if '八行' not in TXT[k]]
+# 残留只在**规则层与执行层**查。`04` 是验证记录，它必须能写「历史上曾是七行」这类句子——
+# 把记录层也纳入禁用词扫描，等于逼着记录撒谎。
+_stale = sorted({f'{DOCS[k].name}:{i}' for k in ('02', 'SKILL', 'wb:01-plan-checklist', 'ref:visual-theme-factory')
+                 for i, ln in lines_of(k)
+                 if re.search(r'(?<![十])[六七] ?行(视觉)?设定|设定.{0,4}[六七] ?行', ln)})
+chk('视觉设定「八行」四层各自写对，且无六/七行残留', not _n8_bad and not _stale,
+    '缺八行：' + ', '.join(_n8_bad) + ('；残留：' + ', '.join(_stale[:3]) if _stale else ''))
+
 describing = [k for k in TXT if '12c' in TXT[k]]
 for key in ('02', 'ref:validation-playbook'):
     t = TXT[key]
@@ -234,6 +332,33 @@ try:
     for k in ('validation.static_checks', 'visual.layout_decisions.toc_side', 'visual.layout_decisions.compared_with'):
         if k not in a or k not in b:
             fails.append(f'委托 YAML 缺键 {k}')
+    # 解析器必须与 PyYAML 等价：装了就逐键对照，装了不报错、装不上也不改结论。
+    # 没有这条，一个「有 pyyaml 走 A、没有走 B」的双路径会让同一份文档在 CI 与本地各判各的。
+    try:
+        import yaml  # type: ignore
+        seg = d01.split('## 3. 完整字段版委托')[1].split('## 4.')[0]
+        body = re.search(r'```yaml\n(.*?)```', seg, re.S).group(1)
+
+        def _flat(d, pre=''):
+            out = set()
+            for k, v in (d or {}).items():
+                kk = pre + str(k)
+                out.add(kk)
+                if isinstance(v, dict):
+                    out |= _flat(v, kk + '.')
+                if isinstance(v, list):
+                    for it in v:
+                        if isinstance(it, dict):
+                            out |= _flat(it, kk + '.')
+            return out
+        py = _flat(yaml.safe_load(body))
+        chk('委托 YAML 解析器与 PyYAML 逐键等价（装与不装同结论）', py == a,
+            f'差 {sorted(py ^ a)[:6]} · pyyaml {len(py)} / 内置 {len(a)}')
+    except ImportError:
+        chk('委托 YAML 解析器与 PyYAML 逐键等价（装与不装同结论）', True,
+            f'本环境无 pyyaml，只用内置解析器（{len(a)} 键）；CI 有 pyyaml 时逐键对照')
+    except Exception as exc:  # pragma: no cover
+        chk('委托 YAML 解析器与 PyYAML 逐键等价（装与不装同结论）', False, f'对照失败：{exc}')
 except Exception as exc:  # pragma: no cover
     chk('委托 YAML 键集两侧一致', False, f'解析失败：{exc}')
 
@@ -341,11 +466,12 @@ if ent.exists():
 FORBID = [
     (r'check_layout_similarity\.py', '12c 已改 .mjs'),
     (r'跨本相似度检查|版式相似度检查', '该项现名「跨本版式决策比对」'),
-    (r'前五步只依赖|静态层（5 个脚本', '第 5 步（12c）要 node+playwright，不在静态层'),
+    (r'前五步只依赖|前四步只依赖', '静态层现在有 5 个脚本（含 12d）；要浏览器的是 12c 与运行时审查，不是编号顺序'),
     (r'三轴全同|四轴全同', '改为「三轴全部命中」并给出 ≥60% 口径'),
     (r'跨本相似度|跨本相似 |版式相似度', '该项现名「跨本版式决策比对（12c）」'),
     (r'视觉主题六行|六行设定', '视觉设定是七行'),
-    (r'9 件事', '无浏览器降级清单已扩到 11 件事'),
+    (r'9 件事', '无浏览器降级清单已扩到 11 件事（browser_audit.mjs 的步骤口径）'),
+    (r'以下 9 项(运行时)?检查', '无浏览器时的运行时 SKIP 清单是 12 项，两侧必须一致'),
     (r'类名用 folder 前缀', '改名不是修复，12c 不看命名'),
     (r'\|\s*14\s*\|\s*锚点跳转后焦点位置', '第 14 项已扩写：还包括回跳落点不被常驻顶栏遮住'),
 ]
@@ -353,15 +479,47 @@ for pat, why in FORBID:
     hits = [f'{DOCS[k].name}:{i}' for k in TXT for i, ln in lines_of(k) if re.search(pat, ln)]
     chk(f'无残留：/{pat}/', not hits, f'{why} → {", ".join(hits[:3])}' if hits else '')
 
+# ---------- 9d. 过程纪律：默认值可见 / 交接文件 / 止损线三处都有落点 ----------
+# 这三条是「脚本判不出对错、但判得出有没有写」的规则：多份文档必须同时出现，
+# 否则 Agent 只读到规则文件时不知道要先列默认值、也不知道换会话该读什么。
+WB = SK / 'assets' / 'workbench'
+for name in ('progress.md', 'blocked.md'):
+    chk(f'workbench 有 {name} 模板', (WB / name).exists(), '会话外记忆缺模板，SKILL.md 里指向它的链接会悬空')
+disc = {
+    '默认值四列（拍错的代价）': (r'拍错的代价', ('SKILL', '02', 'wb:01-plan-checklist', '01')),
+    '进度文件 progress.md': (r'progress\.md', ('SKILL', '02', '01', 'wb:01-plan-checklist')),
+    '受阻文件 blocked.md': (r'blocked\.md', ('SKILL', '02', '01', 'wb:01-plan-checklist')),
+    '止损线（修满 3 轮换方案）': (r'(修满|修到) 3 轮', ('SKILL', '02', 'wb:01-plan-checklist', '03')),
+    '交付不放过程噪音': (r'(过程噪音|只放三样|只放结论)', ('SKILL', '02', '01')),
+    '反向验证（红 → 绿）': (r'(红 → 绿|变红|assert old in s)', ('SKILL', '02', 'wb:01-plan-checklist', '03')),
+}
+for label, (pat, must) in disc.items():
+    missing = [k for k in must if not re.search(pat, TXT[k])]
+    chk(f'{label} 在规则与执行层都有落点', not missing,
+        f'缺：{", ".join(DOCS[k].name for k in missing)}' if missing else f'{len(must)} 处一致')
+
+# 02 与 SKILL 的黑名单条数必须与 04 的自述一致（04 是唯一写实跑数字的地方）
+def bl_rows(text, start, end):
+    seg = text.split(start, 1)[1].split(end, 1)[0]
+    return len(re.findall(r'^\|\s*\d+\s*\|', seg, re.M))
+n02 = bl_rows(TXT['02'], '## 11. 反模式黑名单', '## 附：规则')
+nsk = bl_rows(TXT['SKILL'], '## 反模式黑名单', '## 资源清单')
+claim = re.search(r'`02` (\d+) 条 / `SKILL\.md` (\d+) 条', TXT['04'])
+chk('02 / SKILL 黑名单条数与 04 自述一致',
+    bool(claim) and (n02, nsk) == (int(claim.group(1)), int(claim.group(2))),
+    f'实有 02 {n02} 条 / SKILL {nsk} 条，04 写 {claim.groups() if claim else "无"}')
+
 # ---------- 末两条：文档里引用的数字必须是实跑数（引用者要自己承担过期风险） ----------
 # 本条 + 下一条 = 2，所以「实跑应为」= 已通过的条数 + 2
 claim_n = len(oks) + 2
 claims = {int(x) for x in re.findall(r'(\d+) 项通过', TXT['root-README'] + TXT['04'])}
 chk('文档引用的检查项数 = 实跑项数', claims == {claim_n}, f'文档写 {sorted(claims)} · 实跑应为 {claim_n}')
 kn = T.get('commission_keys')
-kclaims = {int(x) for x in re.findall(r'现 (\d+) 键', TXT['04'])}
-chk('文档引用的委托键数 = 实跑键数', kn is not None and kclaims == {kn},
-    f'文档写 {sorted(kclaims)} · 两侧 YAML 叶子键实测 {kn}')
+# 口径只认这一种写法：「现 N 个」；写成别的词就等于没声明，宁可不判也不要误判。
+kclaims = {int(x) for x in re.findall(r'现 (\d+) 个', TXT['04'])}
+chk('文档引用的委托键数 = 实跑键数（口径「现 N 个」，写别的词不判）',
+    kn is not None and kclaims == {kn},
+    f'文档写 {sorted(kclaims) or "未声明"} · 两侧 YAML 键路径实测 {kn}')
 
 print('=' * 74)
 print(' 文档 ↔ skill ↔ 脚本 一致性检查')
