@@ -37,9 +37,9 @@ from pathlib import Path
 from typing import Iterable
 
 try:  # 作为包模块使用（仓库内）
-    from .common import ROOT
+    from .common import ROOT, ask_yes_no as _ask_yes_no, pause_before_menu as _pause
 except ImportError:  # 独立运行（测试 / 临时扫描）
-    from common import ROOT
+    from common import ROOT, ask_yes_no as _ask_yes_no, pause_before_menu as _pause
 
 # ---------------------------------------------------------------------------
 # CDN 源定义
@@ -1771,22 +1771,25 @@ def cmd_fix_cdn_references(
 # ---------------------------------------------------------------------------
 
 
-def _ask_yes_no(message: str, default: bool = False) -> bool:
-    prompt = "[Y/n]" if default else "[y/N]"
-    try:
-        raw = input(f"{message} {prompt}: ").strip().lower()
-    except EOFError:
-        return False
-    if raw == "":
-        return default
-    return raw in {"y", "yes"}
-
-
-def _pause(message: str = "按回车继续...") -> None:
-    try:
-        input(f"\n{message}")
-    except EOFError:
-        pass
+def format_cdn_status_brief(root: Path | None = None) -> str:
+    """返回纯本地扫描的单行 CDN 状态摘要（不联网）。"""
+    root = root or ROOT
+    policy = load_cdn_policy(root)
+    local = summarize_local_versions(root)
+    parts: list[str] = []
+    for lib in LIB_DEFINITIONS:
+        name = lib["name"]
+        vers = local.get(name, [])
+        constraint = format_constraint(policy[name]["constraint"])
+        pin_suffix = f"[{constraint}]" if constraint != "latest" else ""
+        if not vers:
+            parts.append(f"{name}:未引用{pin_suffix}")
+        elif len(vers) == 1:
+            parts.append(f"{name}@{vers[0]}{pin_suffix}")
+        else:
+            joined = "/".join(vers)
+            parts.append(f"{name}@不一致({joined}){pin_suffix}")
+    return " / ".join(parts) if parts else "无"
 
 
 def _preview_and_confirm_plan(

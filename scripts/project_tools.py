@@ -11,6 +11,8 @@ from project_tools_lib.buttons import (
     cmd_check_home_buttons,
     cmd_inject_home_buttons,
     cmd_strip_home_buttons,
+    format_home_button_status,
+    inspect_home_buttons,
 )
 from project_tools_lib.cdn_versions import (
     cmd_check_cdn_versions,
@@ -18,39 +20,49 @@ from project_tools_lib.cdn_versions import (
     cmd_set_cdn_policy,
     cmd_show_cdn_policy,
     cmd_update_cdn_versions,
+    format_cdn_status_brief,
     run_cdn_menu,
 )
 from project_tools_lib.checks import cmd_check_links, cmd_validate, print_metrics_summary
+from project_tools_lib.common import HANDBOOKS_PATH, ask_yes_no, pause_before_menu
 from project_tools_lib.homepage import build_runtime_data, cmd_generate
 from project_tools_lib.registry import (
     add_handbook_interactive,
     edit_handbook_interactive,
+    find_unregistered_folders,
+    load_registry,
     print_registry,
     remove_handbook_interactive,
 )
 
 
-def cmd_verify() -> int:
-    print("Project verification pipeline")
-    print("=" * 28)
-    print("\n[1/4] Validate handbook registry")
+def cmd_verify(*, skip_buttons: bool = False, verbose_buttons: bool = False) -> int:
+    total_steps = 3 if skip_buttons else 4
+    title = "Project verification pipeline (source-state)" if skip_buttons else "Project verification pipeline"
+    print(title)
+    print("=" * len(title))
+    print(f"\n[1/{total_steps}] Validate handbook registry")
     result = cmd_validate()
     if result != 0:
         print("\n验证中止：手册注册表校验失败。")
         return result
-    print("\n[2/4] Generate homepage")
+    print(f"\n[2/{total_steps}] Generate homepage")
     result = cmd_generate()
     if result != 0:
         print("\n验证中止：首页生成失败。")
         return result
     print_metrics_summary()
-    print("\n[3/4] Check project links")
+    print(f"\n[3/{total_steps}] Check project links")
     result = cmd_check_links()
     if result != 0:
         print("\n验证中止：基础链接检查失败。")
         return result
-    print("\n[4/4] Check home button state")
-    result = cmd_check_home_buttons()
+    if skip_buttons:
+        print("\n（已跳过返回首页按钮检查；如需模拟 CI 完整校验，请先执行 inject-home-buttons 再运行 verify）")
+        print("\n结果：源码态常规校验全部通过")
+        return 0
+    print(f"\n[4/{total_steps}] Check home button state")
+    result = cmd_check_home_buttons(verbose=verbose_buttons)
     if result != 0:
         print("\n验证中止：返回首页按钮状态检查失败。")
         return result
@@ -58,59 +70,57 @@ def cmd_verify() -> int:
     return 0
 
 
-def ask_yes_no(message: str, default: bool = False) -> bool:
-    prompt = "[Y/n]" if default else "[y/N]"
-    raw = input(f"{message} {prompt}: ").strip().lower()
-    if raw == "":
-        return default
-    return raw in {"y", "yes"}
-
-
-def pause_before_menu(message: str = "按回车返回菜单...") -> None:
+def _read_registry_snapshot() -> bytes | None:
     try:
-        input(f"\n{message}")
-    except EOFError:
-        pass
+        return HANDBOOKS_PATH.read_bytes()
+    except OSError:
+        return None
 
 
 def print_menu_status() -> None:
     try:
         _, _, _, _, metrics = build_runtime_data()
+        print(
+            f"手册：{metrics['totalHandbooks']} 部"
+            f"（{metrics['totalPages']} 页，内容 {metrics['totalContentLikePages']} / 辅助 {metrics['totalSupportPages']}）"
+            f" · 领域：{metrics['totalDomains']} 个"
+            f" · 待归类/兜底：{metrics['uncategorizedHandbooks']}/{metrics['fallbackMediumHandbooks']}"
+        )
     except Exception as exc:
-        print(f"当前状态摘要读取失败：{exc}")
-        return
-    print("当前项目状态")
-    print("-" * 12)
-    print(f"已登记手册：{metrics['totalHandbooks']}")
-    print(f"页面总数：{metrics['totalPages']}")
-    print(f"知识领域：{metrics['totalDomains']}")
-    print(f"内容页 / 辅助页：{metrics['totalContentLikePages']} / {metrics['totalSupportPages']}")
-    print(f"待归类手册：{metrics['uncategorizedHandbooks']}")
-    print(f"兜底媒介手册：{metrics['fallbackMediumHandbooks']}")
+        print(f"手册状态读取失败：{exc}")
+
+    try:
+        btn_text = format_home_button_status()
+    except Exception as exc:
+        btn_text = f"读取失败（{exc}）"
+
+    try:
+        cdn_text = format_cdn_status_brief()
+    except Exception as exc:
+        cdn_text = f"读取失败（{exc}）"
+
+    print(f"按钮：{btn_text} · CDN：{cdn_text}")
+
+    try:
+        unregistered = find_unregistered_folders()
+        if unregistered:
+            joined = ", ".join(unregistered)
+            print(f"提醒：doc/ 下有未登记目录：{joined}")
+    except Exception:
+        pass
+
+
+def workflow_source_verify() -> int:
+    print("\n执行快捷操作：源码态常规校验（validate → generate → check-links，不改写手册 HTML）")
+    return cmd_verify(skip_buttons=True)
 
 
 def workflow_sync_and_verify() -> int:
-    print("\n执行推荐工作流：同步返回按钮 → 项目级总校验")
+    print("\n执行快捷操作：同步返回按钮 → 完整总校验（inject → verify）")
     result = cmd_inject_home_buttons()
     if result != 0:
         return result
     return cmd_verify()
-
-
-def workflow_strip_and_check() -> int:
-    print("\n执行推荐工作流：移除返回按钮 → 检查当前未注入状态")
-    result = cmd_strip_home_buttons()
-    if result != 0:
-        return result
-    return cmd_check_home_buttons()
-
-
-def workflow_refresh_homepage() -> int:
-    print("\n执行推荐工作流：生成首页 → 检查链接")
-    result = cmd_generate()
-    if result != 0:
-        return result
-    return cmd_check_links()
 
 
 def show_help_panel() -> int:
@@ -135,16 +145,15 @@ def show_help_panel() -> int:
     print('  "tags": ["示例标签 A", "示例标签 B"]')
     print('}')
     print("")
-    print("推荐工作流：")
-    print("  A. 同步按钮并总校验：")
+    print("常用工作流：")
+    print("  A. 本地日常源码态校验（不改写 doc/ 下手册 HTML）：")
+    print("     python scripts/project_tools.py verify --skip-buttons")
+    print("  B. 部署前完整模拟（注入返回按钮 + 完整总校验）：")
     print("     python scripts/project_tools.py inject-home-buttons")
     print("     python scripts/project_tools.py verify")
-    print("  B. 查看未注入状态：")
+    print("  C. 查看返回按钮逐页明细 / 恢复源码未注入状态：")
+    print("     python scripts/project_tools.py check-home-buttons --verbose")
     print("     python scripts/project_tools.py strip-home-buttons")
-    print("     python scripts/project_tools.py check-home-buttons")
-    print("  C. 只刷新首页与统计：")
-    print("     python scripts/project_tools.py generate")
-    print("     python scripts/project_tools.py check-links")
     print("")
     print("CDN 库管理（策略文件：_data/cdn-policy.json）：")
     print("  打开 CDN 管理交互子菜单：")
@@ -163,66 +172,247 @@ def show_help_panel() -> int:
     return 0
 
 
-def print_full_menu(actions, workflow_keys, cdn_keys, registry_keys, core_keys, button_keys, misc_keys) -> None:
+def _prompt_after_registry_change(action: str) -> None:
+    """仅在 _data/handbooks.json 确实发生写入变更后，按当前按钮注入态给出贴合的后续建议。"""
+    try:
+        btn_state = inspect_home_buttons()["state"]
+    except Exception:
+        btn_state = "uninjected"
+
+    if btn_state == "uninjected":
+        if ask_yes_no("登记已更新，是否立即执行源码态常规校验（validate → generate → check-links）？", default=True):
+            cmd_verify(skip_buttons=True)
+        return
+
+    if action == "remove":
+        if ask_yes_no("登记已删除，是否立即执行完整总校验（verify）？", default=True):
+            cmd_verify()
+    else:
+        if ask_yes_no("登记已更新，是否立即同步返回按钮并执行完整总校验（inject → verify）？", default=True):
+            workflow_sync_and_verify()
+
+
+def run_registry_menu() -> int:
+    """手册登记管理子菜单。"""
+    while True:
+        print("\n手册登记管理")
+        print("=" * 16)
+        try:
+            entries = load_registry()
+            _, _, _, _, metrics = build_runtime_data()
+            print(
+                f"当前已登记：{len(entries)} 部"
+                f" · 待归类：{metrics['uncategorizedHandbooks']}"
+                f" · 兜底媒介：{metrics['fallbackMediumHandbooks']}"
+            )
+            unregistered = find_unregistered_folders(entries)
+            if unregistered:
+                joined = ", ".join(unregistered)
+                print(f"提醒：doc/ 下尚未登记的目录：{joined}")
+        except Exception as exc:
+            print(f"登记摘要读取失败：{exc}")
+
+        print("\n1. 列出已登记手册")
+        print("2. 新增手册登记")
+        print("3. 编辑手册登记")
+        print("4. 删除手册登记")
+        print("5. 校验手册注册表（validate）")
+        print("0. 返回主菜单")
+
+        try:
+            choice = input("请选择操作编号: ").strip()
+        except EOFError:
+            return 0
+        if choice == "":
+            continue
+        if choice == "0":
+            return 0
+        if choice == "1":
+            print_registry()
+            pause_before_menu()
+        elif choice in {"2", "3", "4"}:
+            action_map = {
+                "2": ("add", add_handbook_interactive),
+                "3": ("edit", edit_handbook_interactive),
+                "4": ("remove", remove_handbook_interactive),
+            }
+            action_kind, func = action_map[choice]
+            before = _read_registry_snapshot()
+            result = func()
+            after = _read_registry_snapshot()
+            if result not in (None, 0):
+                print(f"操作结束，返回码：{result}")
+            elif before != after:
+                _prompt_after_registry_change(action_kind)
+            pause_before_menu()
+        elif choice == "5":
+            result = cmd_validate()
+            if result not in (None, 0):
+                print(f"操作结束，返回码：{result}")
+            pause_before_menu()
+        else:
+            print("无效编号，请重试。")
+            pause_before_menu()
+
+
+def run_verify_menu() -> int:
+    """校验与构建子菜单。"""
+    while True:
+        print("\n校验与构建")
+        print("=" * 16)
+        btn_report = None
+        try:
+            btn_report = inspect_home_buttons()
+            print(f"当前返回按钮：{format_home_button_status(btn_report)}")
+        except Exception as exc:
+            print(f"按钮状态读取失败：{exc}")
+
+        print("\n1. 源码态常规校验（validate → generate → check-links）")
+        print("2. 完整总校验（verify，含返回按钮检查）")
+        print("3. 仅生成首页与统计摘要（generate）")
+        print("4. 仅校验手册注册表（validate）")
+        print("5. 仅检查项目本地链接（check-links）")
+        print("0. 返回主菜单")
+
+        try:
+            choice = input("请选择操作编号: ").strip()
+        except EOFError:
+            return 0
+        if choice == "":
+            continue
+        if choice == "0":
+            return 0
+        if choice == "1":
+            result = cmd_verify(skip_buttons=True)
+        elif choice == "2":
+            if btn_report and btn_report["state"] == "uninjected":
+                total = btn_report["summary"]["files"]
+                print(f"\n提示：当前 doc/ 处于未注入返回按钮状态（0/{total}），步骤 [4/4] 预计会报告未注入。")
+            result = cmd_verify()
+        elif choice == "3":
+            result = cmd_generate()
+        elif choice == "4":
+            result = cmd_validate()
+        elif choice == "5":
+            result = cmd_check_links()
+        else:
+            print("无效编号，请重试。")
+            pause_before_menu()
+            continue
+
+        if result not in (None, 0):
+            print(f"操作结束，返回码：{result}")
+        pause_before_menu()
+
+
+def run_buttons_menu() -> int:
+    """返回首页按钮管理子菜单。"""
+    while True:
+        print("\n返回首页按钮")
+        print("=" * 16)
+        btn_report = None
+        try:
+            btn_report = inspect_home_buttons()
+            print(f"当前状态：{format_home_button_status(btn_report)}")
+            print("说明：仓库源码默认保持未注入，CI 部署前会自动执行 inject-home-buttons。")
+        except Exception as exc:
+            print(f"状态读取失败：{exc}")
+
+        print("\n1. 查看按钮状态（按手册汇总 / 少量异常直接展开）")
+        print("2. 查看逐页明细（check-home-buttons --verbose）")
+        print("3. 注入 / 规范化返回按钮（inject-home-buttons）")
+        print("4. 移除返回按钮（strip-home-buttons，会改写 doc/ 下 HTML）")
+        print("0. 返回主菜单")
+
+        try:
+            choice = input("请选择操作编号: ").strip()
+        except EOFError:
+            return 0
+        if choice == "":
+            continue
+        if choice == "0":
+            return 0
+        if choice == "1":
+            cmd_check_home_buttons(verbose=False)
+            pause_before_menu()
+        elif choice == "2":
+            cmd_check_home_buttons(verbose=True)
+            pause_before_menu()
+        elif choice == "3":
+            if btn_report and btn_report["state"] == "ok":
+                total = btn_report["summary"]["files"]
+                print(f"\n当前全部 {total}/{total} 页已符合返回按钮标准。")
+                if not ask_yes_no("是否仍执行一次规范化重写？", default=False):
+                    pause_before_menu()
+                    continue
+            result = cmd_inject_home_buttons()
+            if result == 0:
+                if ask_yes_no("按钮已同步，是否立即执行完整总校验（verify）？", default=False):
+                    cmd_verify()
+            else:
+                print(f"操作结束，返回码：{result}")
+            pause_before_menu()
+        elif choice == "4":
+            if btn_report and btn_report["state"] == "uninjected":
+                total = btn_report["summary"]["files"]
+                print(f"\n当前全部 {total}/{total} 页均未注入返回按钮，无需移除。")
+                pause_before_menu()
+                continue
+            if btn_report:
+                has_any = btn_report["summary"]["has_any_tag"]
+                total = btn_report["summary"]["files"]
+                confirm_msg = f"将改写 doc/ 下含返回按钮的 HTML 页面（当前 {has_any}/{total} 页），确认移除吗？"
+            else:
+                confirm_msg = "将扫描并改写 doc/ 下含返回按钮的 HTML 页面，确认移除吗？"
+            if ask_yes_no(confirm_msg, default=False):
+                result = cmd_strip_home_buttons()
+                if result not in (None, 0):
+                    print(f"操作结束，返回码：{result}")
+            else:
+                print("已取消。")
+            pause_before_menu()
+        else:
+            print("无效编号，请重试。")
+            pause_before_menu()
+
+
+def print_full_menu(actions, quick_keys, group_keys, misc_keys) -> None:
     print("\n项目工具菜单")
     print("=" * 16)
     print_menu_status()
-    print("\n推荐工作流")
+    print("\n常用快捷操作")
     print("-" * 12)
-    for key in workflow_keys:
+    for key in quick_keys:
         print(f"{key}. {actions[key][0]}")
-    print("\nCDN 库管理")
+    print("\n分类管理")
     print("-" * 12)
-    for key in cdn_keys:
-        print(f"{key}. {actions[key][0]}")
-    print("\n手册登记管理")
-    print("-" * 12)
-    for key in registry_keys:
-        print(f"{key}. {actions[key][0]}")
-    print("\n核心操作")
-    print("-" * 12)
-    for key in core_keys:
-        print(f"{key}. {actions[key][0]}")
-    print("\n返回首页按钮")
-    print("-" * 12)
-    for key in button_keys:
+    for key in group_keys:
         print(f"{key}. {actions[key][0]}")
     print("\n其它")
     print("-" * 12)
     for key in misc_keys:
         print(f"{key}. {actions[key][0]}")
-    print("\n提示：最常用的是 1（同步按钮并总校验）；回车可重新显示菜单。")
+    print("\n提示：本地日常推荐 1（不改写手册 HTML）；部署前完整模拟选 2；回车可刷新菜单。")
 
 
 def run_menu() -> int:
+    submenu_keys = {"3", "4", "5", "6"}
     actions = {
-        "1": ("推荐工作流：同步按钮并总校验", workflow_sync_and_verify),
-        "2": ("推荐工作流：首页与链接刷新", workflow_refresh_homepage),
-        "3": ("推荐工作流：查看未注入状态", workflow_strip_and_check),
+        "1": ("源码态常规校验（validate → generate → check-links，不改写手册 HTML）", workflow_source_verify),
+        "2": ("同步返回按钮并总校验（inject → verify，模拟 CI 部署前完整流程）", workflow_sync_and_verify),
+        "3": ("手册登记管理（列出 / 新增 / 编辑 / 删除）", run_registry_menu),
         "4": ("CDN 库管理（检查 / 同步 / 大版本策略 / 死链修复）", run_cdn_menu),
-        "5": ("列出已登记手册", print_registry),
-        "6": ("新增手册登记", add_handbook_interactive),
-        "7": ("编辑手册登记", edit_handbook_interactive),
-        "8": ("删除手册登记", remove_handbook_interactive),
-        "9": ("项目级总校验（verify）", cmd_verify),
-        "10": ("生成首页与统计摘要（generate）", cmd_generate),
-        "11": ("校验手册注册表（validate）", cmd_validate),
-        "12": ("检查项目本地链接（check-links）", cmd_check_links),
-        "13": ("注入返回首页按钮（inject-home-buttons）", cmd_inject_home_buttons),
-        "14": ("检查返回首页按钮状态（check-home-buttons）", cmd_check_home_buttons),
-        "15": ("移除返回首页按钮（strip-home-buttons）", cmd_strip_home_buttons),
-        "16": ("帮助 / 示例速查", show_help_panel),
+        "5": ("校验与构建（分步执行 validate / generate / check-links / verify）", run_verify_menu),
+        "6": ("返回首页按钮（状态 / 注入 / 移除）", run_buttons_menu),
+        "7": ("帮助 / 示例速查", show_help_panel),
         "0": ("退出", None),
     }
-    workflow_keys = ["1", "2", "3"]
-    cdn_keys = ["4"]
-    registry_keys = ["5", "6", "7", "8"]
-    core_keys = ["9", "10", "11", "12"]
-    button_keys = ["13", "14", "15"]
-    misc_keys = ["16", "0"]
+    quick_keys = ["1", "2"]
+    group_keys = ["3", "4", "5", "6"]
+    misc_keys = ["7", "0"]
 
     while True:
-        print_full_menu(actions, workflow_keys, cdn_keys, registry_keys, core_keys, button_keys, misc_keys)
+        print_full_menu(actions, quick_keys, group_keys, misc_keys)
         try:
             choice = input("请选择操作编号: ").strip()
         except EOFError:
@@ -242,27 +432,13 @@ def run_menu() -> int:
         if func is None:
             return 0
         result = func()
-        if choice == "4":
+        if choice in submenu_keys:
             continue
         if result not in (None, 0):
             print(f"操作结束，返回码：{result}")
-            pause_before_menu(f'\n\u201c{action_label}\u201d已结束；按回车返回菜单...')
+            pause_before_menu(f"\u201c{action_label}\u201d已结束；按回车返回菜单...")
             continue
-        if choice in {"6", "7"}:
-            if ask_yes_no("是否立即执行推荐流程（注入返回按钮 + 项目级总校验）？"):
-                inject_result = cmd_inject_home_buttons()
-                if inject_result == 0:
-                    cmd_verify()
-        elif choice == "8":
-            if ask_yes_no("是否立即执行项目级总校验以确认删除后的状态？"):
-                cmd_verify()
-        elif choice == "13":
-            if ask_yes_no("按钮已同步，是否立即执行项目级总校验？"):
-                cmd_verify()
-        elif choice == "15":
-            if ask_yes_no("已移除按钮，是否立即执行按钮状态检查（通常会失败，用于确认当前是未注入状态）？"):
-                cmd_check_home_buttons()
-        pause_before_menu(f'\n\u201c{action_label}\u201d已完成；按回车返回菜单...')
+        pause_before_menu(f"\u201c{action_label}\u201d已完成；按回车返回菜单...")
 
 
 def _add_cdn_check_args(parser: argparse.ArgumentParser) -> None:
@@ -303,13 +479,34 @@ def _add_cdn_sync_args(parser: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Project-level tools for the handbook repository")
     subparsers = parser.add_subparsers(dest="command")
-    subparsers.add_parser("verify", help="run validate + generate + check-links + check-home-buttons")
+    verify_parser = subparsers.add_parser(
+        "verify",
+        help="run validate + generate + check-links + check-home-buttons (use --skip-buttons for source-state check)",
+    )
+    verify_parser.add_argument(
+        "--skip-buttons",
+        action="store_true",
+        help="skip check-home-buttons (for uninjected local source tree)",
+    )
+    verify_parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="show per-file home button issues instead of per-handbook summary",
+    )
     subparsers.add_parser("generate", help="generate homepage and metrics")
     subparsers.add_parser("validate", help="validate handbook registry")
     subparsers.add_parser("check-links", help="check project local links")
     subparsers.add_parser("inject-home-buttons", help="inject shared home buttons into doc HTML pages")
     subparsers.add_parser("strip-home-buttons", help="remove shared home button tags from doc HTML pages")
-    subparsers.add_parser("check-home-buttons", help="check whether handbook pages contain the expected home button tags")
+    check_buttons_parser = subparsers.add_parser(
+        "check-home-buttons",
+        help="check whether handbook pages contain the expected home button tags",
+    )
+    check_buttons_parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="show per-file issues instead of grouping by handbook",
+    )
 
     manage_cdn = subparsers.add_parser(
         "manage-cdn",
@@ -428,7 +625,10 @@ def main(argv: list[str] | None = None) -> int:
             pass
         return result
     if command == "verify":
-        return cmd_verify()
+        return cmd_verify(
+            skip_buttons=getattr(args, "skip_buttons", False),
+            verbose_buttons=getattr(args, "verbose", False),
+        )
     if command == "generate":
         return cmd_generate()
     if command == "validate":
@@ -440,7 +640,7 @@ def main(argv: list[str] | None = None) -> int:
     if command == "strip-home-buttons":
         return cmd_strip_home_buttons()
     if command == "check-home-buttons":
-        return cmd_check_home_buttons()
+        return cmd_check_home_buttons(verbose=getattr(args, "verbose", False))
     if command == "manage-cdn":
         return _dispatch_manage_cdn(args)
     if command == "check-cdn-versions":

@@ -144,12 +144,14 @@ python scripts/project_tools.py verify
 ```bash
 python scripts/project_tools.py menu
 python scripts/project_tools.py verify
+python scripts/project_tools.py verify --skip-buttons
 python scripts/project_tools.py validate
 python scripts/project_tools.py generate
 python scripts/project_tools.py check-links
 python scripts/project_tools.py inject-home-buttons
 python scripts/project_tools.py strip-home-buttons
 python scripts/project_tools.py check-home-buttons
+python scripts/project_tools.py check-home-buttons --verbose
 python scripts/project_tools.py list-handbooks
 python scripts/project_tools.py add-handbook
 python scripts/project_tools.py edit-handbook
@@ -166,8 +168,8 @@ python scripts/project_tools.py manage-cdn fix --dry-run
 1. 注册表校验
 2. 首页生成
 3. 链接检查
-4. 返回首页按钮状态检查
-这是**本地维护与 CI 的统一入口**。
+4. 返回首页按钮状态检查（传入 `--skip-buttons` 时跳过此步，适合本地未注入按钮的源码态常规校验；传入 `--verbose` 可展开逐页按钮明细；`check-home-buttons` 默认在问题较多时按手册目录汇总，退出码不变）
+这是**本地维护与 CI 的统一入口**。交互式 `menu` 将首页收束为 2 项常用快捷操作 + 4 个分类子菜单（`3` 手册登记管理、`4` CDN 库管理、`5` 校验与构建、`6` 返回首页按钮）+ 帮助与退出。
 #### `validate`
 负责：
 - 校验 `_data/handbooks.json` 结构

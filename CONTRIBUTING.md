@@ -58,11 +58,11 @@ python scripts/project_tools.py menu
 - `inject-home-buttons`：把统一返回首页按钮写入所有手册页面源码
 - 默认的 `project_tools.py`：在终端环境下会进入交互菜单
 - 菜单中的新增 / 编辑 / 删除手册登记支持分组表单引导；编辑前会先打印当前登记信息预览，删除前也会先打印预览，再解释字段用途并提供 `domains` / `medium` 等输入示例
-- 完成后还会询问是否立即执行后续推荐动作
+- 仅在实际保存变更后，才会按当前按钮注入态询问是否执行后续推荐校验（取消或未改动字段时不追问）
 - 每次操作结束后会先停在结果页，等你按回车再返回菜单，避免结果被完整菜单马上顶到上方
-- 菜单还按"推荐工作流 / CDN 版本管理 / 手册登记管理 / 核心操作 / 返回首页按钮"分组展示
+- 主菜单收束为「常用快捷操作（1 源码态常规校验 · 2 同步按钮并总校验） / 分类管理子菜单（3 手册登记管理 · 4 CDN 库管理 · 5 校验与构建 · 6 返回首页按钮） / 其它（7 帮助与速查 · 0 退出）」，顶部紧凑展示手册、按钮与本地 CDN 状态
 - 菜单提供"帮助 / 示例速查"入口，可随时查看推荐写法与工作流
-- 如需跳过菜单，显式写成 `python scripts/project_tools.py verify`
+- 如需跳过菜单，显式写成 `python scripts/project_tools.py verify --skip-buttons`（源码态常规校验）或 `python scripts/project_tools.py verify`（含返回按钮检查）
 ### 第四步：本地检查后提交
 建议至少检查：
 - 首页是否生成成功
@@ -193,7 +193,8 @@ python scripts/project_tools.py verify
 ```bash
 python scripts/project_tools.py validate
 python scripts/project_tools.py generate
-python scripts/project_tools.py check-home-buttons
+python scripts/project_tools.py verify --skip-buttons
+python scripts/project_tools.py check-home-buttons        # 问题较多时按手册汇总；加 --verbose 展开逐页
 python scripts/project_tools.py check-links
 python scripts/project_tools.py strip-home-buttons
 python scripts/project_tools.py add-handbook
