@@ -3,6 +3,107 @@
   function $(sel, root){ return (root || document).querySelector(sel); }
   function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  /* CDN 单点按需加载（方案 B：主源 jsdelivr + 同构镜像 fastly 兜底） */
+  var CDN_LIBS = {
+    echarts: [
+      'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
+      'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js'
+    ],
+    svgjs: [
+      'https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.2.8/dist/svg.min.js',
+      'https://fastly.jsdelivr.net/npm/@svgdotjs/svg.js@3.2.8/dist/svg.min.js'
+    ],
+    mermaid: [
+      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
+    ]
+  };
+  var libPromises = Object.create(null);
+
+  function withTimeout(promise, ms){
+    return Promise.race([
+      promise,
+      new Promise(function(_, reject){
+        setTimeout(function(){ reject(new Error('cdn-timeout')); }, ms || 4500);
+      })
+    ]);
+  }
+
+  function loadScript(key, urls, globalName, ms){
+    if(globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if(libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function(chain, url){
+      return chain.catch(function(){
+        return withTimeout(new Promise(function(resolve, reject){
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function(){
+            if(!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + '-missing-global'));
+          };
+          s.onerror = function(){ reject(new Error(key + '-load-error')); };
+          document.head.appendChild(s);
+        }), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function loadEsm(key, urls, ms){
+    if(libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function(chain, url){
+      return chain.catch(function(){
+        return withTimeout(import(url), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  /* 各分卷 / 外传 Mermaid 配色：[primaryColor, primaryBorderColor, lineColor] */
+  var MERMAID_DEFAULT = ['#E8FFFB', '#14B8A6', '#59706E'];
+  var MERMAID_EXACT = {
+    'black-vol-01.html': ['#FEE2E2', '#EF4444', '#7F1D1D'],
+    'black-vol-02.html': ['#FFE4E6', '#EF4444', '#7F1D1D'],
+    'black-vol-03.html': ['#E0F2FE', '#0284C7', '#0369A1'],
+    'black-vol-04.html': ['#FFE4E6', '#D97706', '#92400E'],
+    'black-vol-05.html': ['#FEE2E2', '#EF4444', '#7F1D1D'],
+    'black-vol-06.html': ['#E0F2FE', '#0284C7', '#0369A1'],
+    'black-vol-07.html': ['#F3E8FF', '#7C3AED', '#5B21B6'],
+    'black-vol-08.html': ['#FEE2E2', '#EF4444', '#7F1D1D'],
+    'spin-off-bacteria-neo.html': ['#F7FEE7', '#84CC16', '#4D7C0F'],
+    'spin-off-cat.html': ['#FFFBEB', '#F59E0B', '#B45309'],
+    'spin-off-friends.html': ['#EFF6FF', '#3B82F6', '#1E3A8A'],
+    'spin-off-medicine.html': ['#EEF2FF', '#6366F1', '#4338CA'],
+    'spin-off-muscle.html': ['#FEF2F2', '#EF4444', '#991B1B'],
+    'spin-off-not-at-work.html': ['#FFF7ED', '#F97316', '#C2410C']
+  };
+  var MERMAID_PREFIXES = [
+    ['lady-', ['#FFE4E6', '#EC4899', '#BE185D']],
+    ['baby-', ['#ECFDF5', '#10B981', '#047857']],
+    ['bacteria-', ['#F7FEE7', '#84CC16', '#4D7C0F']],
+    ['illegal-', ['#FFF1F2', '#E11D48', '#881337']],
+    ['platelets-', ['#FFFBEB', '#F59E0B', '#D97706']],
+    ['white-', ['#F8FAFC', '#64748B', '#475569']]
+  ];
+
+  function getCurrentPage(){
+    var page = document.body.getAttribute('data-page') || '';
+    if(!page){
+      var segments = window.location.pathname.split('/');
+      page = segments[segments.length - 1] || 'index.html';
+    }
+    return page || 'index.html';
+  }
+
+  function getMermaidPalette(page){
+    if(MERMAID_EXACT[page]) return MERMAID_EXACT[page];
+    for(var i = 0; i < MERMAID_PREFIXES.length; i++){
+      if(page.indexOf(MERMAID_PREFIXES[i][0]) === 0) return MERMAID_PREFIXES[i][1];
+    }
+    return MERMAID_DEFAULT;
+  }
+
   var navGroups = [
     {
       title: "主线原作 (6卷完结)",
@@ -390,54 +491,101 @@
 
   function initChart(){
     var el = $('#domainChart'); if(!el) return;
-    if(!window.echarts){ el.innerHTML = '<p>领域分布：免疫学、微生物/病毒、血液循环、皮肤屏障、肿瘤与药物、公共卫生、发育/生殖/动物。</p>'; return; }
-    var chart = echarts.init(el);
-    chart.setOption({
-      color:['#A81D4D','#D63B6D','#D98A00','#1D5BBF','#0F766E','#6D28D9','#4D7C0F'],
-      tooltip:{trigger:'item'},
-      radar:{indicator:[
-        {name:'免疫学',max:20},{name:'微生物/病毒',max:20},{name:'血液循环',max:14},{name:'皮肤屏障',max:10},{name:'肿瘤/药物',max:14},{name:'公共卫生',max:14},{name:'发育/物种',max:12}
-      ],radius:'62%',axisName:{color:'#24181C'}},
-      series:[{type:'radar',areaStyle:{opacity:.18},data:[{name:'知识覆盖',value:[18,19,10,7,12,11,9]}]}]
-    });
-    window.addEventListener('resize', function(){ chart.resize(); });
+    function showFallback(){
+      el.classList.add('is-fallback');
+      el.innerHTML = '<p>领域分布：免疫学（18）、微生物/病毒（19）、血液循环（10）、皮肤屏障（7）、肿瘤与药物（12）、公共卫生（11）、发育/物种（9）。</p>';
+    }
+    loadScript('echarts', CDN_LIBS.echarts, 'echarts', 4500)
+      .then(function(echarts){
+        var chart = echarts.init(el);
+        chart.setOption({
+          color:['#A81D4D','#D63B6D','#D98A00','#1D5BBF','#0F766E','#6D28D9','#4D7C0F'],
+          tooltip:{trigger:'item'},
+          radar:{indicator:[
+            {name:'免疫学',max:20},{name:'微生物/病毒',max:20},{name:'血液循环',max:14},{name:'皮肤屏障',max:10},{name:'肿瘤/药物',max:14},{name:'公共卫生',max:14},{name:'发育/物种',max:12}
+          ],radius:'62%',axisName:{color:'#24181C'}},
+          series:[{type:'radar',areaStyle:{opacity:.18},data:[{name:'知识覆盖',value:[18,19,10,7,12,11,9]}]}]
+        });
+        window.addEventListener('resize', function(){ chart.resize(); });
+      })
+      .catch(showFallback);
   }
 
   function initSvg(){
-    var el = $('#cellSvg'); if(!el || !window.SVG) return;
-    el.innerHTML = '';
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var draw = SVG().addTo(el).viewbox(0,0,360,280).size('100%','100%');
-    draw.rect(360,280).radius(28).fill('#FEF7F9');
-    draw.circle(242).center(180,126).fill('none').stroke({color:'#A81D4D',width:10,opacity:.14});
-    var scope = draw.circle(224).center(180,126).fill('#FCEBF0').stroke({color:'#A81D4D',width:3});
-    var clip = draw.clip().add(draw.circle(224).center(180,126));
-    var g = draw.group().clipWith(clip);
-    g.path('M35 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#EDA6BC',width:34,opacity:.72});
-    g.path('M36 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#A81D4D',width:4,dasharray:'10 8',opacity:.88});
-    function red(x,y,rx,ry,rot){ return g.ellipse(rx*2,ry*2).center(x,y).fill('#C82348').opacity(.88).rotate(rot,x,y); }
-    function platelet(x,y,r){ return g.circle(r*2).center(x,y).fill('#D98A00').opacity(.96); }
-    function pathogen(x,y){
-      var pg = g.group().translate(x,y);
-      pg.circle(32).center(0,0).fill('#0F766E');
-      [[0,-25,0,-18],[0,18,0,25],[-25,0,-18,0],[18,0,25,0],[-18,-18,-13,-13],[18,18,13,13],[-18,18,-13,13],[18,-18,13,-13]].forEach(function(a){ pg.line(a[0],a[1],a[2],a[3]).stroke({color:'#0F766E',width:4,linecap:'round'}); });
-      return pg;
-    }
-    var moving = [red(86,132,23,16,-20), red(135,180,19,13,24), red(251,106,21,14,-18)];
-    var white = g.group();
-    white.circle(56).center(202,91).fill('#fff').stroke({color:'#1D5BBF',width:4});
-    white.path('M192 87 C202 72 221 83 211 98 C206 108 187 103 192 87Z').fill('#DBEAFE').stroke({color:'#1D5BBF',width:2});
-    [platelet(112,91,7), platelet(125,84,5), platelet(132,98,6)];
-    var bad = pathogen(276,158);
-    var labels = draw.group().font({family:'Noto Sans SC, sans-serif',size:12,weight:700});
-    function label(x,y,w,txt,bg,fg){ labels.rect(w,26).move(x,y).radius(13).fill(bg); labels.text(txt).center(x+w/2,y+13).fill(fg); }
-    label(28,28,76,'运输','#FCEBF0','#A81D4D'); label(238,30,76,'免疫','#DBEAFE','#1D5BBF'); label(28,222,76,'止血','#FEF3C7','#B45309'); label(238,222,76,'病原','#CCFBF1','#0F766E');
-    draw.text('Body city under lens').font({family:'Noto Sans SC, sans-serif',size:15,weight:700}).fill('#A81D4D').move(102,250);
-    if(!reduce){
-      moving.forEach(function(c,i){ c.animate(3200+i*350,0,'now').dmove(i%2?7:-6,i%2?-5:5).loop(true,true); });
-      white.animate(4200,0,'now').dmove(5,-4).loop(true,true);
-      bad.animate(2600,0,'now').scale(1.08,1.08).loop(true,true);
-    }
+    var el = $('#cellSvg'); if(!el) return;
+    loadScript('svgjs', CDN_LIBS.svgjs, 'SVG', 4500)
+      .then(function(SVG){
+        el.innerHTML = '';
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var draw = SVG().addTo(el).viewbox(0,0,360,280).size('100%','100%');
+        draw.rect(360,280).radius(28).fill('#FEF7F9');
+        draw.circle(242).center(180,126).fill('none').stroke({color:'#A81D4D',width:10,opacity:.14});
+        var scope = draw.circle(224).center(180,126).fill('#FCEBF0').stroke({color:'#A81D4D',width:3});
+        var clip = draw.clip().add(draw.circle(224).center(180,126));
+        var g = draw.group().clipWith(clip);
+        g.path('M35 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#EDA6BC',width:34,opacity:.72});
+        g.path('M36 158 C92 82 150 209 233 121 C278 75 318 109 350 76').fill('none').stroke({color:'#A81D4D',width:4,dasharray:'10 8',opacity:.88});
+        function red(x,y,rx,ry,rot){ return g.ellipse(rx*2,ry*2).center(x,y).fill('#C82348').opacity(.88).rotate(rot,x,y); }
+        function platelet(x,y,r){ return g.circle(r*2).center(x,y).fill('#D98A00').opacity(.96); }
+        function pathogen(x,y){
+          var pg = g.group().translate(x,y);
+          pg.circle(32).center(0,0).fill('#0F766E');
+          [[0,-25,0,-18],[0,18,0,25],[-25,0,-18,0],[18,0,25,0],[-18,-18,-13,-13],[18,18,13,13],[-18,18,-13,13],[18,-18,13,-13]].forEach(function(a){ pg.line(a[0],a[1],a[2],a[3]).stroke({color:'#0F766E',width:4,linecap:'round'}); });
+          return pg;
+        }
+        var moving = [red(86,132,23,16,-20), red(135,180,19,13,24), red(251,106,21,14,-18)];
+        var white = g.group();
+        white.circle(56).center(202,91).fill('#fff').stroke({color:'#1D5BBF',width:4});
+        white.path('M192 87 C202 72 221 83 211 98 C206 108 187 103 192 87Z').fill('#DBEAFE').stroke({color:'#1D5BBF',width:2});
+        [platelet(112,91,7), platelet(125,84,5), platelet(132,98,6)];
+        var bad = pathogen(276,158);
+        var labels = draw.group().font({family:'Noto Sans SC, sans-serif',size:12,weight:700});
+        function label(x,y,w,txt,bg,fg){ labels.rect(w,26).move(x,y).radius(13).fill(bg); labels.text(txt).center(x+w/2,y+13).fill(fg); }
+        label(28,28,76,'运输','#FCEBF0','#A81D4D'); label(238,30,76,'免疫','#DBEAFE','#1D5BBF'); label(28,222,76,'止血','#FEF3C7','#B45309'); label(238,222,76,'病原','#CCFBF1','#0F766E');
+        draw.text('Body city under lens').font({family:'Noto Sans SC, sans-serif',size:15,weight:700}).fill('#A81D4D').move(102,250);
+        if(!reduce){
+          moving.forEach(function(c,i){ c.animate(3200+i*350,0,'now').dmove(i%2?7:-6,i%2?-5:5).loop(true,true); });
+          white.animate(4200,0,'now').dmove(5,-4).loop(true,true);
+          bad.animate(2600,0,'now').scale(1.08,1.08).loop(true,true);
+        }
+      })
+      .catch(function(){ /* 保留 HTML 内联静态 <svg class="scope-svg"> 兜底 */ });
+  }
+
+  function initMermaid(){
+    var nodes = $all('.mermaid');
+    if(!nodes.length) return;
+    var pal = getMermaidPalette(getCurrentPage());
+    loadEsm('mermaid', CDN_LIBS.mermaid, 4500)
+      .then(function(mod){
+        var mermaid = mod.default || mod;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'loose',
+          themeVariables: {
+            primaryColor: pal[0],
+            primaryTextColor: '#102A2A',
+            primaryBorderColor: pal[1],
+            lineColor: pal[2],
+            secondaryColor: '#FFF7D6',
+            tertiaryColor: '#F7FAFC'
+          }
+        });
+        return mermaid.run({ nodes: nodes });
+      })
+      .catch(function(){
+        nodes.forEach(function(n){
+          n.hidden = true;
+          var card = n.closest ? n.closest('.mermaid-card') : n.parentNode;
+          if(card && !card.querySelector('.mermaid-offline-note')){
+            var p = document.createElement('p');
+            p.className = 'mermaid-offline-note';
+            p.textContent = '〔离线 / CDN 未就绪，机制流程图需联网加载 Mermaid 后渲染；要点请阅下方说明〕';
+            card.appendChild(p);
+          }
+        });
+      });
   }
 
   document.addEventListener('DOMContentLoaded', function(){
@@ -450,6 +598,7 @@
     initGlossarySearch();
     initChart();
     initSvg();
+    initMermaid();
   });
   window.addEventListener('resize', initHeaderHeight);
 })();
