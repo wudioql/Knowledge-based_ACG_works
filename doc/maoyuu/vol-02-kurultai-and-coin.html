@@ -224,15 +224,9 @@ graph TD
 <button class="to-top" aria-label="返回页顶" title="返回页顶">↑</button>
 
 <!-- 可视化：ECharts + Mermaid（两库，单页上限） -->
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'neutral', themeVariables: { fontFamily: 'Noto Serif SC, serif', fontSize: '14px' } });
-</script>
 <script>
 (function(){
-  function ready(fn){ if(document.readyState!=='loading')fn(); else document.addEventListener('DOMContentLoaded',fn); }
-  ready(function(){
+  (window.__maoyuuChartQueue = window.__maoyuuChartQueue || []).push(function(){
     var crimson='#7d1024', gold='#b0892d', blue='#34506b', ink='#4a3a24';
     var el=document.getElementById('coin-chart');
     if(el&&window.echarts){
@@ -249,8 +243,8 @@ graph TD
         ]
       });
     }
-    window.addEventListener('resize',function(){document.querySelectorAll('.chart').forEach(function(e){var i=echarts.getInstanceByDom(e);if(i)i.resize();});});
   });
+  if(window.__maoyuuRunCharts) window.__maoyuuRunCharts();
 })();
 </script>
 <script src="_shared/script.js"></script>

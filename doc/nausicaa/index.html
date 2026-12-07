@@ -229,7 +229,6 @@ graph LR
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
   (function () {
     function renderDomainChart() {
@@ -278,8 +277,8 @@ graph LR
       });
       window.addEventListener('resize', function () { chart.resize(); });
     }
-    if (document.readyState !== 'loading') renderDomainChart();
-    else document.addEventListener('DOMContentLoaded', renderDomainChart);
+    (window.__nausicaaChartQueue = window.__nausicaaChartQueue || []).push(renderDomainChart);
+    if (window.__nausicaaRunCharts) window.__nausicaaRunCharts();
   })();
 </script>
 <script src="_shared/script.js"></script>

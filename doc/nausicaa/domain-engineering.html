@@ -113,9 +113,9 @@
 </footer>
 
 <script src="_shared/script.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
   (function () {
+    function renderOpenSkyChart() {
     var el = document.getElementById('opensky-chart');
     if (!el) return;
     if (!window.echarts) {
@@ -163,6 +163,9 @@
     };
     chart.setOption(option);
     window.addEventListener('resize', function () { chart.resize(); });
+    }
+    (window.__nausicaaChartQueue = window.__nausicaaChartQueue || []).push(renderOpenSkyChart);
+    if (window.__nausicaaRunCharts) window.__nausicaaRunCharts();
   })();
 </script>
 </body>
