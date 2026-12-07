@@ -7,10 +7,6 @@
 <meta name="color-scheme" content="dark">
 <title>专题 主题深论 · 地。-关于地球的运动- 知识手册</title>
 <meta name="description" content="专题 主题深论 —— 八条主题线的理论与史实脉络（可错论、马蒂尔达效应、信念伦理与责任伦理、冲突论），以及对本作自身的四条批评">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
@@ -397,23 +393,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script>
-/* 多 CDN 容错加载：任一源成功即停；onerror/超时则试下一个 */
-(function () {
-  function loadOne(urls, i) {
-    if (i >= urls.length) return;
-    var s = document.createElement('script');
-    s.src = urls[i];
-    var t = setTimeout(function () { next(); }, 4000);
-    function next() { if (t) { clearTimeout(t); t = null; } s.onload = s.onerror = null; loadOne(urls, i + 1); }
-    s.onload = function () { if (t) { clearTimeout(t); t = null; } };
-    s.onerror = next;
-    document.head.appendChild(s);
-  }
-  loadOne(['https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js','https://unpkg.com/echarts@6.1.0/dist/echarts.min.js','https://cdn.staticfile.org/echarts/6.1.0/echarts.min.js'], 0);
-  loadOne(['https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js','https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js','https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js'], 0);
-})();
-</script>
 <script src="_shared/script.js" defer></script>
 </body>
 </html>

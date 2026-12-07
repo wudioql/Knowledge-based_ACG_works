@@ -4,6 +4,7 @@
    15 世纪手抄星图在烛光下的质感 —— 墨蓝为夜，羊皮纸为页，
    朱砂为血，金箔为知，石青为地。
    ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ---------- 1. 设计 token ---------- */
 :root {
@@ -858,6 +859,9 @@ h4.mini {
   color: var(--vellum-dim);
 }
 .viz.chart-failed .viz__static { display: grid; }
+.viz.chart-failed .chart,
+.viz.chart-failed .mermaid,
+.mermaid[hidden] { display: none; }
 noscript .viz__static,
 .viz__static--always { display: grid; }
 .viz__static table { font-size: 13px; }

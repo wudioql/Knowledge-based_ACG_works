@@ -3,6 +3,7 @@
    设计基调：结界与虫鸣 Kekkai to Mushi-no-ne
    靛夜蓝 · 苔藓绿 · 稻穗米 · 呪力橙 · 灰烬红 · 墨灰
    ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
   /* ---- 色板 ---- */
@@ -817,6 +818,7 @@ table.info-table:focus-visible {
   text-transform: uppercase;
 }
 .chart-canvas { width: 100%; min-height: 320px; }
+.chart-canvas[hidden] { display: none; }
 
 /* Mermaid：按图表自然尺寸渲染并居中，超出容器宽度时横向滚动，
    不强制压缩到容器宽度以内（避免文字缩到不可读） */
@@ -847,6 +849,7 @@ table.info-table:focus-visible {
   display: table;
   margin: 0 auto;
 }
+.mermaid-canvas .mermaid[hidden] { display: none; }
 
 /* 图表溢出时，两侧加淡出渐变提示可横向滚动 */
 .chart-frame.mermaid-scrollable::before,

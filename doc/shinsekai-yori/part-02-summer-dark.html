@@ -15,11 +15,7 @@
 <meta name="twitter:title" content="第二部 · 夏闇 — 来自新世界知识点手册">
 <meta name="twitter:description" content="《来自新世界》第二部「夏闇」知识点手册：化鼠巢穴历险、真社会性生物学与蜂类社会隐喻的对照解析。">
 <meta name="twitter:image" content="og-cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared/style.css">
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -214,6 +210,7 @@
 
 <script src="_shared/script.js"></script>
 <script>
+  (window.__ssyChartQueue = window.__ssyChartQueue || []).push(function (echarts) {
   var radarChart = echarts.init(document.getElementById('radar-chart'));
   var radarOption = {
     tooltip: {},
@@ -248,6 +245,8 @@
   };
   radarChart.setOption(radarOption);
   window.addEventListener('resize', function () { radarChart.resize(); });
+  });
+  if (window.__ssyRunCharts) window.__ssyRunCharts();
 </script>
 </body>
 </html>
