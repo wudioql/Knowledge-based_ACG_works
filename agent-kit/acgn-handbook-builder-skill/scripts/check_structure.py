@@ -9,11 +9,11 @@
   3. 每页单 main、skip link、多 nav 各有 aria-label、<html lang>
   4. 可信度标签存在且取值合法
   5. CSS 陷阱：裸 1fr、只用 opacity:0 隐藏、缺 focus-visible
-     5b. 常驻顶栏与滚动偏移：有 sticky/fixed 顶栏却没写 scroll-padding-top / scroll-margin-top
-         （第 14 项的静态那一半；遮挡像素仍要运行时量）
+     5b. 常驻顶栏与滚动偏移：有 sticky/fixed 顶栏却没写 scroll-padding-top / scroll-margin-top，
+         或同时写了两份顶栏高度导致双重叠加偏下（第 14 项的静态那一半；遮挡与过偏像素仍要运行时量）
   6. 单元编号在正文/索引里可见出现（不只有锚点）
   7. 横向滚动容器可聚焦、图表有文字降级、折叠控件契约
- 12. CDN 版本锁定到小版本、正文无施工 / TODO / 调试内容
+ 12. CDN 版本锁定到小版本、单源白名单与单点按需加载、正文无施工 / TODO / 调试内容
 
 用法：
     python3 check_structure.py <handbook-dir> [--json out.json]
@@ -50,10 +50,220 @@ BAD_CHARS = {
     "\xa0\xa0\xa0": "连续不间断空格",
 }
 
-CDN_UNPINNED = re.compile(
-    r"""(?:src|href)\s*=\s*["'][^"']*?(?:cdn|unpkg|jsdelivr)[^"']*?@(\d+)(?:["'/]|\.min|\.js|\.css)""",
+# CDN 规范（方案 B）：
+# - 字体/样式 CDN：统一 fonts.googleapis.com，仅在 _shared/style.css 顶部 @import 引入
+# - JS 库 CDN：主源 cdn.jsdelivr.net，可选同构镜像 fastly.jsdelivr.net 兜底，
+#   仅在 _shared/script.js 顶部常量表集中声明并按需动态加载
+ALLOWED_FONT_CDN_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
+ALLOWED_JS_CDN_HOSTS = {"cdn.jsdelivr.net", "fastly.jsdelivr.net"}
+KNOWN_CDN_HOST_RE = re.compile(
+    r"^(?:fonts\.(?:googleapis|gstatic|loli)\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|"
+    r"use\.typekit\.net|ajax\.googleapis\.com|code\.jquery\.com|"
+    r"(?:cdn|fastly|gcore|testingcf)\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|"
+    r"cdn\.staticfile\.(?:org|net)|cdn\.bootcdn\.net|cdn\.bootcss\.com|"
+    r"lib\.baomitu\.com|npm\.elemecdn\.com|registry\.npmmirror\.com|"
+    r"esm\.sh|cdn\.skypack\.dev|ga\.jspm\.io|cdn\.tailwindcss\.com|cdn\.[^/]+)$",
     re.I,
 )
+URL_RE = re.compile(r"""https?://[^\s"'<>()`]+""", re.I)
+CDN_UNPINNED = re.compile(
+    r"""https?://[^/"'\s)<>]*?(?:cdn|unpkg|jsdelivr|esm\.sh|skypack)[^/"'\s)<>]*[^"'\s)<>]*?@(\d+(?:\.\d+)?|latest)(?=["'/\s)<>]|\.(?:min|js|mjs|css)\b)""",
+    re.I,
+)
+
+
+def strip_js_comments(text: str) -> str:
+    """去掉 JS 的 // 与 /* */ 注释，同时保留字符串字面量里的 https://。"""
+    return re.sub(
+        r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|//[^\n]*|/\*.*?\*/""",
+        lambda m: m.group(1) if m.group(1) is not None else "",
+        text,
+        flags=re.S,
+    )
+
+
+def _url_host(url: str) -> str:
+    m = re.match(r"https?://([^/:?#]+)", url, re.I)
+    return m.group(1).lower() if m else ""
+
+
+def _is_cdn_host(host: str) -> bool:
+    return bool(host and KNOWN_CDN_HOST_RE.fullmatch(host))
+
+
+def check_cdn_in_html(raw: str, rel: str) -> list[dict]:
+    """检查单个 HTML 页面里的 CDN 锁版、源白名单与分散写法（忽略普通 <a> 参考外链）。"""
+    findings: list[dict] = []
+    seen_pin: set[str] = set()
+    seen_src: set[str] = set()
+    scattered_font = False
+    scattered_js = False
+
+    cleaned = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+
+    def inspect_url(url: str, kind: str) -> None:
+        nonlocal scattered_font, scattered_js
+        host = _url_host(url)
+        if not host:
+            return
+        pm = CDN_UNPINNED.search(url)
+        if pm and pm.group(0) not in seen_pin:
+            seen_pin.add(pm.group(0))
+            findings.append(
+                {
+                    "level": "FAIL",
+                    "page": rel,
+                    "check": "cdn-pin",
+                    "msg": f"CDN 只锁到 @{pm.group(1)}，应锁到三位具体小版本（如 @6.1.0）",
+                }
+            )
+        if kind == "font":
+            if _is_cdn_host(host):
+                scattered_font = True
+                if host not in ALLOWED_FONT_CDN_HOSTS and host not in ALLOWED_JS_CDN_HOSTS and host not in seen_src:
+                    seen_src.add(host)
+                    findings.append(
+                        {
+                            "level": "WARN",
+                            "page": rel,
+                            "check": "cdn-source",
+                            "msg": f"字体/样式 CDN 源「{host}」不在白名单（统一用 fonts.googleapis.com；npm 样式用 cdn.jsdelivr.net / fastly.jsdelivr.net）",
+                        }
+                    )
+        else:
+            if _is_cdn_host(host):
+                scattered_js = True
+                if host not in ALLOWED_JS_CDN_HOSTS and host not in seen_src:
+                    seen_src.add(host)
+                    findings.append(
+                        {
+                            "level": "WARN",
+                            "page": rel,
+                            "check": "cdn-source",
+                            "msg": f"JS CDN 源「{host}」不在白名单（方案 B：主源 cdn.jsdelivr.net，可选同构镜像 fastly.jsdelivr.net；禁用 unpkg/staticfile 等）",
+                        }
+                    )
+
+    # 1) <link rel="stylesheet|preconnect|preload" href="https://...">
+    for m in re.finditer(r"<link\b[^>]*>", cleaned, re.I):
+        tag = m.group(0)
+        rel_m = re.search(r"""\brel\s*=\s*["']([^"']+)["']""", tag, re.I)
+        href_m = re.search(r"""\bhref\s*=\s*["'](https?://[^"']+)["']""", tag, re.I)
+        if not href_m:
+            continue
+        rel_val = (rel_m.group(1) if rel_m else "").lower()
+        if any(k in rel_val for k in ("stylesheet", "preconnect", "dns-prefetch", "preload")):
+            u = href_m.group(1)
+            h = _url_host(u)
+            inspect_url(u, "font" if "font" in h or "typekit" in h or "stylesheet" in rel_val else "js")
+
+    # 2) <script src="https://...">
+    for m in re.finditer(r"""<script\b[^>]*\bsrc\s*=\s*["'](https?://[^"']+)["'][^>]*>""", cleaned, re.I):
+        inspect_url(m.group(1), "js")
+
+    # 3) 内联 <style> 的 @import / url(https://...)
+    for sm in re.finditer(r"<style\b[^>]*>(.*?)</style>", cleaned, re.I | re.S):
+        css_body = strip_comments(sm.group(1))
+        for um in URL_RE.finditer(css_body):
+            u = um.group(0).rstrip(".,;)")
+            if "w3.org" not in u:
+                inspect_url(u, "font")
+
+    # 4) 内联 <script>（无 src）里的 import / 外部 CDN URL 字符串
+    for sm in re.finditer(r"<script\b(?![^>]*\bsrc\s*=)[^>]*>(.*?)</script>", cleaned, re.I | re.S):
+        js_body = strip_js_comments(sm.group(1))
+        for um in URL_RE.finditer(js_body):
+            u = um.group(0).rstrip(".,;)")
+            if _is_cdn_host(_url_host(u)):
+                inspect_url(u, "js")
+
+    if scattered_font:
+        findings.append(
+            {
+                "level": "WARN",
+                "page": rel,
+                "check": "cdn-scattered",
+                "msg": "HTML 内分散写了外部字体/样式 CDN（<link> 或内联 @import），应统一收进 _shared/style.css 顶部单条 @import",
+            }
+        )
+    if scattered_js:
+        findings.append(
+            {
+                "level": "WARN",
+                "page": rel,
+                "check": "cdn-scattered",
+                "msg": "HTML 内分散写了外部 JS CDN（<script src> 或内联 import/URL），应统一收进 _shared/script.js 顶部常量表并按需动态加载",
+            }
+        )
+    return findings
+
+
+def check_cdn_in_shared(css_files: list[Path], js_files: list[Path], root: Path) -> list[dict]:
+    """检查 _shared/*.css 与 _shared/*.js 中的 CDN 锁版与源白名单。"""
+    findings: list[dict] = []
+    for f in css_files:
+        rel = str(f.relative_to(root))
+        text = strip_comments(f.read_text(encoding="utf-8", errors="replace"))
+        seen_src: set[str] = set()
+        seen_pin: set[str] = set()
+        for um in URL_RE.finditer(text):
+            u = um.group(0).rstrip(".,;)")
+            if "w3.org" in u:
+                continue
+            host = _url_host(u)
+            pm = CDN_UNPINNED.search(u)
+            if pm and pm.group(0) not in seen_pin:
+                seen_pin.add(pm.group(0))
+                findings.append(
+                    {
+                        "level": "FAIL",
+                        "page": rel,
+                        "check": "cdn-pin",
+                        "msg": f"CDN 只锁到 @{pm.group(1)}，应锁到三位具体小版本（如 @6.1.0）",
+                    }
+                )
+            if _is_cdn_host(host) and host not in ALLOWED_FONT_CDN_HOSTS and host not in ALLOWED_JS_CDN_HOSTS and host not in seen_src:
+                seen_src.add(host)
+                findings.append(
+                    {
+                        "level": "WARN",
+                        "page": rel,
+                        "check": "cdn-source",
+                        "msg": f"样式 CDN 源「{host}」不在白名单（字体统一用 fonts.googleapis.com）",
+                    }
+                )
+    for f in js_files:
+        rel = str(f.relative_to(root))
+        text = strip_js_comments(f.read_text(encoding="utf-8", errors="replace"))
+        seen_src = set()
+        seen_pin = set()
+        for um in URL_RE.finditer(text):
+            u = um.group(0).rstrip(".,;)")
+            host = _url_host(u)
+            if not _is_cdn_host(host):
+                continue
+            pm = CDN_UNPINNED.search(u)
+            if pm and pm.group(0) not in seen_pin:
+                seen_pin.add(pm.group(0))
+                findings.append(
+                    {
+                        "level": "FAIL",
+                        "page": rel,
+                        "check": "cdn-pin",
+                        "msg": f"CDN 只锁到 @{pm.group(1)}，应锁到三位具体小版本（如 @6.1.0）",
+                    }
+                )
+            if host not in ALLOWED_JS_CDN_HOSTS and host not in seen_src:
+                seen_src.add(host)
+                findings.append(
+                    {
+                        "level": "WARN",
+                        "page": rel,
+                        "check": "cdn-source",
+                        "msg": f"JS CDN 源「{host}」不在白名单（方案 B：主源 cdn.jsdelivr.net，可选同构镜像 fastly.jsdelivr.net）",
+                    }
+                )
+    return findings
 
 
 class PageParser(HTMLParser):
@@ -268,16 +478,8 @@ def check_page(path: Path, rel: str) -> tuple[list[dict], PageParser]:
                 {"level": "FAIL", "page": rel, "check": "dirt", "msg": f"正文含{desc}：…{m.group(0)}…"}
             )
 
-    # --- CDN 版本锁定 ---
-    for m in CDN_UNPINNED.finditer(raw):
-        findings.append(
-            {
-                "level": "FAIL",
-                "page": rel,
-                "check": "cdn-pin",
-                "msg": f"CDN 只锁大版本 @{m.group(1)}，应锁到小版本（如 @5.6.0）",
-            }
-        )
+    # --- CDN 版本锁定、源白名单与单点加载 ---
+    findings.extend(check_cdn_in_html(raw, rel))
 
     # --- 图表需有文字降级 ---
     if parser.charts and "chart-fallback" not in raw:
@@ -357,7 +559,49 @@ def check_scroll_offset(css_text: str, js_text: str = "") -> list[dict]:
         nums = re.findall(r"-?\d*\.?\d+", body)
         return bool(nums) and not all(zeroish(n) for n in nums)
 
+    def approx_px(v: str, depth: int = 0) -> float:
+        """粗估偏移值的像素大小（px=1, rem/em=16），用于识别与 scroll-padding-top 重复叠加的整份顶栏高。"""
+        v = (v or "").strip()
+        if not v or depth > 3:
+            return 0.0
+        total = 0.0
+        for name, fallback in VAR.findall(v):
+            total += approx_px(declared(name) or fallback or "", depth + 1)
+        body = VAR.sub("", v)
+        for num_s, unit in re.findall(r"(\d*\.?\d+)\s*(px|rem|em)\b", body, re.I):
+            n = float(num_s)
+            total += n if unit.lower() == "px" else n * 16.0
+        return total
+
+    HEADER_VAR_RE = re.compile(
+        r"--(?:[\w-]*(?:topbar|header|head-h|bar-h|bar-height|nav-h|total-offset|sticky)[\w-]*)",
+        re.I,
+    )
+
     if any(kind == "padding" and real_value(v) for kind, v in decls):
+        # 检查是否同时在目标上写了大额 scroll-margin-top（规范为相加而非取 max()，会导致落点双倍偏下）
+        dup_vals: list[str] = []
+        for kind, v in decls:
+            if kind != "margin" or not real_value(v):
+                continue
+            if HEADER_VAR_RE.search(v) or approx_px(v) >= 32.0:
+                sv = v.strip()
+                if sv not in dup_vals:
+                    dup_vals.append(sv)
+        if dup_vals:
+            findings.append(
+                {
+                    "level": "WARN",
+                    "page": "样式表",
+                    "check": "topbar-double-offset",
+                    "msg": (
+                        f"常驻顶栏「{bar_sel}」已设置 scroll-padding-top，同时又在目标上写了大额 "
+                        f"scroll-margin-top（{', '.join(dup_vals[:3])}）：CSS 规范下两者是相加而非取 max()，"
+                        "会导致锚点跳转落点双倍偏下、露出上方无关内容。统一只保留 html { scroll-padding-top } "
+                        "作为单一偏移源（若个别目标确需额外呼吸位，仅写 ≤1rem 的小增量）"
+                    ),
+                }
+            )
         return findings   # 容器级偏移在且不为 0：锚点跳转与焦点滚动都吃它
 
     stale = sorted({name for _k, v in decls for name, _f in VAR.findall(v) if zeroish(declared(name) or "")})
@@ -526,6 +770,7 @@ def main() -> int:
             )
 
     css_files = sorted(root.glob("_shared/*.css")) + sorted(root.glob("*.css"))
+    js_files = sorted(root.glob("_shared/*.js")) + sorted(root.glob("*.js"))
     if not css_files:
         all_findings.append(
             {"level": "FAIL", "page": "-", "check": "shared-css", "msg": "未找到 _shared/style.css"}
@@ -535,10 +780,11 @@ def main() -> int:
         # 常驻顶栏 ↔ 滚动偏移：样式来自 CSS 文件与页内 <style>，脚本只看有没有自己调滚动
         sheet = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in css_files)
         inline = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", "\n".join(raws.values()), re.S | re.I))
-        js_files = sorted(root.glob("_shared/*.js")) + sorted(root.glob("*.js"))
         js_text = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in js_files)
         js_text += "\n" + "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", "\n".join(raws.values()), re.S | re.I))
         all_findings.extend(check_scroll_offset(strip_comments(sheet) + "\n" + strip_comments(inline), js_text))
+
+    all_findings.extend(check_cdn_in_shared(css_files, js_files, root))
 
     if not (root / "_shared" / "script.js").exists():
         all_findings.append(

@@ -131,12 +131,65 @@
     });
   }
 
-  /* ---------- 5. 图表注册：两种失败模式都要兜底 ---------- */
+  /* ---------- 5. JS 库 CDN 单点按需加载与图表注册（方案 B） ----------
+   * 约定：全手册所有外部 JS 库 URL 只写在此处常量表，HTML 页面不写外部 <script src> 或内联 import。
+   * 主源统一使用 cdn.jsdelivr.net（锁具体三位小版本），可选配同构镜像 fastly.jsdelivr.net 兜底；
+   * 禁用扁平目录或易滞后的源（如 staticfile.org）。仅在页面确实存在图表/容器时按需拉取，
+   * 明确报错（.catch）与长时间挂起（Promise.race 超时）两种失败模式都要回退到可读文字降级。
+   */
+  var CDN_LIBS = {
+    echarts: [
+      'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
+      'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
+    ],
+    mermaid: [
+      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+    ],
+  };
+
+  var libPromises = Object.create(null);
+
+  function loadScriptWithFallback(key, urls, globalName, timeoutMs) {
+    if (globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if (libPromises[key]) return libPromises[key];
+    var list = Array.isArray(urls) ? urls : [urls];
+    var ms = timeoutMs || 4500;
+    libPromises[key] = list.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function () {
+            if (!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + '-missing-global'));
+          };
+          s.onerror = function () { reject(new Error(key + '-load-error')); };
+          document.head.appendChild(s);
+        }), ms);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function loadEsmWithFallback(key, urls, timeoutMs) {
+    if (libPromises[key]) return libPromises[key];
+    var list = Array.isArray(urls) ? urls : [urls];
+    var ms = timeoutMs || 4500;
+    libPromises[key] = list.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(import(url), ms);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
   var chartRenderers = Object.create(null);
 
   function showFallback(holder) {
     var fb = document.getElementById(holder.id + '-fallback') ||
-             holder.parentElement.querySelector('.chart-fallback');
+             (holder.parentElement && holder.parentElement.querySelector('.chart-fallback'));
     if (fb) fb.hidden = false;
     holder.hidden = true;
   }
@@ -152,6 +205,25 @@
     ]);
   }
 
+  function ensureECharts() {
+    return loadScriptWithFallback('echarts', CDN_LIBS.echarts, 'echarts', 4500);
+  }
+
+  function renderMermaid(root) {
+    var nodes = Array.prototype.slice.call(root.querySelectorAll('.mermaid:not([data-bound])'));
+    if (!nodes.length) return;
+    nodes.forEach(function (n) { n.dataset.bound = '1'; });
+    loadEsmWithFallback('mermaid', CDN_LIBS.mermaid, 4500)
+      .then(function (mod) {
+        var mermaid = mod.default || mod;
+        mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { useMaxWidth: false } });
+        return mermaid.run({ nodes: nodes });
+      })
+      .catch(function () {
+        nodes.forEach(showFallback);
+      });
+  }
+
   function renderCharts(root) {
     root.querySelectorAll('[data-chart]:not([data-bound])').forEach(function (holder) {
       holder.dataset.bound = '1';
@@ -164,6 +236,7 @@
         showFallback(holder);
       }
     });
+    renderMermaid(root);
   }
 
   /* ---------- 6. 横向滚动容器：补齐键盘语义 ---------- */
@@ -210,8 +283,16 @@
 
   window.handbook = {
     bindAll: bindAll,
+    ensureECharts: ensureECharts,
     registerChart: function (kind, fn) { chartRenderers[kind] = fn; renderCharts(document); },
   };
+
+  if (Array.isArray(window.__handbookQueue)) {
+    window.__handbookQueue.forEach(function (fn) {
+      if (typeof fn === 'function') fn(window.handbook);
+    });
+    window.__handbookQueue.length = 0;
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { bindAll(document); });

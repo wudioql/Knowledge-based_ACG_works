@@ -41,12 +41,12 @@ SKIP = 未运行：依赖缺失 / 环境不允许 / 条件不满足（必须写�
 | 9 | 「详见/参见/下文」承诺兑现 | 静态 | `check_index_coverage.py` | ✅ |
 | 10 | 知识单元被目录/索引/正文引用覆盖率 ≥95% | 静态 | `check_index_coverage.py` | ✅ |
 | 11 | 术语条目在正文首次出现处回链 | 静态 | `check_index_coverage.py` | ✅ |
-| 12 | CDN 版本锁定到小版本；正文无施工 / TODO / 调试内容 | 静态 | `check_structure.py` | ✅ |
+| 12 | CDN 锁三位小版本、单源白名单与单点按需加载（`cdn-pin` / `cdn-source` / `cdn-scattered`）；正文无施工 / TODO / 调试内容 | 静态 | `check_structure.py` | ✅ |
 | 12b | 右下角保留区：不与 CI 注入的 `#home-button` 重叠（含同列间隔与 `:hover` 放大） | 静态 | `check_float_zone.py` | ✅（绝对定位元素需运行时复核） |
 | 12c | 渲染后的版式决策不与兄弟手册雷同：目录方位、目录与大纲的显隐逻辑、页内大纲形态三轴 | **运行时**（需浏览器 + 语料） | `check_layout_similarity.mjs` | ✅（缺浏览器或缺语料记 SKIP） |
 | 12d | 视觉身份不与兄弟手册雷同：字号反差、接地明度、主色色相、圆角家族、字面、动效层级六位 | 静态（读 CSS，不渲染） | `check_visual_identity.py` | ✅（缺语料记 SKIP；**不需要浏览器**） |
 | 13 | Tab 顺序覆盖导航、章节、卡片、知识单元、滚动容器，且不含不可见元素 | **运行时** | `browser_audit.mjs` | ❌ |
-| 14 | 锚点跳转与 Shift+Tab 回跳后的焦点位置，且落点不被常驻顶栏整块遮住 | **运行时**（偏移有没有写可静态扫） | `browser_audit.mjs` + `check_structure.py` | 半 |
+| 14 | 锚点跳转与 Shift+Tab 回跳落点：宽/窄屏实操点击 + 截图视觉确认，焦点跟随、不被常驻顶栏（含多层堆叠）遮住，也未因双重偏移过度偏下（`>48px`） | **运行时**（偏移与双重叠加可静态扫） | `browser_audit.mjs` + `check_structure.py` | 半 |
 | 15 | 目录高亮与实际滚动位置一致 | **运行时** | `browser_audit.mjs` | ❌ |
 | 16 | 图表真实渲染、无 `undefined`/`NaN`/空标题/严重重叠 | **运行时** | `browser_audit.mjs` | ❌ |
 | 17 | 多视口（360/768/1024/1440）无页面级横向溢出 | **运行时** | `browser_audit.mjs` | ❌ |
@@ -155,7 +155,7 @@ node scripts/browser_audit.mjs <handbook-dir> --out audits/browser-audit.json   
 
 1. 加载页面，收集 console error 与 pageerror；
 2. 连续派发 Tab 键，逐次读 `document.activeElement`，核对是否覆盖 skip link → 导航 → 主内容 → 章节/卡片 → 横向滚动容器，且不含不可见元素；
-3. 点击目录锚点，核对滚动位置与焦点是否落在目标区域，并量目标是否被常驻顶栏压住（第 14 项）；
+3. 点击目录锚点，核对滚动位置与焦点是否落在目标区域，量目标是否被常驻顶栏（含多层堆叠）压住或过度偏下（`>48px`），并可用 `--shot-jumps <dir>` 留存跳转截图作视觉确认（第 14 项）；
 4. 多档视口核对 `scrollWidth <= innerWidth`；
 5. 图表容器：渲染后尺寸 > 0、文本不含 `undefined`/`NaN`、SVG 文字非空；
 6. 拦截 CDN 域名后重载，核对降级文字可见且非源码；
@@ -216,15 +216,15 @@ node scripts/check_layout_similarity.mjs <handbook-dir> --corpus <站点仓库>/
 「≥3 个顶层块却只有 2 种形态」；`planet-es` 每页顶层块不足 3 个，按规则不触发（有意下限：短页不必硬凑形态）。
 两条对已上线手册都只报 WARN——它们是本轮新加的，历史产物不追溯判死。
 
-### 4.3 常驻顶栏的偏移与遮挡（第 14 项）
+### 4.3 常驻顶栏的偏移、防双重叠加与视觉确认（第 14 项）
 
 判据分两半，各自只判自己量得准的那一半：
 
-- **静态半边**（`check_structure.py`）：样式里存在贴着视口上沿的 `sticky` / `fixed` 横幅，就要求它被让开。三条结论互斥，取最先命中的一条：
-  `topbar-scroll-offset`（一条偏移都没写）、`topbar-focus-offset`（只在目标上写 `scroll-margin-top`——锚点跳转能躲开，焦点滚动躲不开）、`topbar-zero-offset`（偏移指向一个还写着 `0` 的变量，机制在、值没填）。全记 WARN。
-- **运行时半边**（`browser_audit.mjs`）：`topbar-occlusion` 点每个目录锚点，量「顶栏下沿 − 目标顶边」；`topbar-focus-occlusion` 真实按 Shift+Tab 回跳 `--back-steps` 步（默认 20），量每次焦点落点。为避开误报，只在**这次操作确实引起了滚动**且落点确实在视口内时判定；顶栏候选必须是肉眼可见（不透明、非 `pointer-events:none`）、贴着上沿、够宽（≥70% 视口）不够高（≤40% 视口）的元素。
+- **静态半边**（`check_structure.py`）：样式里存在贴着视口上沿的 `sticky` / `fixed` 横幅，就要求它被让开且不重复叠加。四条检查：`topbar-scroll-offset`（一条偏移都没写）、`topbar-focus-offset`（只在目标上写 `scroll-margin-top`——锚点跳转能躲开，焦点滚动躲不开）、`topbar-zero-offset`（偏移指向一个还写着 `0` 的变量，机制在、值没填）、`topbar-double-offset`（已有非零 `scroll-padding-top`，又在目标上写了大额 `scroll-margin-top` 或再次引用顶栏变量——规范下两者相加会导致落点双倍偏下）。全记 WARN。
+- **运行时半边**（`browser_audit.mjs`）：`barProbe()` 自动累加垂直连续堆叠的可见不透明吸顶条（如顶栏 + 筛选栏、窄屏顶栏 + 目录停靠条）。`topbar-occlusion` 点每个目录锚点，量「吸顶总下沿 − 目标顶边」；`topbar-over-offset` 判未触底时「目标顶边 − 吸顶总下沿 > 48px」（抓双重偏移偏下与 JS 偏移过大）；`topbar-focus-occlusion` 真实按 Shift+Tab 回跳 `--back-steps` 步（默认 20），量每次焦点落点。为避开误报，只在**这次操作确实引起了滚动**且落点确实在视口内时判定；顶栏候选必须是肉眼可见（不透明、非 `pointer-events:none`）、贴着上沿或紧接上一条吸顶条、够宽（≥70% 视口）不够高（单条 ≤40% 视口）的元素。
+- **视觉确认（必做）**：不能只看 CSS 代码或 JSON 数字拍板。传入 `--shot-jumps <dir>`（或手动截图）在**宽屏与窄屏**下留存真实点击目录/大纲后的画面，肉眼确认目标标题/卡片顶边紧贴吸顶栏下沿（既不被裁切，也不露出大片上一节内容）。
 
-为什么记 WARN 而不是 FAIL：已上线手册不能因为今天新加的检查变红——这与第 22、23 项的口径一致。**新手册交付时本项必须归零**，判据与写法见 `02` §7.6b 与 `frontend-engineering.md` §3.7。骨架把高度收进 `--topbar-h` 一个变量，改这一个数两侧同时跟着走。
+为什么记 WARN 而不是 FAIL：已上线手册不能因为今天新加的检查变红——这与第 22、23 项的口径一致。**新手册交付时本项必须归零**，判据与写法见 `02` §7.6b 与 `frontend-engineering.md` §3.7。骨架把高度收进 `--topbar-h` 一个变量并**只**挂在 `html { scroll-padding-top }` 上，改这一个数两侧同时跟着走且不会双重叠加。
 
 ---
 

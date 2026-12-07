@@ -11,7 +11,7 @@
  * 依赖：playwright（首次需 `npx playwright install chromium`）
  *
  * 用法：
- *   node browser_audit.mjs <handbook-dir> [--out <file.json>] [--tab-steps 60] [--back-steps 20]
+ *   node browser_audit.mjs <handbook-dir> [--out <file.json>] [--tab-steps 60] [--back-steps 20] [--shot-jumps <dir>]
  *   报告默认落在手册同级 audits/；在站点仓库里改落仓库根 .agent-audits/（不污染 doc/）
  *
  * 退出码：0 全通过 / 1 有 FAIL / 2 参数错误 / 3 浏览器不可用（记 SKIP，不是 PASS）
@@ -42,10 +42,20 @@ function defaultAuditDir(handbookDir) {
   return join(handbookDir, '..', 'audits');
 }
 
-const CDN_PATTERNS = ['**/*cdn.jsdelivr.net/**', '**/*unpkg.com/**', '**/*cdnjs.cloudflare.com/**'];
+const CDN_PATTERNS = [
+  '**/*cdn.jsdelivr.net/**',
+  '**/*fastly.jsdelivr.net/**',
+  '**/*unpkg.com/**',
+  '**/*cdnjs.cloudflare.com/**',
+  '**/*cdn.staticfile.org/**',
+];
+const OVER_OFFSET_PX = 48;   // 锚点跳转后未触底却在吸顶栏下方多空出 >48px → 疑似双重偏移偏下
 
 const stepIdx0 = process.argv.indexOf('--back-steps');
 const BACK_STEPS = stepIdx0 !== -1 ? Number(process.argv[stepIdx0 + 1]) : 20;   // Shift+Tab 回跳取样步数
+const shotIdx = process.argv.indexOf('--shot-jumps');
+const SHOT_JUMPS_DIR = shotIdx !== -1 && process.argv[shotIdx + 1] ? resolve(process.argv[shotIdx + 1]) : null;
+if (SHOT_JUMPS_DIR) mkdirSync(SHOT_JUMPS_DIR, { recursive: true });
 
 const args = process.argv.slice(2);
 if (args.length === 0 || args[0].startsWith('--')) {
@@ -253,28 +263,41 @@ for (const file of pages) {
   // 且只在「这次操作确实引起了滚动」时判定。历史手册不因新检查变红，所以记 WARN；
   // 新手册交付时本项必须归零（02 §7.6b）。
   const barProbe = () => {
-    const cand = 'header,[role="banner"],nav,.site-head,.site-nav,.masthead,.topbar,[class*="head"],[class*="topbar"],[class*="bar"],[class*="nav"]';
-    let best = null;
+    const cand = 'header,[role="banner"],nav,.site-head,.site-nav,.masthead,.topbar,.brand,.rail-dock,.filter-bar,[class*="head"],[class*="topbar"],[class*="bar"],[class*="nav"]';
+    const hits = [];
     for (const el of document.querySelectorAll(cand)) {
       if (el.closest('[hidden],[inert]')) continue;
       const cs = getComputedStyle(el);
       if (cs.position !== 'sticky' && cs.position !== 'fixed') continue;
       if (cs.visibility !== 'visible' || parseFloat(cs.opacity) <= 0.01 || cs.pointerEvents === 'none') continue;
       const r = el.getBoundingClientRect();
-      if (r.top > 1 || r.height < 24 || r.height > innerHeight * 0.4 || r.width < innerWidth * 0.7) continue;
+      if (r.top < -2 || r.top > innerHeight * 0.45 || r.height < 24 || r.height > innerHeight * 0.4 || r.width < innerWidth * 0.7) continue;
       const bg = cs.backgroundColor || '';
       const alpha = parseFloat((bg.match(/rgba\([^)]*,\s*([\d.]+)\s*\)/) || [, '1'])[1]);
       if (cs.backgroundImage === 'none' && (bg === 'transparent' || alpha <= 0.05)) continue;   // 透明条不遮内容
-      if (!best || r.bottom > best.bottom) {
-        best = { bottom: Math.round(r.bottom), h: Math.round(r.height), tag: el.tagName.toLowerCase(),
-                 cls: (typeof el.className === 'string' ? el.className.trim().split(/\s+/)[0] : '') || el.tagName.toLowerCase() };
+      hits.push({
+        top: r.top,
+        bottom: r.bottom,
+        tag: el.tagName.toLowerCase(),
+        cls: (typeof el.className === 'string' ? el.className.trim().split(/\s+/)[0] : '') || el.tagName.toLowerCase(),
+      });
+    }
+    if (!hits.length) return null;
+    // 支持垂直连续堆叠的多层吸顶栏（如顶栏 + 筛选栏、窄屏顶栏 + 目录停靠条）
+    hits.sort((a, b) => a.top - b.top || b.bottom - a.bottom);
+    let bottom = 0;
+    const parts = [];
+    for (const h of hits) {
+      if (h.top <= bottom + 4 && h.bottom > bottom && h.bottom <= innerHeight * 0.5) {
+        bottom = h.bottom;
+        parts.push(h.cls);
       }
     }
-    return best;
+    return bottom > 0 ? { bottom: Math.round(bottom), h: Math.round(bottom), cls: parts.join('+') } : null;
   };
   const settleScroll = async () => {   // 等滚动动画（scroll-behavior: smooth / 自写 scrollIntoView）停下来再量
     let prev = -1, stable = 0;
-    for (let i = 0; i < 8 && stable < 2; i++) {
+    for (let i = 0; i < 24 && stable < 2; i++) {
       await page.waitForTimeout(90);
       const y = await page.evaluate(() => Math.round(window.scrollY));
       if (y === prev) stable += 1; else { prev = y; stable = 0; }
@@ -283,6 +306,8 @@ for (const file of pages) {
   };
   const vp = page.viewportSize() || { width: 1280, height: 720 };
   const jumpBad = [];
+  const jumpOver = [];
+  let savedJumpShot = false;
   for (const href of anchorLinks) {
     if (href === '#' || href === '#main') continue;
     await page.evaluate(() => { history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); });
@@ -294,17 +319,39 @@ for (const file of pages) {
       const t = document.querySelector(h);
       if (!t) return null;
       const r = t.getBoundingClientRect();
-      return { top: Math.round(r.top), bottom: Math.round(r.bottom) };
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      return {
+        top: Math.round(r.top),
+        bottom: Math.round(r.bottom),
+        scrolled: window.scrollY > 10,
+        atBottom: maxY <= 0 || window.scrollY >= maxY - 8,
+      };
     }, href);
     if (!g || g.bottom <= 0 || g.top > vp.height) continue;   // 目标压根没被滚进视野，那是另一类问题
     const hidden = bar.bottom - g.top;
-    if (hidden > 1) jumpBad.push(`${href} 被压 ${hidden}px（顶栏下沿 ${bar.bottom}px${g.bottom <= bar.bottom ? '，目标整块看不见' : ''}）`);
+    const gap = g.top - bar.bottom;
+    if (hidden > 1) {
+      jumpBad.push(`${href} 被压 ${hidden}px（顶栏下沿 ${bar.bottom}px${g.bottom <= bar.bottom ? '，目标整块看不见' : ''}）`);
+    } else if (g.scrolled && !g.atBottom && gap > OVER_OFFSET_PX) {
+      jumpOver.push(`${href} 偏下 +${gap}px（吸顶栏下沿 ${bar.bottom}px，目标顶边 ${g.top}px）`);
+    }
+    if (SHOT_JUMPS_DIR && !savedJumpShot && g.scrolled && !g.atBottom) {
+      const safe = `${file.replace(/\.html$/i, '')}-${href.slice(1).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32)}.png`;
+      await page.screenshot({ path: join(SHOT_JUMPS_DIR, safe) }).catch(() => {});
+      savedJumpShot = true;
+    }
   }
   if (jumpBad.length) {
     add('WARN', file, 'topbar-occlusion',
       `点目录跳转后目标仍被常驻顶栏压住 ${jumpBad.length}/${anchorLinks.length} 处：` +
       jumpBad.slice(0, 3).join('；') +
       '——只在目标上写 scroll-margin-top 不够，补 `html { scroll-padding-top: 顶栏高 + 余量 }`');
+  }
+  if (jumpOver.length) {
+    add('WARN', file, 'topbar-over-offset',
+      `点目录跳转后未触底却在吸顶栏下方多空出 >${OVER_OFFSET_PX}px（${jumpOver.length}/${anchorLinks.length} 处）：` +
+      jumpOver.slice(0, 3).join('；') +
+      '——检查是否同时写了 html.scroll-padding-top 与目标 scroll-margin-top（两者相加导致双倍偏下），或 JS 偏移过大');
   }
 
   // 回跳：真实 Shift+Tab，从页面末尾往回数 BACK_STEPS 步
