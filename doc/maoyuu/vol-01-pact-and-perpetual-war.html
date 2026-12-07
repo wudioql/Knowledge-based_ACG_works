@@ -261,11 +261,9 @@
 <button class="to-top" aria-label="返回页顶" title="返回页顶">↑</button>
 
 <!-- 可视化：ECharts（在线 CDN） -->
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 (function(){
-  function ready(fn){ if(document.readyState!=='loading')fn(); else document.addEventListener('DOMContentLoaded',fn); }
-  ready(function(){
+  (window.__maoyuuChartQueue = window.__maoyuuChartQueue || []).push(function(){
     var crimson='#7d1024', gold='#b0892d', ink='#4a3a24';
     // 马尔萨斯曲线
     var m=document.getElementById('malthus-chart');
@@ -294,8 +292,8 @@
           label:{show:true,position:'top',color:ink,fontFamily:'Noto Serif SC,serif'}}]
       });
     }
-    window.addEventListener('resize',function(){document.querySelectorAll('.chart').forEach(function(el){var inst=echarts.getInstanceByDom(el);if(inst)inst.resize();});});
   });
+  if(window.__maoyuuRunCharts) window.__maoyuuRunCharts();
 })();
 </script>
 <script src="_shared/script.js"></script>

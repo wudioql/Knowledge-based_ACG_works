@@ -7,6 +7,59 @@
 (function () {
   'use strict';
 
+  /* —— CDN 单点按需加载（方案 B：主源 jsdelivr + 同构镜像 fastly 兜底） —— */
+  var CDN_LIBS = {
+    echarts: [
+      'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
+      'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js'
+    ],
+    mermaid: [
+      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
+    ]
+  };
+  var libPromises = Object.create(null);
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('cdn-timeout')); }, ms || 4500);
+      })
+    ]);
+  }
+
+  function loadScript(key, urls, globalName, ms) {
+    if (globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function () {
+            if (!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + '-missing-global'));
+          };
+          s.onerror = function () { reject(new Error(key + '-load-error')); };
+          document.head.appendChild(s);
+        }), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function loadEsm(key, urls, ms) {
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(import(url), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
     else document.addEventListener('DOMContentLoaded', fn);
@@ -458,16 +511,8 @@
   function initMermaid() {
     var nodes = document.querySelectorAll('.mermaid');
     if (!nodes.length) return;
-    function timeout(ms) {
-      return new Promise(function (_, reject) {
-        setTimeout(function () { reject(new Error('mermaid load timeout')); }, ms);
-      });
-    }
-    Promise.race([
-      import('https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'),
-      timeout(6000)
-    ]).then(function (mod) {
-      var mermaid = mod.default;
+    loadEsm('mermaid', CDN_LIBS.mermaid, 4500).then(function (mod) {
+      var mermaid = mod.default || mod;
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
@@ -525,6 +570,23 @@
     }
   }
 
+  /* —— ECharts 按需动态加载与队列调度 —— */
+  function flushEChartsQueue() {
+    var q = window.__nausicaaChartQueue;
+    if (!Array.isArray(q) || !q.length) return;
+    var tasks = q.splice(0, q.length);
+    var runAll = function () {
+      tasks.forEach(function (fn) {
+        if (typeof fn === 'function') {
+          try { fn(); } catch (e) {}
+        }
+      });
+      requestAnimationFrame(function () { requestAnimationFrame(resizeAllCharts); });
+    };
+    loadScript('echarts', CDN_LIBS.echarts, 'echarts', 4500).then(runAll, runAll);
+  }
+  window.__nausicaaRunCharts = function () { ready(flushEChartsQueue); };
+
   ready(function () {
     initRailDock();
     syncLayoutOrder();
@@ -539,6 +601,7 @@
     initSpeciCompare();
     initDomainSieve();
     initMermaid();
+    flushEChartsQueue();
     initChartAutoSize();
   });
 })();

@@ -179,40 +179,47 @@ const top = el.getBoundingClientRect().top + window.scrollY;  // ✅ 文档坐�
 `position:sticky|fixed` 且贴着视口上沿的顶栏，会把两类落点压在它下面：点目录跳转的目标（含 `:target`），以及 Tab / Shift+Tab 造成的**焦点滚动**落点。浏览器对齐的是视口上沿——它不知道那儿有条顶栏。键盘用户看到的现象是「按了没反应」，因为焦点框正落在顶栏背后。
 
 ```css
-/* 机制统一：容器级偏移一处管住跳转 + 焦点两条路 */
-:root { --topbar-h: 0px; }                                        /* 填实测顶栏高；顶栏不吸顶就留 0 */
-html { scroll-padding-top: var(--topbar-h); }
-main [id] { scroll-margin-top: calc(var(--topbar-h) + var(--step)); }   /* 只给需要额外呼吸位的目标 */
+/* 机制统一：只由 html { scroll-padding-top } 单点管住跳转 + 焦点两条路 */
+:root { --topbar-h: 0px; }                                        /* 顶栏不吸顶留 0；吸顶填「实测总高 + 呼吸余量」（如 calc(64px + 12px)） */
+html { scroll-padding-top: var(--topbar-h, 0px); }
+
+/* ❌ 严禁在目标上再重复加 --topbar-h：
+   按 CSS Scroll Snap 规范，scroll-padding-top 与 scroll-margin-top 是「相加」而非取 max()，
+   两处各写一份顶栏高会让锚点落点双倍偏下、在顶栏下方露出大片上一节无关内容！
+   main [id] { scroll-margin-top: calc(var(--topbar-h) + var(--step)); }  ← 错误：64 + 72 = 136px
+   若个别目标确需额外多喘一口气，scroll-margin-top 只写增量（如 var(--step) / 8px）。 */
 ```
 
-`scroll-padding-*` 属于**滚动容器**，锚点跳转与焦点滚动都吃它；`scroll-margin-*` 属于**被滚进视野的那一个元素自己**。两者不等价：
+`scroll-padding-*` 属于**滚动容器**，锚点跳转与焦点滚动都吃它；`scroll-margin-*` 属于**被滚进视野的那一个元素自己**，且**与 `scroll-padding-*` 数值相加**。两者不等价：
 
-| 只写在哪 | 点目录跳转 | Shift+Tab 回跳 |
+| 写在哪 | 点目录跳转 | Shift+Tab 回跳 |
 |---|---|---|
 | 什么都不写 | 目标顶边贴 y=0，被压一个顶栏高 | 焦点元素整块落在顶栏底下 |
 | 只写目标上的 `scroll-margin-top` | 修好（顶边 = 顶栏下沿） | **没修好**——获得焦点的是里面的 `button` / `a`，祖先上的偏移不算 |
-| 只写 `html { scroll-padding-top }` | 修好 | 修好 |
-| 两者都写（骨架默认形状） | 修好，另留一点呼吸位 | 修好 |
+| **只写 `html { scroll-padding-top }`（骨架默认推荐）** | **修好**（含呼吸余量，单一真源） | **修好** |
+| 两处都写整份顶栏高（`topbar-double-offset`） | **双倍偏下**（露出上方无关内容） | 正常（`scroll-padding-top` 单份） |
+| `html` 写顶栏高 + 个别目标写小增量 `var(--step)` | 修好，该目标多留一点呼吸位 | 修好 |
 
-实测口径见 `04` §4（同一页在 Chromium 里跑四档配置，窄屏与桌面各一次）。
+实测口径见 `04` §4（以及全站 8 本手册修复记录）。
 
-两个容易失配的地方：
+三个容易失配的地方：
 
-1. **顶栏高度是变量，不是常量。**窄屏换行、标题折行都会改它的高度：在断点里给 `--topbar-h` 另写一档，别复制数值。顶栏会随滚动收起的那种设计，收起档要把偏移归零——固定值在顶栏收起后会把落点推离视口上沿，看起来像「跳过头」。
+1. **顶栏高度是变量，且可能多层堆叠。**窄屏换行、标题折行都会改它的高度：在断点里给 `--topbar-h` 另写一档，或由 JS 在启动与 `resize` 时实测回写 CSS 变量。存在**多层垂直堆叠吸顶条**（如顶栏 + 筛选栏、窄屏顶栏 + 目录停靠条）时，填它们的**累加总高**；顶栏不吸顶或随滚动收起的那一档要把偏移归零。
 2. **JS 自己滚，就得自己减。**§3.4 的 `focus({ preventScroll: true })` 把滚动权交回给你，此时 CSS 那两个属性帮不上手：
 
 ```js
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar = document.querySelector('.site-head');
 const pos = bar ? getComputedStyle(bar).position : '';
-const barH = pos === 'sticky' || pos === 'fixed' ? bar.offsetHeight : 0;   // 顶栏不吸顶 → 0
+const barH = pos === 'sticky' || pos === 'fixed' ? bar.offsetHeight : 0;   // 顶栏不吸顶 → 0（多层吸顶需累加）
 const root = getComputedStyle(document.documentElement);
 const gap = parseFloat(root.getPropertyValue('--step')) || 0;              // 就是 CSS 里那点上呼吸位
-window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - barH - gap, behavior: reduce ? 'auto' : 'smooth' });
+window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - barH - gap), behavior: reduce ? 'auto' : 'smooth' });
 ```
    注意 `barH` 读的是**渲染后的 `offsetHeight`**（顶栏换行时自动跟着变），不是 CSS 里写死的那个数；`gap` 直接取 `--step`，不要再引入第二个常量。
 
    CSS 与 JS 必须读同一个数（都从 `--topbar-h` 起），两处各写一份字面量迟早对不上；对不上的时候比没做更难查——跳转与回跳会给出两种不同的落点。
+3. **交付前必须实操点击 + 截图视觉确认，不得凭 CSS 纯猜。** 在宽屏（如 `1440×900`）与窄屏（如 `360×780`）下真实点击目录/大纲锚点（可配合 `browser_audit.mjs --shot-jumps <dir>` 导出跳转截图），肉眼确认目标标题/卡片顶边紧贴吸顶栏下沿留出舒适呼吸位（既无遮挡，也未多空出大片前文）。
 
 底线：**WCAG 2.2 SC 2.4.11「Focus Not Obscured (Minimum)」（AA）**——焦点元素不得被作者内容**整块**遮住；只遮一部分在 AA 放过，AAA 的 SC 2.4.12 才要求完全可见。`browser_audit.mjs` 就按这个分档：整块被遮报「缺陷」口径、部分被遮报「警告」口径，两者都记 WARN 不阻断（历史手册不能因为新检查变红）。
 
@@ -288,7 +295,22 @@ mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', flowchart: { u
 
 ---
 
-## 7. 图表降级
+## 7. CDN 单点按需加载与图表降级
+
+### 7.1 CDN 单源与单点加载约定（方案 B）
+
+| 资源类型 | 允许的 CDN 源 | 唯一允许的声明位置 | 禁止写法 |
+|---|---|---|---|
+| **字体 / CSS** | `fonts.googleapis.com`（带 `&display=swap`） | `_shared/style.css` 顶部单条 `@import url(...)` | 在各 HTML 页面重复写 `<link rel="stylesheet">` / `<link rel="preconnect">` 或内联 `@import` |
+| **JS 库（npm）** | 主源 `cdn.jsdelivr.net`，可选**同构镜像** `fastly.jsdelivr.net` 同版本同路径兜底 | `_shared/script.js` 顶部 `CDN_LIBS` 常量表，按 DOM/队列**按需动态加载** | 在 HTML 页面写外部 `<script src="https://...">` 或内联 `import ... from 'https://...'`；使用 `staticfile.org`、`unpkg.com` 等扁平目录或异构源 |
+
+补充约定：
+- **版本锁三位**：所有 npm 库 URL 必须锁到 `@x.y.z`（如 `echarts@6.1.0`、`mermaid@11.17.2`），禁止 `@6` / `@5.6` / `@latest`（`check_structure.py` 的 `cdn-pin` 记 FAIL，同时扫描 HTML 与 JS `import()`）。
+- **Mermaid 统一 ESM**：使用 `dist/mermaid.esm.min.mjs`，由 `_shared/script.js` 检测到 `.mermaid` 节点时再动态 `import()`；分册若需差异化 `themeVariables`，从 `<body data-series="...">` 或 CSS 变量读取，不在每个 HTML 里复制整段 `import`。
+- **ECharts 走回调注册**：页面内联脚本不直接裸调 `echarts.init()`，改用 `(window.__handbookQueue = window.__handbookQueue || []).push(function (hb) { ... })` 配合 `hb.ensureECharts().then(...)`，彻底规避 `defer` / 内联 / CDN 时序竞态。
+- 浏览器无法通过 CSS 加载 JS，因此「两类单点」是最低冗余的标准结构；静态检查由 `check_structure.py` 的 `cdn-pin` / `cdn-source` / `cdn-scattered` 守门。
+
+### 7.2 图表降级（两种失败模式）
 
 CDN 失败有**两种**模式，只覆盖一种等于没做降级：
 

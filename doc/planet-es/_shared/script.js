@@ -7,6 +7,125 @@
 (function () {
   "use strict";
 
+  /* —— 0. CDN 单点按需加载（方案 B：主源 jsdelivr + 同构镜像 fastly 兜底） —— */
+  var CDN_LIBS = {
+    echarts: [
+      "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js",
+      "https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
+    ],
+    mermaid: [
+      "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs",
+      "https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs"
+    ]
+  };
+  var libPromises = Object.create(null);
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error("cdn-timeout")); }, ms || 4500);
+      })
+    ]);
+  }
+
+  function loadScript(key, urls, globalName, ms) {
+    if (globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = url;
+          s.async = true;
+          s.onload = function () {
+            if (!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + "-missing-global"));
+          };
+          s.onerror = function () { reject(new Error(key + "-load-error")); };
+          document.head.appendChild(s);
+        }), ms || 4500);
+      });
+    }, Promise.reject(new Error("init")));
+    return libPromises[key];
+  }
+
+  function loadEsm(key, urls, ms) {
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(import(url), ms || 4500);
+      });
+    }, Promise.reject(new Error("init")));
+    return libPromises[key];
+  }
+
+  function fallbackChartNode(node, fallbackLabel) {
+    if (!node || node.dataset.fallbackShown) return;
+    node.dataset.fallbackShown = "1";
+    node.hidden = true;
+    var summary = node.getAttribute("aria-label") || fallbackLabel;
+    if (summary && node.parentNode) {
+      var p = document.createElement("p");
+      p.className = "pl-chart-fallback";
+      p.style.cssText = "margin:0 0 .5rem;font-size:.88rem;line-height:1.65;color:var(--pl-muted,#556270);";
+      p.textContent = "〔离线/CDN 未就绪，已切换为文字摘要〕" + summary;
+      node.parentNode.insertBefore(p, node);
+    }
+  }
+
+  function initMermaid() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+    if (!nodes.length) return;
+    loadEsm("mermaid", CDN_LIBS.mermaid, 4500)
+      .then(function (mod) {
+        var mermaid = mod.default || mod;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          flowchart: { useMaxWidth: false },
+          themeVariables: {
+            primaryColor: "#e8f4f7",
+            primaryTextColor: "#14203a",
+            primaryBorderColor: "#0c84a0",
+            lineColor: "#0c84a0",
+            secondaryColor: "#ddf0f4",
+            tertiaryColor: "#ddf0f4",
+            fontFamily: "Orbitron, Noto Sans SC, sans-serif",
+            fontSize: "13px"
+          }
+        });
+        return mermaid.run({ nodes: nodes });
+      })
+      .catch(function () {
+        nodes.forEach(function (n) { fallbackChartNode(n, "流程图需联网加载 Mermaid 后渲染。"); });
+      });
+  }
+
+  function flushEChartsQueue() {
+    var q = window.__plChartQueue;
+    if (!Array.isArray(q) || !q.length) return;
+    var tasks = q.splice(0, q.length);
+    loadScript("echarts", CDN_LIBS.echarts, "echarts", 4500)
+      .then(function (echarts) {
+        tasks.forEach(function (fn) {
+          if (typeof fn === "function") {
+            try { fn(echarts); } catch (e) {}
+          }
+        });
+        requestAnimationFrame(function () {
+          (window.__plCharts || []).forEach(function (c) { try { c.resize(); } catch (e) {} });
+        });
+      })
+      .catch(function () {
+        document.querySelectorAll(".pl-echart").forEach(function (el) {
+          if (!el.firstChild) fallbackChartNode(el, "统计图需联网加载 ECharts 后渲染。");
+        });
+      });
+  }
+
+  window.__plRunCharts = flushEChartsQueue;
+
   /* —— 1. 移动端导航抽屉 —— */
   function initNavDrawer() {
     var shell = document.querySelector(".pl-shell");
@@ -146,6 +265,8 @@
     initBackToTop();
     initActiveNav();
     initChartResize();
+    initMermaid();
+    flushEChartsQueue();
     initLogReveal();
     initOutlineToggle();
   });

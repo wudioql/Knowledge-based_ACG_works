@@ -4,41 +4,43 @@
    15 世纪手抄星图在烛光下的质感 —— 墨蓝为夜，羊皮纸为页，
    朱砂为血，金箔为知，石青为地。
    ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 /* ---------- 1. 设计 token ---------- */
 :root {
-  /* 墨与羊皮纸（底色相对亮度 0.0272，非近黑） */
-  --ink-deep:      #242E42;   /* 页面底：蓝墨 */
-  --ink-deep-2:    #1B2334;   /* 更深的阴影层 / 输入框底 */
-  --ink-panel:     #2C3750;   /* 卡片 / 面板 */
-  --ink-panel-2:   #354160;   /* 面板 hover / 嵌套 */
-  --ink-line:      #46546F;   /* 结构线 */
-  --ink-line-soft: #3B475F;   /* 弱分隔线 */
+  /* 墨与羊皮纸（深蓝墨夜空底，非近黑，保障低亮度阅读舒适度） */
+  --ink-deep:      #1D2638;   /* 页面底：深蓝墨 */
+  --ink-deep-2:    #161E2D;   /* 更深的阴影层 / 输入框底 */
+  --ink-panel:     #253047;   /* 卡片 / 面板 */
+  --ink-panel-2:   #2E3B56;   /* 面板 hover / 嵌套 */
+  --ink-line:      #42506C;   /* 结构线 */
+  --ink-line-soft: #35425C;   /* 弱分隔线 */
 
   /* 文字（低亮度可读性：faint/dim 均已调亮，最小字号 ≥12px，见各组件） */
-  --vellum:        #F1E7CD;   /* 主文字：羊皮纸 11.04:1 */
-  --vellum-dim:    #D4C9AF;   /* 次级文字 8.2:1 */
-  --vellum-faint:  #B4B6A8;   /* 眉标/脚注 6.6:1 */
+  --vellum:        #F2E9D2;   /* 主文字：羊皮纸 12.1:1 */
+  --vellum-dim:    #D6CCB3;   /* 次级文字 8.9:1 */
+  --vellum-faint:  #B5B4A5;   /* 眉标/脚注 6.8:1 */
 
-  /* 三重强调：血 · 知 · 地（均对底色达 4.5:1 以上） */
-  --cinnabar:      #F7674A;   /* 血 / 异端 / 警示 4.53:1 */
-  --cinnabar-soft: #FF9C86;
-  --gold:          #E9C05A;   /* 知 / 金箔 6.2:1 */
-  --gold-soft:     #F4D98F;
-  --gold-leaf:     #E9C05A;   /* 链接卡片焦点描边（与 --gold 同色） */
-  --azurite:       #82AECB;   /* 地 / 天体图表 5.5:1 */
-  --azurite-soft:  #A9CEE6;
+  /* 三重强调：金箔为主（知）· 朱砂（血）· 石青（地） */
+  --accent-gold:   #E8C547;   /* 主强调：金箔 9.9:1 */
+  --gold:          #E8C547;   /* 知 / 金箔 */
+  --gold-soft:     #F3DD86;
+  --gold-leaf:     #E8C547;   /* 链接卡片焦点描边 */
+  --cinnabar:      #F26E52;   /* 血 / 异端 / 警示 5.1:1 */
+  --cinnabar-soft: #FF9F89;
+  --azurite:       #86B3D0;   /* 地 / 天体图表 6.1:1 */
+  --azurite-soft:  #AED2EA;
 
   /* 语义 */
-  --warn:          #E0A648;
+  --warn:          #DEB63E;
   --ok:            #96BC7E;
 
-  /* 字体 */
+  /* 字体（全衬线写本体系） */
   --font-display: "Cormorant Garamond", "EB Garamond", "Noto Serif SC", "Songti SC", "SimSun", serif;
   --font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
-  --font-ui: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --font-jp: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-ui: "Cormorant Garamond", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-jp: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif SC", "Songti SC", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, "Noto Serif SC", "Songti SC", monospace;
 
   /* 尺度 */
   --maxw: 1180px;
@@ -59,13 +61,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 74px;
+  background-color: #161E2D;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--ink-deep);
+  background-color: #1D2638;
   background-image:
     radial-gradient(1200px 760px at 82% -10%, rgba(130,174,203,.22), transparent 64%),
     radial-gradient(900px 640px at 6% 106%, rgba(247,103,74,.13), transparent 62%),
@@ -119,13 +123,13 @@ a:hover { color: var(--gold-soft); text-decoration-color: rgba(231,198,115,.8); 
 
 /* 滚动条 */
 body::-webkit-scrollbar { width: 11px; }
-body::-webkit-scrollbar-track { background: var(--ink-deep-2); }
+body::-webkit-scrollbar-track { background: #161E2D; }
 body::-webkit-scrollbar-thumb {
-  background: #4E5C79;
-  border: 3px solid var(--ink-deep-2);
+  background: #3A4763;
+  border: 3px solid #161E2D;
   border-radius: 99px;
 }
-body::-webkit-scrollbar-thumb:hover { background: #63728F; }
+body::-webkit-scrollbar-thumb:hover { background: #4B5B7C; }
 
 /* ---------- 3. 跳过链接 ---------- */
 .skip-link {
@@ -177,42 +181,44 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
   position: sticky;
   top: 0;
   z-index: 110;
-  background: linear-gradient(180deg, rgba(22,29,43,.97), rgba(30,39,57,.93));
+  background-color: #161E2D;
+  background: linear-gradient(180deg, rgba(20,27,40,.97), rgba(26,35,52,.94));
   border-bottom: 1px solid var(--ink-line-soft);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 .topbar__in {
-  max-width: 1420px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 clamp(14px, 2.6vw, 36px);
+  padding: 0 clamp(12px, 1.8vw, 24px);
   min-height: 58px;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2vw, 26px);
+  gap: clamp(8px, 1.2vw, 18px);
 }
 .tb-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   padding: 7px 0;
   text-decoration: none;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .tb-chi {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   color: var(--vellum);
   letter-spacing: -.02em;
 }
-.tb-chi i { font-style: normal; color: var(--cinnabar); }
+.tb-chi i { font-style: normal; color: var(--gold); }
 .tb-name {
   font-family: var(--font-ui);
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: .03em;
+  font-size: 12.5px;
+  line-height: 1.35;
+  letter-spacing: .02em;
   color: var(--vellum-dim);
 }
 .tb-name b {
@@ -258,12 +264,12 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
   position: relative;
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 19px 10px 17px;
+  gap: 4px;
+  padding: 18px 7px 16px;
   color: var(--vellum-dim);
   text-decoration: none;
   font-family: var(--font-ui);
-  font-size: 13.5px;
+  font-size: 12.5px;
   line-height: 1.2;
   white-space: nowrap;
   border-top: 2px solid transparent;
@@ -274,7 +280,7 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
 }
 .tb-item b {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -285,17 +291,17 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
 .tb-item.g3 b { color: var(--ok); }
 .tb-item:hover { color: var(--vellum); background: rgba(241,231,205,.06); }
 .tb-item[aria-current="page"] {
-  color: var(--vellum);
-  border-bottom-color: var(--cinnabar);
-  background: rgba(247,103,74,.10);
+  color: var(--gold-soft);
+  border-bottom-color: var(--gold);
+  background: rgba(232,197,71,.11);
 }
-.tb-item--brk { margin-left: 13px; }
+.tb-item--brk { margin-left: 9px; }
 .tb-item--brk::before {
   content: "";
   position: absolute;
-  left: -7px;
-  top: 22%;
-  bottom: 22%;
+  left: -5px;
+  top: 24%;
+  bottom: 24%;
   width: 1px;
   background: var(--ink-line-soft);
 }
@@ -410,8 +416,8 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
 .main {
   min-width: 0;
   padding: 0 clamp(18px, 4vw, 62px) 100px;
-  scroll-margin-top: 76px;   /* 吸顶仪器栏高度 */
 }
+.main p { max-width: 68ch; }
 
 /* ---------- 6. 章首页：星图刻度盘（签名元素） ---------- */
 .spread {
@@ -419,8 +425,25 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
   padding: clamp(38px, 6vw, 76px) 0 34px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--ink-line-soft);
+  overflow: hidden;
+}
+.spread::after {
+  content: "チ。";
+  position: absolute;
+  right: 18%;
+  top: 8px;
+  font-family: var(--font-display);
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(232,197,71,.048);
+  letter-spacing: -.04em;
+  pointer-events: none;
+  user-select: none;
 }
 .spread__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(18px, 3vw, 46px);
@@ -434,7 +457,7 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: .26em;
-  color: var(--cinnabar-soft);
+  color: var(--gold);
   text-transform: uppercase;
   margin-bottom: 16px;
 }
@@ -528,12 +551,8 @@ body::-webkit-scrollbar-thumb:hover { background: #63728F; }
 .dial__spin { animation: dial-spin 78s linear infinite; }
 @keyframes dial-spin { to { transform: rotate(360deg); } }
 
-/* ---------- 7. 正文通用 ---------- */
-.sec { padding: 40px 0 6px; scroll-margin-top: 84px; }
-.ledger[id] { scroll-margin-top: 84px; }  /* 台账锚点（L-xx）跳转偏移 */  /* 顶栏吸顶后锚点下移 */
-/* 键盘 Tab／Shift+Tab 的全部停靠点（链接、按钮、输入、JS 加 tabindex 的卡片与图表容器等）
-   聚焦时由浏览器滚入视口——统一留出吸顶仪器栏净空，避免倒退聚焦时被顶栏遮住一截 */
-a, button, input, select, textarea, [tabindex] { scroll-margin-top: 84px; }
+/* ---------- 7. 正文通用（吸顶偏移统一由 html.scroll-padding-top 控制，避免双重叠加） ---------- */
+.sec { padding: 40px 0 6px; }
 .sec + .sec { border-top: 1px dashed rgba(70,84,111,.85); }
 
 .fol-head {
@@ -572,10 +591,6 @@ a, button, input, select, textarea, [tabindex] { scroll-margin-top: 84px; }
 
 /* 键盘停靠点：标题与正文/内容块被 Tab 到时留出呼吸空间，并给出清晰的聚焦视觉。
    区块大停靠点已改为各自标题，故这些不会造成“跳到区块中部”。 */
-.fol-head, h3.sub, .spread__title,
-.lede, .kp, .margin-note, .pullquote {
-  scroll-margin-top: 84px;
-}
 .fol-head:focus-visible, h3.sub:focus-visible, .spread__title:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
@@ -594,7 +609,6 @@ h3.sub {
   margin: 30px 0 10px;
   padding-left: 13px;
   border-left: 2px solid rgba(233,192,90,.55);
-  scroll-margin-top: 84px;
 }
 h4.mini {
   font-family: var(--font-ui);
@@ -845,6 +859,9 @@ h4.mini {
   color: var(--vellum-dim);
 }
 .viz.chart-failed .viz__static { display: grid; }
+.viz.chart-failed .chart,
+.viz.chart-failed .mermaid,
+.mermaid[hidden] { display: none; }
 noscript .viz__static,
 .viz__static--always { display: grid; }
 .viz__static table { font-size: 13px; }
@@ -1005,40 +1022,38 @@ table.tbl td.jp { font-family: var(--font-jp); font-size: 13px; }
 /* ---------- 15. 返回顶部 ---------- */
 .totop {
   position: fixed;
-  right: clamp(14px, 2.4vw, 30px);
-  bottom: clamp(14px, 2.4vw, 30px);
+  right: 20px;
+  bottom: 16px;
   z-index: 100;
-  width: 44px; height: 44px;
+  width: 42px; height: 42px;
   display: grid;
   place-items: center;
   border: 1px solid var(--ink-line);
   border-radius: 50%;
-  background: rgba(27,35,52,.94);
+  background: #161E2D;
   color: var(--vellum-dim);
   box-shadow: var(--sh-2);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(8px) scale(.96);
   transition-property: opacity, transform, visibility, color, border-color;
   transition-duration: 180ms;
   transition-timing-function: ease-out;
 }
-.totop.is-on { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-.totop:hover { color: var(--gold-soft); border-color: rgba(233,192,90,.55); }
+.totop.is-on { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+.totop:hover { color: var(--gold-soft); border-color: rgba(232,197,71,.65); }
 .totop:active { transform: scale(.96); }
 .totop svg { width: 17px; height: 17px; }
 
-/* ---------- 16. 滚动揭示 ---------- */
+/* ---------- 16. 滚动揭示（默认可见，规避无障碍隐藏陷阱） ---------- */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition-property: opacity, transform;
-  transition-duration: 520ms;
+  transform: translateY(10px);
+  transition-property: transform;
+  transition-duration: 420ms;
   transition-timing-function: cubic-bezier(.2, 0, 0, 1);
 }
-/* 键盘可达性：保持可聚焦（不用 visibility 隐藏），聚焦瞬间由脚本点亮，
-   避免 Tab 顺序"跳过中间内容"。见 script.js initReveal 的 focusin 处理。 */
-.reveal.is-in { opacity: 1; transform: translateY(0); }
+.reveal.is-in { transform: translateY(0); }
 
 /* ---------- 17. 控件（筛选/检索） ---------- */
 .toolbar {

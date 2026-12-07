@@ -15,11 +15,7 @@
 <meta name="twitter:title" content="来自新世界 · 知识点手册">
 <meta name="twitter:description" content="《来自新世界》原作小说、前传《新世界零年》、漫画与动画的知识点手册：以原作情节对照现实科学原理与历史文化源流。">
 <meta name="twitter:image" content="og-cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared/style.css">
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +44,7 @@
     right: 24px;
     width: 220px;
     height: 220px;
-    opacity: 0.5;
+    opacity: 0.72;
     pointer-events: none;
   }
   @media (max-width: 860px) { .shimenawa-deco { display: none; } }
@@ -387,6 +383,7 @@
 
 <script src="_shared/script.js"></script>
 <script>
+  (window.__ssyChartQueue = window.__ssyChartQueue || []).push(function (echarts) {
   var domainChart = echarts.init(document.getElementById('domain-chart'));
   var domainOption = {
     tooltip: { trigger: 'item' },
@@ -417,6 +414,8 @@
   };
   domainChart.setOption(domainOption);
   window.addEventListener('resize', function () { domainChart.resize(); });
+  });
+  if (window.__ssyRunCharts) window.__ssyRunCharts();
 </script>
 </body>
 </html>

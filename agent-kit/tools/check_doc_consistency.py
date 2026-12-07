@@ -407,18 +407,22 @@ ba_src = (SCRIPTS / 'browser_audit.mjs').read_text(encoding='utf-8')
 sc_ids = set(re.findall(r'"check": "([a-z0-9-]+)"', sc))
 ba_ids = set(re.findall(r"add\('(FAIL|WARN)', file, '([a-z0-9-]+)'", ba_src))
 ba_ids = {m[1] for m in re.findall(r"add\('(FAIL|WARN)', file, '([a-z0-9-]+)'", ba_src)}
-topbar_static = {'topbar-scroll-offset', 'topbar-focus-offset', 'topbar-zero-offset'}
-topbar_run = {'topbar-occlusion', 'topbar-focus-occlusion'}
+topbar_static = {'topbar-scroll-offset', 'topbar-focus-offset', 'topbar-zero-offset', 'topbar-double-offset'}
+topbar_run = {'topbar-occlusion', 'topbar-over-offset', 'topbar-focus-occlusion'}
 chk('顶栏偏移的静态检查 id 都在 check_structure.py 里', topbar_static <= sc_ids,
     f"缺 {sorted(topbar_static - sc_ids)}")
-chk('顶栏遮挡的运行时检查 id 都在 browser_audit.mjs 里', topbar_run <= ba_ids,
+chk('顶栏遮挡与过偏的运行时检查 id 都在 browser_audit.mjs 里', topbar_run <= ba_ids,
     f"缺 {sorted(topbar_run - ba_ids)}")
 mentioned = {m for t in TXT.values() for m in re.findall(r'`(topbar-[a-z-]+)`', t)}
 chk('文档提到的 topbar-* 检查 id 全部真实存在', mentioned <= (sc_ids | ba_ids),
     f"编出来的：{sorted(mentioned - sc_ids - ba_ids)}" if mentioned - (sc_ids | ba_ids) else f"{len(mentioned)} 条与代码对得上")
 css_src = (SCAFFOLD / '_shared' / 'style.css').read_text(encoding='utf-8')
+css_src_no_comment = re.sub(r'/\*.*?\*/', '', css_src, flags=re.S)
 chk('骨架把顶栏高度收进单点变量并接上 scroll-padding',
-    '--topbar-h: 0px' in css_src and 'scroll-padding-top: var(--topbar-h' in css_src, '一个变量同时管住跳转与回跳偏移')
+    '--topbar-h: 0px' in css_src_no_comment and 'scroll-padding-top: var(--topbar-h' in css_src_no_comment, '一个变量同时管住跳转与回跳偏移')
+chk('骨架未在 scroll-margin-top 上重复叠加 --topbar-h',
+    not re.search(r'scroll-margin(?:-top|-block-start)?\s*:[^;}]*--topbar-h', css_src_no_comment),
+    'CSS 规范下 scroll-padding 与 scroll-margin 相加，重复写 --topbar-h 会双倍偏下')
 for key in ('02', 'ref:frontend-engineering'):
     t = TXT[key]
     chk(f'{key} 写了顶栏偏移的两侧修法', 'scroll-padding-top' in t and 'scroll-margin-top' in t
@@ -427,7 +431,28 @@ for key, probe, pat in (('ref:validation-playbook', '顶栏', r'^\|\s*14\s*\|'),
                         ('02', '顶栏', r'^14\. ')):
     row = [ln for ln in TXT[key].splitlines() if re.match(pat, ln) and ('锚点' in ln or '回跳' in ln)]
     chk(f'{key} 第 14 项已含顶栏遮挡判据', bool(row) and probe in row[0], row[0][:44] if row else '没找到第 14 项那行')
+vis_missing = []
+for key, pat in (('02', r'^14\. '), ('ref:validation-playbook', r'^\|\s*14\s*\|'), ('wb:02-validation-report', r'^\|\s*14\s*\|')):
+    rows = [ln for ln in TXT[key].splitlines() if re.match(pat, ln)]
+    if not rows or ('截图' not in rows[0] or '视觉' not in rows[0]):
+        vis_missing.append(DOCS[key].name)
+chk('第 14 项在 02 / playbook / 报告模板中均要求实操点击与截图视觉确认', not vis_missing,
+    f'缺：{", ".join(vis_missing)}' if vis_missing else '3 处一致')
 chk('01 与 intake 的 topbar_mode 两侧都有', 'topbar_mode' in TXT['01'] and 'topbar_mode' in TXT['ref:intake-and-commission'], '委托字段 ↔ YAML 键集')
+
+# ---------- 9b2. CDN 单源与单点按需加载（方案 B） ----------
+cdn_static = {'cdn-pin', 'cdn-source', 'cdn-scattered'}
+chk('CDN 静态检查 id 都在 check_structure.py 里', cdn_static <= sc_ids,
+    f"缺 {sorted(cdn_static - sc_ids)}")
+mentioned_cdn = {m for t in TXT.values() for m in re.findall(r'`(cdn-[a-z-]+)`', t)}
+chk('文档提到的 cdn-* 检查 id 全部真实存在', mentioned_cdn <= (sc_ids | ba_ids),
+    f"编出来的：{sorted(mentioned_cdn - sc_ids - ba_ids)}" if mentioned_cdn - (sc_ids | ba_ids) else f"{len(mentioned_cdn)} 条与代码对得上")
+cdn_doc_missing = [
+    DOCS[k].name for k in ('02', 'SKILL', 'ref:frontend-engineering')
+    if not all(tok in TXT[k] for tok in ('fonts.googleapis.com', 'cdn.jsdelivr.net', 'fastly.jsdelivr.net', '_shared/style.css', '_shared/script.js'))
+]
+chk('02 / SKILL / frontend-engineering 均写了方案 B 的 CDN 单源单点约定', not cdn_doc_missing,
+    f'缺：{", ".join(cdn_doc_missing)}' if cdn_doc_missing else '3 处一致')
 
 # ---------- 9c. 登记条目的描述字段区间（基准 = check_handbook_entry.py 的 BANDS） ----------
 ent = SCRIPTS / 'check_handbook_entry.py'

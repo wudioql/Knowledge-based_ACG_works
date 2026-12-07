@@ -11,6 +11,101 @@
   "use strict";
 
   // ============================================================
+  // 0a. CDN 单点按需加载（方案 B：主源 jsdelivr + 同构镜像 fastly 兜底）
+  // ============================================================
+  var CDN_LIBS = {
+    echarts: [
+      "https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js",
+      "https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
+    ],
+    mermaid: [
+      "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs",
+      "https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs"
+    ]
+  };
+  var libPromises = Object.create(null);
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error("cdn-timeout")); }, ms || 4500);
+      })
+    ]);
+  }
+
+  function loadScript(key, urls, globalName, ms) {
+    if (globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = url;
+          s.async = true;
+          s.onload = function () {
+            if (!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + "-missing-global"));
+          };
+          s.onerror = function () { reject(new Error(key + "-load-error")); };
+          document.head.appendChild(s);
+        }), ms || 4500);
+      });
+    }, Promise.reject(new Error("init")));
+    return libPromises[key];
+  }
+
+  function loadEsm(key, urls, ms) {
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(import(url), ms || 4500);
+      });
+    }, Promise.reject(new Error("init")));
+    return libPromises[key];
+  }
+
+  function showChartFallback(el, defaultMsg) {
+    if (!el || el.dataset.fallbackShown) return;
+    el.dataset.fallbackShown = "1";
+    el.hidden = true;
+    var frame = el.closest ? el.closest(".chart-frame") : el.parentNode;
+    if (!frame || frame.querySelector(".chart-offline-note")) return;
+    var sr = frame.querySelector(".sr-only");
+    var note = document.createElement("p");
+    note.className = "chart-offline-note";
+    note.style.cssText = "margin:.5rem 0 0;font-size:.88rem;line-height:1.7;color:var(--ink-muted,#5a5a52);";
+    note.textContent = sr ? ("〔离线/CDN 未就绪，已显示文字说明〕" + sr.textContent.replace(/\s+/g, " ").trim()) : defaultMsg;
+    frame.appendChild(note);
+  }
+
+  function flushEChartsQueue() {
+    var q = window.__ssyChartQueue;
+    if (!Array.isArray(q) || !q.length) return;
+    var tasks = q.splice(0, q.length);
+    loadScript("echarts", CDN_LIBS.echarts, "echarts", 4500)
+      .then(function (echarts) {
+        tasks.forEach(function (fn) {
+          if (typeof fn === "function") {
+            try { fn(echarts); } catch (e) {}
+          }
+        });
+      })
+      .catch(function () {
+        document.querySelectorAll(".chart-canvas").forEach(function (el) {
+          if (!el.firstChild) showChartFallback(el, "〔统计图需联网加载 ECharts 后渲染〕");
+        });
+      });
+  }
+  window.__ssyRunCharts = function () {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", flushEChartsQueue, { once: true });
+    } else {
+      flushEChartsQueue();
+    }
+  };
+
+  // ============================================================
   // 0. 全站导航单一数据源
   // 修改本段即可同步更新所有页面的顶部导航，无需逐页手写
   //
@@ -708,56 +803,59 @@
   // ============================================================
 
   function initMermaid() {
-    if (typeof mermaid === "undefined") return;
-    if (!document.querySelector(".mermaid")) return;
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: "base",
-      themeVariables: {
-        primaryColor: "#f3ecd8",
-        primaryTextColor: "#3a3a38",
-        primaryBorderColor: "#d97a3d",
-        lineColor: "#666652",
-        fontFamily: "Noto Sans SC, sans-serif",
-        fontSize: "14px"
-      },
-      flowchart: {
-        useMaxWidth: false,
-        htmlLabels: true
-      }
-    });
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+    if (!nodes.length) return;
 
-    // 渲染完成后，检测每张图是否超出容器宽度，若超出则加上滚动淡出提示
-    var canvases = document.querySelectorAll(".mermaid-canvas");
-    canvases.forEach(function (canvas) {
-      var frame = canvas.closest(".chart-frame");
-      if (!frame) return;
+    function bindScrollHints() {
+      var canvases = document.querySelectorAll(".mermaid-canvas");
+      canvases.forEach(function (canvas) {
+        var frame = canvas.closest(".chart-frame");
+        if (!frame) return;
 
-      function updateScrollHint() {
-        var overflow = canvas.scrollWidth > canvas.clientWidth + 4;
-        frame.classList.toggle("mermaid-scrollable", overflow);
-        if (!overflow) return;
-        var atStart = canvas.scrollLeft <= 4;
-        var atEnd = canvas.scrollLeft + canvas.clientWidth >= canvas.scrollWidth - 4;
-        frame.classList.toggle("at-start", atStart && !atEnd);
-        frame.classList.toggle("at-end", atEnd && !atStart);
-        frame.classList.toggle("mid", !atStart && !atEnd);
-      }
-
-      // mermaid 渲染是异步的，用 MutationObserver 侦测 svg 出现
-      var mo = new MutationObserver(function () {
-        if (canvas.querySelector("svg")) {
-          updateScrollHint();
-          mo.disconnect();
+        function updateScrollHint() {
+          var overflow = canvas.scrollWidth > canvas.clientWidth + 4;
+          frame.classList.toggle("mermaid-scrollable", overflow);
+          if (!overflow) return;
+          var atStart = canvas.scrollLeft <= 4;
+          var atEnd = canvas.scrollLeft + canvas.clientWidth >= canvas.scrollWidth - 4;
+          frame.classList.toggle("at-start", atStart && !atEnd);
+          frame.classList.toggle("at-end", atEnd && !atStart);
+          frame.classList.toggle("mid", !atStart && !atEnd);
         }
-      });
-      mo.observe(canvas, { childList: true, subtree: true });
 
-      canvas.addEventListener("scroll", updateScrollHint, { passive: true });
-      window.addEventListener("resize", updateScrollHint);
-      // 兜底：即使 MutationObserver 没触发也定时检查一次
-      setTimeout(updateScrollHint, 900);
-    });
+        updateScrollHint();
+        canvas.addEventListener("scroll", updateScrollHint, { passive: true });
+        window.addEventListener("resize", updateScrollHint);
+        setTimeout(updateScrollHint, 300);
+      });
+    }
+
+    loadEsm("mermaid", CDN_LIBS.mermaid, 4500)
+      .then(function (mod) {
+        var mermaid = mod.default || mod;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          themeVariables: {
+            primaryColor: "#f3ecd8",
+            primaryTextColor: "#3a3a38",
+            primaryBorderColor: "#d97a3d",
+            lineColor: "#666652",
+            fontFamily: "Noto Sans SC, sans-serif",
+            fontSize: "14px"
+          },
+          flowchart: {
+            useMaxWidth: false,
+            htmlLabels: true
+          }
+        });
+        return mermaid.run({ nodes: nodes }).then(bindScrollHints);
+      })
+      .catch(function () {
+        nodes.forEach(function (n) {
+          showChartFallback(n, "〔流程图需联网加载 Mermaid 后渲染，离线时请阅本节文字说明〕");
+        });
+      });
   }
 
   // ============================================================
@@ -1067,6 +1165,7 @@
     initPageTOC();
     initSkipLink();
     initMermaid();
+    flushEChartsQueue();
     initReveal();
     initBackToTop();
     initFooter();

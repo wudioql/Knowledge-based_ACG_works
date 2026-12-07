@@ -91,6 +91,10 @@ SWAP_PREFERENCE: list[str] = [
     "jsdelivr-fastly", "jsdelivr-gcore", "cdnjs", "unpkg", "jsdelivr",
 ]
 
+# 手册方案 B 默认推荐源（与 agent-kit check_structure.py 的 cdn-source 白名单一致）；
+# CDN_SOURCES 与 SWAP_PREFERENCE 保留全部可用源供扫描识别与双源故障时应急换源。
+POLICY_PREFERRED_SOURCES: frozenset[str] = frozenset({"jsdelivr", "jsdelivr-fastly"})
+
 # ---------------------------------------------------------------------------
 # 库定义（每库登记若干"产物"；同一产物在每个源上的路径由源类型自动翻译：
 # npm 型源用 npm_entry（包内路径），扁平型源用 flat_entry（文件名））
@@ -581,6 +585,11 @@ def replace_cdn_references(
                 print(f"  [WARN] 目标 URL 无法确认可用，保持原样：{r['match']}")
             continue
         cand, cand_url = chosen
+        if cand != r["source"] and cand not in POLICY_PREFERRED_SOURCES:
+            print(
+                f"  [WARN] 应急换源至「{cand}」（不在方案 B 默认白名单 jsdelivr / jsdelivr-fastly 内，"
+                f"将触发 check_structure.py 的 cdn-source 警告）：{r['file']}:{r['line']} -> {cand_url}"
+            )
         plan.append(
             {
                 "ref": r,
@@ -596,6 +605,9 @@ def replace_cdn_references(
     n_bump = sum(1 for p in plan if p["bump"] and not p["swapped"])
     n_swap = sum(1 for p in plan if p["swapped"])
     n_dead_fixed = sum(1 for p in plan if p["dead_fix"])
+    n_non_policy = sum(
+        1 for p in plan if p["swapped"] and p["new_source"] not in POLICY_PREFERRED_SOURCES
+    )
     files_to_update: dict[Path, dict[str, str]] = defaultdict(dict)
     for p in plan:
         files_to_update[root / p["ref"]["file"]][p["ref"]["match"]] = p["new_url"]
@@ -605,6 +617,11 @@ def replace_cdn_references(
     print(f"引用总数：{len(refs)}")
     print(f"版本升级：{n_bump} 处")
     print(f"换源（含死链修复/目标源缺失）：{n_swap} 处（其中死链修复 {n_dead_fixed} 处）")
+    if n_non_policy:
+        print(
+            f"[提示] 其中 {n_non_policy} 处换源落在方案 B 默认白名单（jsdelivr / jsdelivr-fastly）之外，"
+            "属于应急兜底，将触发 check_structure.py 的 cdn-source 警告（WARN）。"
+        )
     print(f"无变化：{len(refs) - len(plan)} 处")
     print(f"涉及文件数：{len(files_to_update)}")
     for name in libs_present:

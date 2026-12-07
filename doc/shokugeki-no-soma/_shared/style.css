@@ -1,44 +1,47 @@
 /* ============================================
-   《食戟之灵》料理内容图文文档 — 共享样式表
+   《食戟之灵》料理内容图文文档 — 远月黑板菜单与金箔主厨帖主题
    ============================================ */
 
 /* --- Google Fonts --- */
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Work+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 /* --- CSS Variables --- */
 :root {
-  --bg: #FFF8F0;
-  --bg2: #FFF0E0;
-  --ink: #2C3E50;
-  --muted: #7F8C8D;
-  --rule: #E0D5C8;
-  --accent: #C0392B;
-  --accent2: #F39C12;
-  --header-height: 84px;
+  --bg: #FAF5EB;
+  --bg2: #F2E8D5;
+  --ink: #1E2229;
+  --ink-soft: #2B313B;
+  --muted: #5C5549;
+  --rule: #DDD0B8;
+  --accent: #826E00;
+  --accent2: #E4C01E;
+  --crimson: #A93226;
+  --header-height: 60px;
+  --total-offset: 60px;
 
   /* Cuisine tag colors */
-  --tag-jp: #D32F2F;
-  --tag-fr: #1565C0;
-  --tag-it: #2E7D32;
-  --tag-cn: #FF8F00;
-  --tag-other: #6A1B9A;
-  --tag-molecular: #00838F;
+  --tag-jp: #9E2A2B;
+  --tag-fr: #1B4965;
+  --tag-it: #275D38;
+  --tag-cn: #8E7300;
+  --tag-other: #5A2D6E;
+  --tag-molecular: #0E606B;
 
   /* Battle Section Colors */
-  --battle-creative: #F39C12;
-  --battle-authority: #6A1B9A;
-  --battle-gold: #FFD700;
+  --battle-creative: #CFAF1B;
+  --battle-authority: #5A2D6E;
+  --battle-gold: #E4C01E;
 
   /* Typography */
-  --font-heading: 'Lora', 'Georgia', serif;
-  --font-body: 'Work Sans', 'Helvetica Neue', sans-serif;
-  --font-mono: 'Courier New', monospace;
+  --font-heading: 'Noto Serif SC', 'Lora', 'Songti SC', 'Georgia', serif;
+  --font-body: 'Noto Sans SC', 'Work Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Courier New', 'Noto Sans SC', 'PingFang SC', monospace;
 
   /* Spacing */
-  --max-width: 1080px;
-  --content-width: 860px;
+  --max-width: 1280px;
+  --content-width: 820px;
   --section-gap: 3rem;
-  --card-radius: 8px;
+  --card-radius: 10px;
 }
 
 /* --- Reset & Base --- */
@@ -50,6 +53,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--total-offset, 60px) + 1rem);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -59,9 +63,8 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background-color: var(--bg);
-  /* 添加轻微的纸质纹理 SVG 背景 */
-  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-  line-height: 1.7;
+  background-image: radial-gradient(circle at 100% 0%, rgba(230, 180, 34, 0.08), transparent 34rem);
+  line-height: 1.75;
   min-height: 100vh;
 }
 
@@ -77,8 +80,13 @@ a {
   transition: color 0.2s;
 }
 a:hover {
-  color: var(--accent2);
+  color: var(--crimson);
   text-decoration: underline;
+}
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* --- Utility --- */
@@ -101,58 +109,73 @@ a:hover {
 
 /* --- Site Header / Navigation --- */
 .site-header {
-  background: var(--ink);
-  color: #fff;
+  background: #1E2229;
+  color: #FAF5EB;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-bottom: 2px solid var(--accent2);
+  box-shadow: 0 4px 16px rgba(20, 22, 28, 0.22);
 }
 
 .site-header .container {
+  max-width: var(--max-width);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  gap: 1rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
 }
 
 .site-logo {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  color: #fff;
+  color: #FAF5EB;
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .site-logo:hover {
   color: var(--accent2);
   text-decoration: none;
 }
 .site-logo .logo-icon {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 .site-nav {
   display: flex;
-  gap: 0.25rem;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.site-nav::-webkit-scrollbar { display: none; }
 
 .site-nav a {
-  color: rgba(255,255,255,0.8);
+  color: rgba(250, 245, 235, 0.86);
   font-size: 0.8rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: 4px;
-  transition: all 0.2s;
+  font-weight: 500;
+  padding: 0.34rem 0.68rem;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
   white-space: nowrap;
 }
-.site-nav a:hover,
+.site-nav a:hover {
+  color: #FAF5EB;
+  background: rgba(230, 180, 34, 0.2);
+  text-decoration: none;
+}
 .site-nav a.active {
-  color: #fff;
-  background: var(--accent);
+  color: #1A1D24;
+  background: var(--accent2);
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -166,79 +189,103 @@ a:hover {
   padding: 0.25rem;
 }
 
-/* --- Hero Section --- */
+/* --- Hero Section (远月黑板菜单封面) --- */
 .hero {
-  background: linear-gradient(-45deg, #C0392B, #E74C3C, #F39C12, #C0392B);
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
-  color: #fff;
-  padding: 4rem 0;
+  background: radial-gradient(circle at 20% 0%, #2C3340 0%, #1E2229 58%, #171A20 100%);
+  color: #FAF5EB;
+  padding: clamp(2.8rem, 5.5vw, 4.4rem) 0 clamp(2.4rem, 4.5vw, 3.6rem);
   text-align: center;
+  border-bottom: 4px solid var(--accent2);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 14px clamp(14px, 4vw, 48px);
+  border: 1px solid rgba(230, 180, 34, 0.28);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.hero .container {
+  position: relative;
+  z-index: 1;
+  animation: menuEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero h1 {
   font-family: var(--font-heading);
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 900;
+  color: #FFFBF2;
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
 }
 
 .hero .subtitle {
-  font-size: 1.1rem;
-  opacity: 0.9;
-  max-width: 600px;
-  margin: 0 auto 1.5rem;
-  line-height: 1.6;
+  font-size: 1.04rem;
+  color: #E2D9C8;
+  max-width: 640px;
+  margin: 0 auto 1.85rem;
+  line-height: 1.72;
+  text-wrap: pretty;
 }
 .hero .stats {
-  display: flex;
+  display: inline-flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
 }
 .hero .stat {
   text-align: center;
+  background: rgba(255, 251, 242, 0.06);
+  border: 1px solid rgba(230, 180, 34, 0.42);
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem;
+  min-width: 118px;
 }
 .hero .stat-number {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--accent2);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 .hero .stat-label {
-  font-size: 0.85rem;
-  opacity: 0.8;
+  font-size: 0.78rem;
+  color: #DED5C3;
+  letter-spacing: 0.06em;
 }
 
 /* --- Section Headings --- */
 .section-title {
   font-family: var(--font-heading);
-  font-size: 1.8rem;
+  font-size: 1.72rem;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 3px solid var(--accent);
+  margin: 2.2rem 0 1.35rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--rule);
   position: relative;
 }
-/* 升级版装饰元素：渐变色条 + 偏移感 */
 .section-title::after {
   content: '';
   position: absolute;
-  bottom: -3px;
+  bottom: -2px;
   left: 0;
-  width: 80px;
+  width: 88px;
   height: 3px;
-  background: linear-gradient(to right, var(--accent2), var(--accent));
-  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent2), var(--crimson));
+  border-radius: 999px;
 }
 .section-title .title-en {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 400;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--muted);
   font-family: var(--font-body);
+  letter-spacing: 0.04em;
   margin-top: 0.25rem;
 }
 
@@ -246,30 +293,36 @@ a:hover {
 .arc-overview {
   background: var(--bg2);
   border-radius: var(--card-radius);
-  padding: 2rem;
-  margin-bottom: var(--section-gap);
-  border-left: 4px solid var(--accent);
+  padding: 1.65rem 1.9rem;
+  margin: 1.8rem 0 var(--section-gap);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--accent2);
 }
 .arc-overview h2 {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: var(--accent);
+  font-size: 1.4rem;
+  margin-bottom: 0.85rem;
+  color: var(--ink);
 }
 .arc-overview p {
   margin-bottom: 0.75rem;
   line-height: 1.8;
+  max-width: 66ch;
 }
 .arc-meta {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.65rem 1rem;
   flex-wrap: wrap;
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
 }
 .arc-meta-item {
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  background: #FFFDF8;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
 }
 .arc-meta-item strong {
   color: var(--accent);
@@ -278,45 +331,49 @@ a:hover {
 /* --- Arc Navigation Cards (Index Page) --- */
 .arc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin: 2rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.35rem;
+  margin: 1.75rem 0;
 }
 
 .arc-card {
-  background: #fff;
+  background: #FFFDF8;
+  border: 1px solid var(--rule);
   border-radius: var(--card-radius);
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(30, 34, 41, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   text-decoration: none;
   color: var(--ink);
   display: block;
 }
 .arc-card:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  transform: translateY(-4px);
+  border-color: var(--accent2);
+  box-shadow: 0 12px 26px rgba(30, 34, 41, 0.12);
   text-decoration: none;
   color: var(--ink);
 }
 
 .arc-card-banner {
-  height: 120px;
+  height: 108px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 2.5rem;
+  font-size: 2.35rem;
   font-weight: 700;
-  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.06em;
+  color: rgba(255, 251, 242, 0.42);
+  border-bottom: 3px solid var(--accent2);
 }
-.arc-card:nth-child(1) .arc-card-banner { background: linear-gradient(135deg, #C0392B, #E74C3C); }
-.arc-card:nth-child(2) .arc-card-banner { background: linear-gradient(135deg, #1565C0, #42A5F5); }
-.arc-card:nth-child(3) .arc-card-banner { background: linear-gradient(135deg, #F39C12, #F1C40F); }
-.arc-card:nth-child(4) .arc-card-banner { background: linear-gradient(135deg, #D32F2F, #FF5722); }
-.arc-card:nth-child(5) .arc-card-banner { background: linear-gradient(135deg, #2E7D32, #66BB6A); }
-.arc-card:nth-child(6) .arc-card-banner { background: linear-gradient(135deg, #6A1B9A, #AB47BC); }
-.arc-card:nth-child(7) .arc-card-banner { background: linear-gradient(135deg, #00838F, #26C6DA); }
+.arc-card:nth-child(1) .arc-card-banner { background: linear-gradient(135deg, #7B1E20, #A93226); }
+.arc-card:nth-child(2) .arc-card-banner { background: linear-gradient(135deg, #163A52, #245B7A); }
+.arc-card:nth-child(3) .arc-card-banner { background: linear-gradient(135deg, #6E5209, #9B740E); }
+.arc-card:nth-child(4) .arc-card-banner { background: linear-gradient(135deg, #6A2218, #9C3A23); }
+.arc-card:nth-child(5) .arc-card-banner { background: linear-gradient(135deg, #1E4B2E, #2E6F44); }
+.arc-card:nth-child(6) .arc-card-banner { background: linear-gradient(135deg, #432257, #683882); }
+.arc-card:nth-child(7) .arc-card-banner { background: linear-gradient(135deg, #114B54, #1C727E); }
 .arc-card:nth-child(8) .arc-card-banner { background: linear-gradient(135deg, #37474F, #78909C); }
 .arc-card:nth-child(9) .arc-card-banner { background: linear-gradient(135deg, #1A237E, #3F51B5); }
 .arc-card:nth-child(10) .arc-card-banner { background: linear-gradient(135deg, #4E342E, #8D6E63); }
@@ -344,10 +401,10 @@ a:hover {
 /* --- Cuisine / Technique Tags --- */
 .tag {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.2rem 0.6rem;
-  border-radius: 3px;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
   color: #fff;
   white-space: nowrap;
 }
@@ -401,13 +458,14 @@ a:hover {
 }
 .filter-btn {
   font-size: 0.8rem;
-  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+  padding: 0.36rem 0.86rem;
   border: 1px solid var(--rule);
-  border-radius: 20px;
-  background: #fff;
+  border-radius: 999px;
+  background: #FFFDF8;
   color: var(--ink);
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   font-family: var(--font-body);
 }
 .filter-btn:hover {
@@ -415,9 +473,9 @@ a:hover {
   color: var(--accent);
 }
 .filter-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--accent2);
 }
 
 /* --- Dish Card --- */
@@ -888,86 +946,84 @@ a:hover {
 /* --- Side TOC (Arc Pages) --- */
 .side-toc {
   position: fixed;
-  top: var(--header-height);
-  right: 1rem;
-  width: 200px;
-  max-height: calc(100vh - var(--header-height) - 2rem);
+  top: calc(var(--header-height, 60px) + 1rem);
+  right: 1.25rem;
+  width: 224px;
+  max-height: calc(100vh - var(--header-height, 60px) - 7.5rem);
   overflow-y: auto;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 253, 248, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent2);
   border-radius: var(--card-radius);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(30, 34, 41, 0.08);
+  padding: 0.9rem 1rem;
   font-size: 0.78rem;
   z-index: 60;
-  transition: all 0.3s ease;
+  transition: transform 0.28s ease;
 }
 .side-toc h4 {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 .side-toc ul {
   list-style: none;
   margin: 0;
 }
 .side-toc li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 .side-toc a {
   color: var(--muted);
   display: block;
-  padding: 0.2rem 0;
-  transition: color 0.2s;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  transition: color 0.18s, background-color 0.18s;
   line-height: 1.4;
 }
 .side-toc a:hover,
 .side-toc a.active {
-  color: var(--accent);
+  color: var(--ink);
+  background: var(--bg2);
+  font-weight: 600;
   text-decoration: none;
 }
 
-/* --- Scroll Reveal Animations --- */
+/* --- Scroll Reveal Animations (默认可见，避免无障碍透明度陷阱) --- */
 .reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
+  transform: translateY(10px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal-visible {
-  opacity: 1;
   transform: translateY(0);
 }
 
-/* 优化锚点跳转位置，预留 (顶栏 + 筛选栏) 高度 + 2rem 呼吸间距 */
-.dish-card, 
-.battle-section, 
-.arc-overview, 
-.section-title {
-  scroll-margin-top: calc(var(--total-offset) + 2rem);
-}
+/* 锚点与焦点滚动偏移统一由 html { scroll-padding-top } 控制，避免与 scroll-margin-top 叠加偏下 */
 
 .back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 40px;
-  height: 40px;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  font-size: 1.2rem;
+  bottom: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  color: var(--accent2);
+  border: 1.5px solid var(--accent2);
+  border-radius: 999px;
+  font-size: 1.1rem;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 6px 18px rgba(20, 22, 28, 0.24);
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s;
+  pointer-events: none;
+  transition: opacity 0.22s ease, background-color 0.22s ease, color 0.22s ease, visibility 0.22s ease;
   z-index: 90;
   display: flex;
   align-items: center;
@@ -976,16 +1032,25 @@ a:hover {
 .back-to-top.visible {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 .back-to-top:hover {
   background: var(--accent2);
-  transform: translateY(-2px);
+  color: var(--ink);
 }
 
-@keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes menuEnter {
+  from { opacity: 0.01; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* --- Footer --- */
@@ -1076,26 +1141,26 @@ a:hover {
 /* --- Mobile TOC Trigger --- */
 .toc-trigger {
   position: fixed;
-  bottom: 2rem;
-  left: 2rem;
-  width: 48px;
-  height: 48px;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  font-size: 1.5rem;
+  bottom: 16px;
+  left: 16px;
+  width: 46px;
+  height: 46px;
+  background: var(--ink);
+  color: var(--accent2);
+  border: 1.5px solid var(--accent2);
+  border-radius: 999px;
+  font-size: 1.25rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  box-shadow: 0 6px 18px rgba(20, 22, 28, 0.28);
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.2s, color 0.2s;
 }
 .toc-trigger:hover {
   background: var(--accent2);
-  transform: scale(1.1);
+  color: var(--ink);
 }
 
 /* Mobile TOC State */
@@ -1106,10 +1171,10 @@ a:hover {
   max-width: 300px;
   height: 100vh;
   max-height: 100vh;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 253, 248, 0.98);
   border-radius: 0;
   border: none;
-  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  box-shadow: -5px 0 18px rgba(0,0,0,0.14);
   z-index: 110;
   padding: 2rem 1.5rem;
   transform: translateX(0);
@@ -1119,26 +1184,26 @@ a:hover {
   transform: translateX(100%);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1340px) {
   .side-toc {
     position: fixed;
     top: 0;
     right: 0;
-    width: 300px;
+    width: 280px;
     height: 100vh;
     max-height: 100vh;
     z-index: 110;
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.28s ease;
     border-radius: 0;
-    background: #fff;
+    background: #FFFDF8;
   }
   .side-toc.mobile-open {
     transform: translateX(0);
   }
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 1341px) {
   .toc-trigger {
     display: none;
   }

@@ -3,6 +3,12 @@
  * 这不是一套要照抄的皮肤，而是一份「工程契约」：
  * 变量名和结构可以留，色值、字体、组件长相必须按 references/visual-theme-factory.md
  * 的六行视觉设定整套换掉。复用工程方法，不复用视觉皮肤。
+ *
+ * 字体/样式 CDN 单点约定（方案 B）：
+ *   如需加载外部字体，只在本文件最顶部用单条 @import 引入（带 &display=swap），
+ *   来源统一使用 fonts.googleapis.com；不要在各个 HTML 页面里重复写 <link> 或 preconnect。
+ *   示例（按需取消注释并替换字族）：
+ *   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
  */
 
 :root {
@@ -71,11 +77,14 @@ body {
 .site-head { padding: calc(var(--step) * 3) calc(var(--step) * 3) var(--step); }
 
 /* 常驻顶栏会盖住「锚点跳转的目标」和「Tab / Shift+Tab 的焦点落点」——浏览器把它们
- * 对齐到视口上沿，而不是顶栏下沿。偏移一律从 --topbar-h 走（02 §7.6b）：
- * scroll-padding 管滚动容器（锚点跳转与焦点滚动都吃它，写在祖先上的 scroll-margin 管不到
- * 焦点滚动），scroll-margin 只给需要额外呼吸位的目标加一点。 */
+ * 对齐到视口上沿，而不是顶栏下沿。偏移一律从 --topbar-h 单点走（02 §7.6b）：
+ * - html { scroll-padding-top } 同时管住锚点跳转与焦点滚动（写在祖先上的 scroll-margin 管不到焦点滚动）；
+ * - 按 CSS Scroll Snap 规范，scroll-padding-top 与目标 scroll-margin-top 是「相加」而非取 max()，
+ *   禁止在目标（如 main [id]）上再重复加 --topbar-h，否则落点会双倍偏下；
+ * - 顶栏吸顶时把 --topbar-h 设为「实测吸顶总高 + 呼吸余量」（如 calc(64px + 12px)），
+ *   有多层吸顶条（如顶栏 + 筛选栏、窄屏顶栏 + 目录停靠条）时填累加总高；
+ *   若只给个别目标多留一点点余量，scroll-margin-top 只写增量（如 var(--step)）。 */
 html { scroll-padding-top: var(--topbar-h, 0px); }
-main [id] { scroll-margin-top: calc(var(--topbar-h, 0px) + var(--step)); }
 .site-kicker { margin: 0; font-size: .8rem; letter-spacing: .18em; color: var(--ink-soft); text-transform: uppercase; }
 .site-title { margin: 0; font-size: 1.5rem; font-weight: 700; }
 

@@ -15,11 +15,7 @@
 <meta name="twitter:title" content="人物图鉴 — 来自新世界知识点手册">
 <meta name="twitter:description" content="《来自新世界》人物图鉴：主要人物与化鼠阵营角色设定解析，附力导向人物关系图。">
 <meta name="twitter:image" content="og-cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared/style.css">
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -268,6 +264,7 @@
 
 <script src="_shared/script.js"></script>
 <script>
+  (window.__ssyChartQueue = window.__ssyChartQueue || []).push(function (echarts) {
   var chart = echarts.init(document.getElementById('graph-chart'));
   var nodes = [
     { name: '渡边早季', symbolSize: 52, category: 0 },
@@ -338,6 +335,8 @@
     }]
   });
   window.addEventListener('resize', function () { chart.resize(); });
+  });
+  if (window.__ssyRunCharts) window.__ssyRunCharts();
 </script>
 </body>
 </html>

@@ -47,7 +47,7 @@
 
 /* —————— 重置与基底 —————— */
 *,*::before,*::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 2.8rem) + .85rem); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -67,6 +67,12 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--crimson); text-decoration: none; border-bottom: 1px solid rgba(125,16,36,.35); transition: color .15s, border-color .15s; }
 a:hover { color: var(--crimson-deep); border-color: var(--gold); }
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+pre, code { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Noto Serif SC', 'Songti SC', monospace; max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
 ::selection { background: rgba(125,16,36,.18); }
 
 /* =====================================================================
@@ -250,8 +256,8 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
 .t-phil  { background: var(--c-phil); }
 .t-tech  { background: var(--c-tech); }
 
-/* 通用表格（人物/术语/参考） */
-.tbl { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .9rem; background: var(--parchment); }
+/* 通用表格（人物/术语/参考，窄屏允许横向滚动避免整页溢出） */
+.tbl { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-collapse: collapse; margin: 1.2rem 0; font-size: .9rem; background: var(--parchment); }
 .tbl caption { caption-side: top; text-align: left; font-size: .78rem; color: var(--ink-faint); margin-bottom: .4rem; letter-spacing: .12em; text-transform: uppercase; }
 .tbl th, .tbl td { padding: .6rem .7rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; line-height: 1.6; }
 .tbl thead th { background: var(--parchment-3); color: var(--ink); font-family: var(--font-heading); letter-spacing: .04em; }
@@ -259,11 +265,11 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
 .tbl b { color: var(--crimson-deep); }
 
 /* 可视化容器 */
-.viz { margin: 1.6rem 0; border: 1px solid var(--rule); background: var(--parchment); padding: 1rem 1rem .6rem; box-shadow: var(--shadow); }
+.viz { margin: 1.6rem 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--rule); background: var(--parchment); padding: 1rem 1rem .6rem; box-shadow: var(--shadow); }
 .viz__cap { font-size: .78rem; color: var(--ink-faint); margin: .6rem 0 0; letter-spacing: .04em; }
 .viz__cap b { color: var(--ink-soft); }
 .viz .chart { width: 100%; height: 22rem; }
-.viz .mermaid { background: var(--parchment); }
+.viz .mermaid { background: var(--parchment); max-width: 100%; overflow-x: auto; font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Noto Serif SC', 'Songti SC', monospace; }
 /* CDN 不可用时（如沙箱预览）隐藏空图表占位，避免大面积空白；库加载后正常显示 */
 .viz .chart:empty { display: none; }
 .viz .chart:empty ~ .viz__cap::before { content: "〔图表需联网加载 ECharts／Mermaid 后渲染，离线时此处为空〕"; display: block; color: var(--ink-faint); font-style: italic; margin-bottom: .4rem; }
@@ -276,8 +282,7 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
 .folio-nav .nav-title { font-family: var(--font-heading); font-size: 1rem; color: var(--ink); display: block; margin-top: .2rem; }
 .folio-nav .next { text-align: right; }
 
-/* —— 页内锚点偏移：避免 sticky 顶栏遮住目标标题 —— */
-.spread, h2.fol-head, h3.fol-head { scroll-margin-top: 4.5rem; }
+/* —— 页内锚点与焦点偏移统一由 html.scroll-padding-top 控制，避免双重叠加 —— */
 
 /* —— 共享导航挂载点：与上方「本卷脉络」用细分隔线区隔 —— */
 .rail__nav { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--rule); }
@@ -285,8 +290,8 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
 .rail .rail__list a[href^="#"] .num { color: var(--crimson); }
 
 /* 返回顶部（作品内） */
-.to-top { position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 50; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--crimson); color: var(--gold-light); border: 1px solid var(--gold); font-size: 1.1rem; cursor: pointer; opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); }
-.to-top.show { opacity: .92; transform: translateY(0); }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 42px; height: 42px; border-radius: 50%; background: var(--crimson); color: var(--gold-light); border: 1px solid var(--gold); font-size: 1.1rem; cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px); transition: opacity .2s, transform .2s, visibility .2s; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); }
+.to-top.show { opacity: .94; visibility: visible; pointer-events: auto; transform: translateY(0); }
 .to-top:hover { background: var(--crimson-bright); }
 
 /* 页脚 */
@@ -365,7 +370,9 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
    ===================================================================== */
 .rail-toggle { display: none; }
 @media (max-width: 62rem) {
-  .layout { grid-template-columns: 1fr; }
+  html { scroll-padding-top: calc(var(--header-h, 2.8rem) + 3.2rem); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .folio { min-width: 0; max-width: 100%; }
   /* 目录栏停靠区：粘在顶栏正下方，目录入口不再随页面滚走。
      rail-toggle 与 rail 被 JS 包裹进 .rail-dock，整块粘在顶栏下。 */
   .rail-dock {
@@ -402,5 +409,4 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
   .folio { max-width: 100%; }
   body { background: #fff; font-size: 11pt; }
   .ledger__grid { grid-template-columns: 1fr 1fr 1fr; }
-}
 }

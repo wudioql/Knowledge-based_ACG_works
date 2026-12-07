@@ -14,37 +14,41 @@
      surface 用明亮的「大气青」浅底（护眼、不暗不灰不黄），
      limb 渐变作为标志元素用于 hero 辉光带与飞行日志时间线主轴。
      三栏对照色 = limb 三色：琥珀(地平线)/青(大气)/靛蓝(深空)。 */
-  --pl-void: #bcdbe4;          /* 最深纸面（rail / hero 渐变用） */
-  --pl-deep: #d2e8ef;          /* 主背景：明亮大气青浅底 */
-  --pl-panel: #e8f4f7;         /* 面板：近白大气青卡片 */
-  --pl-panel-2: #ddf0f4;       /* 抬升面板 */
-  --pl-grid: rgba(18, 70, 102, 0.11);   /* 工程网格线（深青墨） */
-  --pl-line: rgba(18, 70, 102, 0.20);   /* 描边 */
+  --pl-void: #c4dfea;          /* 最深纸面（rail / hero 渐变用） */
+  --pl-deep: #dcecf3;          /* 主背景：柔和轨道蓝图浅底 */
+  --pl-panel: #f1f8fb;         /* 面板：洁净蓝白遥测卡 */
+  --pl-panel-2: #e5f2f7;       /* 抬升面板 */
+  --pl-grid: rgba(26, 95, 168, 0.068);   /* 柔和工程网格线（降低阅读干扰） */
+  --pl-line: rgba(26, 95, 168, 0.19);    /* 描边 */
 
-  --pl-text: #14203a;          /* 正文：深空靛墨 */
-  --pl-muted: #41526e;
-  --pl-dim: #6f819b;
+  --pl-text: #14223b;          /* 正文：深空靛墨 */
+  --pl-muted: #3d516d;
+  --pl-dim: #627591;
 
-  --pl-amber: #c2620a;         /* 地平线辉光 / 动画线 */
-  --pl-amber-soft: rgba(194, 98, 10, 0.13);
-  --pl-cyan: #0c84a0;          /* 大气青 / 漫画线 */
-  --pl-cyan-soft: rgba(12, 132, 160, 0.11);
-  --pl-green: #34469c;         /* 深空靛蓝 / 科学线（limb 三色之一） */
-  --pl-green-soft: rgba(52, 70, 156, 0.11);
-  --pl-red: #bb3a2a;           /* 警报 / 改编差异 */
+  --pl-accent: #1a5fa8;        /* 主强调：轨道钴蓝 (hue 211° / 蓝) */
+  --pl-primary: #1a5fa8;
+  --pl-cobalt: #1a5fa8;
+  --pl-cobalt-deep: #13467d;
+  --pl-cyan: #1a5fa8;          /* 轨道钴蓝 / 漫画线与主链接 5.9:1 */
+  --pl-cyan-soft: rgba(26, 95, 168, 0.11);
+  --pl-green: #26489a;         /* 深空靛蓝 / 科学线 */
+  --pl-green-soft: rgba(38, 72, 154, 0.11);
+  --pl-amber: #a1621d;         /* 温润地平线铜琥珀 / 动画线对照 */
+  --pl-amber-soft: rgba(161, 98, 29, 0.11);
+  --pl-red: #b23a2c;           /* 警报 / 改编差异 */
 
-  /* —— 左 rail：深空暗区（与右侧明亮大气形成对比，但不至于死黑）—— */
-  --pl-rail-bg: linear-gradient(180deg, #283a66 0%, #2f437a 55%, #344a86 100%);
+  /* —— 左 rail：深空暗区（与右侧明亮蓝图形成对比）—— */
+  --pl-rail-bg: linear-gradient(180deg, #1d325c 0%, #243e72 55%, #294885 100%);
   --pl-rail-text: #f1f5fd;
   --pl-rail-muted: #cdd8ef;
   --pl-rail-dim: #a3b3d8;
   --pl-rail-line: rgba(180, 204, 240, 0.24);
 
-  /* limb 标志渐变：深空 → 大气 → 地平线 */
-  --pl-limb: linear-gradient(90deg, #1a2a6b 0%, #14618f 36%, #1aa0bc 60%, #e08a2c 100%);
-  --pl-limb-v: linear-gradient(180deg, #1a2a6b 0%, #1aa0bc 50%, #e08a2c 100%);
+  /* limb 标志渐变：深空靛 → 轨道钴蓝 → 大气青 → 极细地平线琥珀 */
+  --pl-limb: linear-gradient(90deg, #162b5c 0%, #1a5fa8 42%, #2486c2 74%, #c47a2b 100%);
+  --pl-limb-v: linear-gradient(180deg, #162b5c 0%, #1a5fa8 55%, #2486c2 82%, #c47a2b 100%);
 
-  --pl-title-color: var(--pl-amber);
+  --pl-title-color: var(--pl-cobalt-deep);
   --pl-title-weight: 900;
 
   --pl-display: 'Orbitron', 'Noto Sans SC', sans-serif;
@@ -52,24 +56,27 @@
 
   --pl-rail: 248px;
   --pl-radius: 12px;
-  --pl-shadow: 0 1px 2px rgba(18, 50, 90, 0.08), 0 6px 18px rgba(18, 50, 90, 0.11);
-  --pl-shadow-sm: 0 1px 2px rgba(18, 50, 90, 0.07), 0 3px 8px rgba(18, 50, 90, 0.09);
+  --pl-shadow: 0 1px 2px rgba(18, 50, 90, 0.06), 0 6px 18px rgba(18, 50, 90, 0.09);
+  --pl-shadow-sm: 0 1px 2px rgba(18, 50, 90, 0.05), 0 3px 8px rgba(18, 50, 90, 0.07);
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.25rem; }
+@media (max-width: 1023px) {
+  html { scroll-padding-top: 5rem; }
+}
 
 body {
   margin: 0;
-  /* —— 优化：大小复合网格背景 —— */
+  /* —— 柔和大小复合蓝图网格 —— */
   background:
     linear-gradient(var(--pl-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px),
-    linear-gradient(rgba(18, 70, 102, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 70, 102, 0.05) 1px, transparent 1px),
-    radial-gradient(1100px 700px at 88% -8%, rgba(12, 132, 160, 0.10), transparent 60%),
-    radial-gradient(900px 600px at -5% 8%, rgba(194, 98, 10, 0.06), transparent 55%),
+    linear-gradient(rgba(26, 95, 168, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 95, 168, 0.028) 1px, transparent 1px),
+    radial-gradient(1100px 700px at 88% -8%, rgba(26, 95, 168, 0.09), transparent 60%),
+    radial-gradient(900px 600px at -5% 8%, rgba(36, 134, 194, 0.06), transparent 55%),
     var(--pl-deep);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px, auto, auto, auto;
   color: var(--pl-text);
@@ -81,6 +88,14 @@ body {
 
 a { color: var(--pl-cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--pl-cobalt);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+pre, code, .mermaid {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', monospace;
+}
 
 ::selection { background: rgba(12, 132, 160, 0.24); color: #14203a; }
 
@@ -390,18 +405,9 @@ a:hover { text-decoration: underline; }
 .pl-log.is-visible::before {
   transform: scaleY(1);
 }
-.pl-episode { 
-  position: relative; 
-  margin-bottom: 2.6rem; 
-  /* —— 优化：只有在移动端/平板（有吸顶栏）时才需要跳转偏移 —— */
-  scroll-margin-top: 80px; 
-}
-
-/* 宽屏 PC 模式：移除跳转偏移，因为顶栏已隐藏 */
-@media (min-width: 1024px) {
-  .pl-episode {
-    scroll-margin-top: 0;
-  }
+.pl-episode {
+  position: relative;
+  margin-bottom: 2.6rem;
 }
 .pl-episode::before {
   content: "";

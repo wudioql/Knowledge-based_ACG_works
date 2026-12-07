@@ -7,6 +7,94 @@
 (function () {
   'use strict';
 
+  /* —— CDN 单点按需加载（方案 B：主源 jsdelivr + 同构镜像 fastly 兜底） —— */
+  var CDN_LIBS = {
+    echarts: [
+      'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
+      'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js'
+    ],
+    mermaid: [
+      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
+    ]
+  };
+  var libPromises = Object.create(null);
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('cdn-timeout')); }, ms || 4500);
+      })
+    ]);
+  }
+
+  function loadScript(key, urls, globalName, ms) {
+    if (globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function () {
+            if (!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + '-missing-global'));
+          };
+          s.onerror = function () { reject(new Error(key + '-load-error')); };
+          document.head.appendChild(s);
+        }), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function loadEsm(key, urls, ms) {
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(import(url), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function fallbackMermaid(node) {
+    if (!node || node.dataset.fallbackShown) return;
+    node.dataset.fallbackShown = '1';
+    node.hidden = true;
+    var viz = node.closest ? node.closest('.viz') : node.parentNode;
+    if (viz && !viz.querySelector('.viz__offline-note')) {
+      var note = document.createElement('p');
+      note.className = 'viz__offline-note';
+      note.style.cssText = 'margin:0 0 .4rem;font-size:.82rem;color:var(--ink-faint);font-style:italic;';
+      note.textContent = '〔流程图需联网加载 Mermaid 后渲染，离线时请阅下方图注说明〕';
+      viz.insertBefore(note, node);
+    }
+  }
+
+  function initMermaid() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    if (!nodes.length) return;
+    var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    var fontSize = page === 'index.html' ? '15px' : '14px';
+    loadEsm('mermaid', CDN_LIBS.mermaid, 4500)
+      .then(function (mod) {
+        var mermaid = mod.default || mod;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'neutral',
+          flowchart: { useMaxWidth: false },
+          themeVariables: { fontFamily: 'Noto Serif SC, serif', fontSize: fontSize }
+        });
+        return mermaid.run({ nodes: nodes });
+      })
+      .catch(function () {
+        nodes.forEach(fallbackMermaid);
+      });
+  }
+
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
     else document.addEventListener('DOMContentLoaded', fn);
@@ -294,6 +382,26 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
   }
 
+  /* —— ECharts 按需动态加载与队列调度 —— */
+  function flushEChartsQueue() {
+    var q = window.__maoyuuChartQueue;
+    if (!Array.isArray(q) || !q.length) return;
+    var tasks = q.splice(0, q.length);
+    loadScript('echarts', CDN_LIBS.echarts, 'echarts', 4500)
+      .then(function (echarts) {
+        tasks.forEach(function (fn) {
+          if (typeof fn === 'function') {
+            try { fn(echarts); } catch (e) {}
+          }
+        });
+        requestAnimationFrame(function () { requestAnimationFrame(resizeAllCharts); });
+      })
+      .catch(function () {
+        // ECharts 未就绪时保持 .chart:empty，由 style.css 自动隐藏并展示图注离线提示
+      });
+  }
+  window.__maoyuuRunCharts = function () { ready(flushEChartsQueue); };
+
   ready(function () {
     initRailDock();      // 先包裹出停靠区（改 DOM 结构），再注入共享导航与绑定交互
     initHeaderVar();
@@ -305,6 +413,8 @@
     initVellumLift();
     initLedgerCompare();
     initDomainSieve();
-    initChartAutoSize();  // 最后绑定图表自适应（此时各页内联脚本已完成图表初始化）
+    initMermaid();
+    flushEChartsQueue();
+    initChartAutoSize();
   });
 })();

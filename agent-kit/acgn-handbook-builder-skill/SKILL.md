@@ -98,7 +98,7 @@ Phase 6  交付：手册 + 三态结果表 + handbooks.json 条目建议 + 残�
 1. **只做手册本体。** 不改目标仓库的首页、CI、全局脚本、其他手册，也不直接改 `_data/handbooks.json`——只在交付时给出条目建议。
 2. **正文保持纯净。** 手册页面里不出现施工计划、TODO、验证日志、Agent 过程描述、项目接入说明。
 3. **目录自足 + 相对路径。** 手册离线打开时基本内容可读。
-4. **CDN 锁小版本。** 允许 ECharts / Mermaid / 字体等 CDN，但必须锁到 `@5.6.0` 这种具体版本，并提供文字降级。
+4. **CDN 锁小版本 + 单源单点按需加载（方案 B）。** 允许 ECharts / Mermaid / 字体等 CDN，必须锁到 `@6.1.0` 这种三位具体小版本并提供文字降级；字体统一 `fonts.googleapis.com` 且**只**在 `_shared/style.css` 顶部 `@import`；JS 库主源统一 `cdn.jsdelivr.net`（可选同构镜像 `fastly.jsdelivr.net` 同版本兜底，禁用 `staticfile.org`/`unpkg.com`，Mermaid 统一 ESM `mermaid.esm.min.mjs`）且**只**在 `_shared/script.js` 顶部集中声明、按需动态加载，禁止分散贴在各 HTML 页面。
 5. **不复制既有手册的外观。** 工程方法可以复用，配色、字体、卡片、首页构图、装饰组件不许照搬。
 6. **未运行的检查不许写成 PASS。** 依赖缺失先装；装不上记 SKIP 并写进「已知限制」。
 7. **右下角不是自由区。** 部署时 CI 会向除 `index.html` 外的每个页面注入 `#home-button`
@@ -272,7 +272,7 @@ python3 scripts/check_visual_identity.py <workspace>/<folder> --corpus <站点�
 - **宽图**：保留真实尺度 + 外层容器横向滚动 + 容器 `tabindex="0"`。判断图表成功与否看**文字是否可读**，不是看它是否勉强塞进容器。
 - **Grid**：所有响应式轨道写 `minmax(0, 1fr)`。裸 `1fr` 带隐式 `min-width:auto`，宽内容会撑出页面级横向滚动条——而且这个 bug 会被「压缩型」图表方案掩盖，改成保留真实尺度后才突然暴露。
 - **隐藏**：`opacity:0` 和 `max-height:0` **不会**把元素移出 Tab 顺序，键盘用户会在屏幕外盲扫。用 `hidden` / `inert` / `visibility:hidden`；设 `inert` 前若焦点在子树内，必须先移交焦点，否则焦点被静默丢给 `<body>`。
-- **常驻顶栏（`sticky`/`fixed`）会盖住跳转与回跳的落点**：`check_structure.py` 扫有没有为它留偏移、`browser_audit.mjs` 量实际压住多少像素（都记 WARN）。修法是一个变量管住 `html { scroll-padding-top }` 与目标的 `scroll-margin-top`——只写后者修不好 Shift+Tab 回跳。判据见 `02` §7.6b，写法见 `references/frontend-engineering.md` §3.7。
+- **常驻顶栏（`sticky`/`fixed`）下的跳转与回跳落点**：`check_structure.py` 扫偏移有无写及是否双重叠加、`browser_audit.mjs` 量实际被压住或过度偏下（`>48px`）的像素（均记 WARN，支持 `--shot-jumps <dir>` 留存跳转截图）。修法是**只由 `html { scroll-padding-top }` 单点承接**（禁止在目标 `scroll-margin-top` 上重复加顶栏高，两者是相加关系会导致双倍偏下；只写后者也修不好 Shift+Tab 回跳；多层吸顶条按总高计），并且**必须宽/窄屏实际点击目录跳转 + 截图视觉确认落点**，不可凭代码纯猜。判据见 `02` §7.6b，写法见 `references/frontend-engineering.md` §3.7。
 
 **先读**：`references/visual-theme-factory.md`（隐喻库、色彩、标志组件、反同质化自检、CSS 契约）与 `references/frontend-engineering.md`（页面骨架契约、共享脚本契约、键盘可达性、ARIA、脚本顺序、宽图、降级、溢出）。
 
@@ -288,12 +288,12 @@ bash scripts/verify_all.sh <workspace>/<folder> <workspace>/<folder>-build/audit
 
 | 层 | 脚本 | 查什么 |
 |---|---|---|
-| 结构 | `check_structure.py` | 页面数、单元数、编号与 id 唯一性（跨页）、标题不跳级、单 main、skip link、nav label、`<html lang>`、可信度取值、CDN 锁版本、正文纯净、CSS 陷阱、单元编号在正文可见出现、常驻顶栏有没有留滚动偏移 |
+| 结构 | `check_structure.py` | 页面数、单元数、编号与 id 唯一性（跨页）、标题不跳级、单 main、skip link、nav label、`<html lang>`、可信度取值、CDN 锁版本/单源/单点加载、正文纯净、CSS 陷阱、单元编号在正文可见出现、常驻顶栏偏移（含防双重叠加） |
 | 链接 | `check_links.py` | 站内链接、跨页锚点、资源路径、绝对路径（外链只登记不请求，避免把限流当失效） |
 | 索引 | `check_index_coverage.py` | 单元被引用覆盖率 ≥95%、可见编号覆盖、「详见」承诺兑现、术语回链 |
 | 保留区 | `check_float_zone.py` | 右下角 `position:fixed` 悬浮元素与 CI 注入的返回主页按钮争位（分桌面 / 窄屏两带，含 `:hover` 余量） |
 | 跨本版式决策比对（12c） | `check_layout_similarity.mjs` | **渲染后**比三轴：目录方位（相对 `main` 实测在左/右/上/同列，或本页没有目录栏）、目录与大纲的显隐逻辑（sticky / 内部滚动 / 抽屉 / 折叠 / 静态）、页内大纲形态（独立侧栏 / 与目录共用一栏 / 正文流内 / `<details>` / 无）。三轴全部命中 FAIL、两轴 WARN；首页构图与正文测度只报告。类名、函数名、断点数值、`minmax` 的 N **不入判**——改名不改变视图。需 playwright + `--corpus <站点仓库>/doc`；缺任一记 SKIP，不许记 PASS |
-| 运行时 | `browser_audit.mjs` | Tab 顺序、锚点焦点、目录高亮、图表渲染、多视口溢出、CDN 拦截降级、悬停/焦点对比度、控制台报错、ARIA 状态、常驻顶栏遮挡跳转与回跳 |
+| 运行时 | `browser_audit.mjs` | Tab 顺序、锚点焦点、目录高亮、图表渲染、多视口溢出、CDN 拦截降级、悬停/焦点对比度、控制台报错、ARIA 状态、常驻顶栏（含多层堆叠）跳转/回跳遮挡与过偏（可配 `--shot-jumps` 截图复核） |
 
 第七步**必须真实浏览器**。grep 和 jsdom 无法判断某元素此刻能否被 Tab 到、渲染出的颜色是什么、图表实际多宽——这些是运行时状态。装不上浏览器就记 SKIP 并写进「已知限制」，照抄 `references/validation-playbook.md` 第 5 节的模板。
 

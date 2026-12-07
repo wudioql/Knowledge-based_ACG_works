@@ -6,7 +6,7 @@
 <title>风之谷知识手册 · 腐海标本志</title>
 <meta name="description" content="《风之谷》原作漫画全7册知识手册：漫画情节 ↔ 现实知识点 ↔ 现实事件三方对照，逐册逐话构建，另设动画电影对照专题。">
 <link rel="stylesheet" href="_shared/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23E8E2C9'/><path d='M4 12c4-6 9-6 12-2s7 4 10-1' stroke='%23296B5E' stroke-width='2.6' fill='none' stroke-linecap='round'/><path d='M4 19c4-6 9-6 12-2s7 4 10-1' stroke='%23A9852E' stroke-width='2.6' fill='none' stroke-linecap='round' opacity='.75'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23E4EBE5'/><path d='M4 12c4-6 9-6 12-2s7 4 10-1' stroke='%23137572' stroke-width='2.6' fill='none' stroke-linecap='round'/><path d='M4 19c4-6 9-6 12-2s7 4 10-1' stroke='%239E7426' stroke-width='2.6' fill='none' stroke-linecap='round' opacity='.75'/></svg>">
 </head>
 <body>
 
@@ -37,7 +37,7 @@
       <path d="M10 140c30-40 60-40 80-10s50 30 70-10" stroke="#8E3524" stroke-width="3" fill="none" opacity=".22" stroke-linecap="round"/>
     </svg>
     <div class="spread__eyebrow">三方对照知识手册 · MANGA × REALITY × HISTORY</div>
-    <h1>风之谷知识手册</h1>
+    <h1>风之谷<span class="hero-folio__subttl">知识手册</span></h1>
     <div class="ttl-alt">腐海标本志 —— 一部以宫崎骏原作漫画为入口的现实知识笔记</div>
     <p class="lead">
       娜乌西卡在风之谷的地下密室里种孢子、做对比实验，只为弄清"腐海为何有毒"；
@@ -229,7 +229,6 @@ graph LR
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
   (function () {
     function renderDomainChart() {
@@ -278,8 +277,8 @@ graph LR
       });
       window.addEventListener('resize', function () { chart.resize(); });
     }
-    if (document.readyState !== 'loading') renderDomainChart();
-    else document.addEventListener('DOMContentLoaded', renderDomainChart);
+    (window.__nausicaaChartQueue = window.__nausicaaChartQueue || []).push(renderDomainChart);
+    if (window.__nausicaaRunCharts) window.__nausicaaRunCharts();
   })();
 </script>
 <script src="_shared/script.js"></script>

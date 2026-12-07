@@ -106,7 +106,6 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
 <script>
 (function(){
   function renderTimelineChart(){
@@ -191,11 +190,8 @@
     chart.setOption(option);
     window.addEventListener('resize', function(){ chart.resize(); });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderTimelineChart);
-  } else {
-    renderTimelineChart();
-  }
+  (window.__nausicaaChartQueue = window.__nausicaaChartQueue || []).push(renderTimelineChart);
+  if (window.__nausicaaRunCharts) window.__nausicaaRunCharts();
 })();
 </script>
 <script src="_shared/script.js"></script>

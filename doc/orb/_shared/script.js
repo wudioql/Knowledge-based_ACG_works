@@ -8,6 +8,74 @@
 (function () {
   'use strict';
 
+  /* ---------- CDN 单点按需加载（方案 B：主源 jsdelivr + 同构镜像 fastly 兜底） ---------- */
+  var CDN_LIBS = {
+    echarts: [
+      'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
+      'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js'
+    ],
+    mermaid: [
+      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
+    ]
+  };
+  var libPromises = Object.create(null);
+  var echartsState = 'idle'; // idle | loading | ready | failed
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('cdn-timeout')); }, ms || 4500);
+      })
+    ]);
+  }
+
+  function loadScript(key, urls, globalName, ms) {
+    if (globalName && window[globalName]) return Promise.resolve(window[globalName]);
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function () {
+            if (!globalName || window[globalName]) resolve(globalName ? window[globalName] : true);
+            else reject(new Error(key + '-missing-global'));
+          };
+          s.onerror = function () { reject(new Error(key + '-load-error')); };
+          document.head.appendChild(s);
+        }), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function loadEsm(key, urls, ms) {
+    if (libPromises[key]) return libPromises[key];
+    libPromises[key] = urls.reduce(function (chain, url) {
+      return chain.catch(function () {
+        return withTimeout(import(url), ms || 4500);
+      });
+    }, Promise.reject(new Error('init')));
+    return libPromises[key];
+  }
+
+  function markVizFailed(el, noteText) {
+    var viz = el && el.closest ? el.closest('.viz') : null;
+    if (viz) {
+      viz.classList.add('chart-failed');
+      if (noteText && !viz.querySelector('.viz__static') && !viz.querySelector('.viz__offline-note')) {
+        var p = document.createElement('p');
+        p.className = 'viz__offline-note';
+        p.style.cssText = 'margin:.5rem 0 0;font-size:.86rem;color:#B4B6A8;font-style:italic;';
+        p.textContent = noteText;
+        viz.appendChild(p);
+      }
+    }
+  }
+
   var CHI = (window.CHI = window.CHI || {});
 
   /* 与 style.css 的 token 保持一致，供图表取色 */
@@ -289,6 +357,32 @@
    * @param {string} id  容器元素 id
    * @param {function} build  接收 echarts 实例，调用 setOption
    */
+  function ensureECharts() {
+    if (echartsState === 'ready' || window.echarts) {
+      echartsState = 'ready';
+      return Promise.resolve(window.echarts);
+    }
+    if (echartsState === 'failed') return Promise.reject(new Error('echarts-failed'));
+    if (echartsState === 'loading') return libPromises.echarts;
+    echartsState = 'loading';
+    return loadScript('echarts', CDN_LIBS.echarts, 'echarts', 4500).then(
+      function (lib) {
+        echartsState = 'ready';
+        chartRegistry.forEach(function (c) {
+          if (!c.done && c.boot) c.boot();
+        });
+        return lib;
+      },
+      function (err) {
+        echartsState = 'failed';
+        chartRegistry.forEach(function (c) {
+          if (!c.done) markVizFailed(c.el, '〔统计图需联网加载 ECharts 后渲染〕');
+        });
+        throw err;
+      }
+    );
+  }
+
   CHI.chart = function (id, build) {
     var el = document.getElementById(id);
     if (!el) return;
@@ -311,6 +405,9 @@
       }
     }
     rec.boot = boot;
+    ensureECharts().catch(function () {
+      if (!rec.done) markVizFailed(el, '〔统计图需联网加载 ECharts 后渲染〕');
+    });
 
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(
@@ -369,14 +466,14 @@
     return a;
   };
 
-  /* ---------- Mermaid ---------- */
+  /* ---------- Mermaid（按需加载 ESM） ---------- */
   function initMermaid() {
-    var nodes = document.querySelectorAll('.mermaid');
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
     if (!nodes.length) return;
-    function run() {
-      if (!window.mermaid) return; // 库未就绪：保留 <pre> 原文，不影响阅读
-      try {
-        window.mermaid.initialize({
+    loadEsm('mermaid', CDN_LIBS.mermaid, 4500)
+      .then(function (mod) {
+        var mermaid = mod.default || mod;
+        mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'loose',
           theme: 'base',
@@ -401,13 +498,14 @@
             textColor: '#F1E7CD'
           }
         });
-        window.mermaid.run({ nodes: nodes });
-      } catch (err) {
-        if (window.console) console.warn('[CHI] mermaid failed:', err);
-      }
-    }
-    if (window.mermaid) run();
-    else window.addEventListener('load', run);
+        return mermaid.run({ nodes: nodes });
+      })
+      .catch(function () {
+        nodes.forEach(function (n) {
+          n.hidden = true;
+          markVizFailed(n, '〔流程图需联网加载 Mermaid 后渲染，离线时请阅本节文字说明〕');
+        });
+      });
   }
 
   /* ---------- 通用筛选（人物志 / 术语页） ---------- */
@@ -588,24 +686,7 @@
     initAnchorFocus();
     initBlockFocus();
     initAutoFilters();
-    /* 库加载完成后补跑一次图表初始化（懒注册可能在库就绪前发生） */
-    var tries = 0;
-  var timer = window.setInterval(function () {
-    tries++;
-    if (window.echarts || tries > 40) {
-      window.clearInterval(timer);
-      chartRegistry.forEach(function (c) {
-        if (!c.done && c.el.getBoundingClientRect) c.boot();
-      });
-      /* 库最终仍未加载：标记失败，让文字版显现（默认隐藏） */
-      if (!window.echarts) {
-        chartRegistry.forEach(function (c) {
-          var viz = c.el.closest('.viz');
-          if (viz && !c.done) viz.classList.add('chart-failed');
-        });
-      }
-    }
-  }, 250);
+    if (chartRegistry.length) ensureECharts().catch(function () {});
   }
 
   if (document.readyState === 'loading') {

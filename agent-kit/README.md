@@ -116,7 +116,7 @@ bash scripts/verify_all.sh assets/scaffold      → PASS 5 · FAIL 0 · SKIP 1�
    有 chromium 但把 node 摘掉（PATH 收窄）    → PASS 4 · FAIL 0 · SKIP 2（12c 与运行时两步如实记 SKIP）
 右下角保留区负向测试（把回顶按钮塞进注入按钮的矩形）→ check_float_zone FAIL 1 + 浏览器审查 4 视口 FAIL，改回后双 0
 注入缺陷负向测试                                → html-lang / disclosure-contract / unit-number-visible 三项检查全部命中
-文档一致性自检 python3 tools/check_doc_consistency.py → 56 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
+文档一致性自检 python3 tools/check_doc_consistency.py → 61 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
 运行时中立扫描 + 软化措辞扫描                   → 双绿灯，零命中（含 2026-09-02 优化后复跑）
 折叠控件真实交互（playwright 点按）             → 收起时 hidden+inert，展开后 aria-expanded=true，收起后焦点留在按钮
 对已交付的 7 本手册实跑保留区检查               → FAIL 2（重叠）· WARN 2（无法静态判定）
