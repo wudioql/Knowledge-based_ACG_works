@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "_data" / "homepage-data.json"
 HANDBOOKS_PATH = ROOT / "_data" / "handbooks.json"
 METRICS_PATH = ROOT / "_data" / "project-metrics.json"
+CDN_POLICY_PATH = ROOT / "_data" / "cdn-policy.json"
 DOCS_ROOT = ROOT / "doc"
 OUTPUT_PATH = ROOT / "index.html"
 HOME_BUTTON_CSS = ROOT / "_shared" / "home-button.css"
@@ -137,3 +138,21 @@ def print_items(label: str, items: Iterable[str]) -> None:
     print(f"\n{label} ({len(items)}):")
     for item in items:
         print(f"  - {item}")
+
+
+def ask_yes_no(message: str, default: bool = False) -> bool:
+    prompt_tag = "[Y/n]" if default else "[y/N]"
+    try:
+        raw = input(f"{message} {prompt_tag}: ").strip().lower()
+    except EOFError:
+        return False
+    if raw == "":
+        return default
+    return raw in {"y", "yes"}
+
+
+def pause_before_menu(message: str = "按回车继续...") -> None:
+    try:
+        input(f"\n{message}")
+    except EOFError:
+        pass

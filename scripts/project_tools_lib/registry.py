@@ -1,8 +1,17 @@
 from __future__ import annotations
 
+import copy
 from typing import Any
 
-from .common import DATA_PATH, HANDBOOKS_PATH, DEFAULT_DOMAIN_ID, DEFAULT_MEDIUM_ID, load_json, save_json
+from .common import (
+    DATA_PATH,
+    DEFAULT_DOMAIN_ID,
+    DEFAULT_MEDIUM_ID,
+    DOCS_ROOT,
+    HANDBOOKS_PATH,
+    load_json,
+    save_json,
+)
 from .homepage import build_label_maps
 
 FIELD_GUIDE = {
@@ -118,6 +127,17 @@ def prompt_list_optional(text: str, current: list[str] | None = None) -> list[st
     return split_csv(raw)
 
 
+def find_unregistered_folders(entries: list[dict[str, Any]] | None = None) -> list[str]:
+    """返回 doc/ 下尚未登记在 _data/handbooks.json 中的子目录名。"""
+    if not DOCS_ROOT.exists():
+        return []
+    if entries is None:
+        entries = load_registry()
+    seen = {str(item.get("folder", "")).strip() for item in entries if isinstance(item, dict)}
+    doc_dirs = sorted(path.name for path in DOCS_ROOT.iterdir() if path.is_dir())
+    return [name for name in doc_dirs if name not in seen]
+
+
 def choose_handbook(entries: list[dict[str, Any]]) -> int | None:
     if not entries:
         print("当前没有已登记手册。")
@@ -125,7 +145,11 @@ def choose_handbook(entries: list[dict[str, Any]]) -> int | None:
     print("\n已登记手册：")
     for idx, item in enumerate(entries, start=1):
         print(f"  {idx}. {item.get('title', '(无标题)')}  [{item.get('folder', '')}]")
-    raw = input("选择编号（留空取消）: ").strip()
+    try:
+        raw = input("选择编号（留空取消）: ").strip()
+    except EOFError:
+        print("\n已取消。")
+        return None
     if not raw:
         return None
     try:
@@ -263,8 +287,8 @@ def prompt_list_edit(key: str, current: list[str] | None = None) -> list[str] | 
 def _post_edit_hint(title: str, folder: str) -> None:
     print(f"\n已更新登记信息：{title} [{folder}]")
     print("建议接下来执行：")
-    print("  1. python scripts/project_tools.py inject-home-buttons")
-    print("  2. python scripts/project_tools.py verify")
+    print("  - 本地源码态常规校验：python scripts/project_tools.py verify --skip-buttons")
+    print("  - 部署前完整校验：python scripts/project_tools.py inject-home-buttons && python scripts/project_tools.py verify")
 
 
 def add_handbook_interactive() -> int:
@@ -274,62 +298,66 @@ def add_handbook_interactive() -> int:
     print("\n这是一个分组表单：先填必填字段，再按需要补充展示字段。")
     print("最小可用输入只有 folder + title；其余字段都可稍后再补。")
 
-    print_form_section("第 1 组 / 必填字段", ["folder", "title"], "这两项决定手册能否被正确登记。")
-    folder = prompt_text_add("folder", "folder（对应 doc/<folder>/）")
-    if not folder:
-        print("已取消。")
+    try:
+        print_form_section("第 1 组 / 必填字段", ["folder", "title"], "这两项决定手册能否被正确登记。")
+        folder = prompt_text_add("folder", "folder（对应 doc/<folder>/）")
+        if not folder:
+            print("已取消。")
+            return 0
+        title = prompt_text_add("title", "title")
+        if not title:
+            print("title 不能为空，已取消。")
+            return 1
+
+        entry: dict[str, Any] = {
+            "folder": folder,
+            "title": title,
+        }
+
+        print_form_section(
+            "第 2 组 / 常用展示字段",
+            ["subtitle", "domains", "medium", "tags", "summary", "startHere"],
+            "这一组主要影响首页卡片、知识地图归类与筛选效果；推荐优先补全。",
+        )
+        subtitle = prompt_text_add("subtitle", "subtitle（可留空）")
+        if subtitle:
+            entry["subtitle"] = subtitle
+        domains = prompt_list_add("domains", "domains（逗号分隔，可留空）")
+        if domains:
+            entry["domains"] = domains
+        medium = prompt_list_add("medium", "medium（逗号分隔，可留空）")
+        if medium:
+            entry["medium"] = medium
+        tags = prompt_list_add("tags", "tags（逗号分隔，可留空）")
+        if tags:
+            entry["tags"] = tags
+        summary = prompt_text_add("summary", "summary（可留空）")
+        if summary:
+            entry["summary"] = summary
+        start_here = prompt_text_add("startHere", "startHere（可留空；不填则自动推导）")
+        if start_here:
+            entry["startHere"] = start_here
+
+        print_form_section(
+            "第 3 组 / 自动推导 / 可覆盖字段",
+            ["scale", "structure", "href", "cta"],
+            "这一组通常可以先留空；只有你想覆盖默认推导或默认入口时再填写。",
+        )
+        scale = prompt_text_add("scale", "scale（可留空；不填则自动推导）")
+        if scale:
+            entry["scale"] = scale
+        structure = prompt_text_add("structure", "structure（可留空；不填则自动推导）")
+        if structure:
+            entry["structure"] = structure
+        href = prompt_text_add("href", "href（可留空；默认 doc/<folder>/index.html）")
+        if href:
+            entry["href"] = href
+        cta = prompt_text_add("cta", "cta（可留空；默认自动生成）")
+        if cta:
+            entry["cta"] = cta
+    except EOFError:
+        print("\n已取消。")
         return 0
-    title = prompt_text_add("title", "title")
-    if not title:
-        print("title 不能为空，已取消。")
-        return 1
-
-    entry: dict[str, Any] = {
-        "folder": folder,
-        "title": title,
-    }
-
-    print_form_section(
-        "第 2 组 / 常用展示字段",
-        ["subtitle", "domains", "medium", "tags", "summary", "startHere"],
-        "这一组主要影响首页卡片、知识地图归类与筛选效果；推荐优先补全。",
-    )
-    subtitle = prompt_text_add("subtitle", "subtitle（可留空）")
-    if subtitle:
-        entry["subtitle"] = subtitle
-    domains = prompt_list_add("domains", "domains（逗号分隔，可留空）")
-    if domains:
-        entry["domains"] = domains
-    medium = prompt_list_add("medium", "medium（逗号分隔，可留空）")
-    if medium:
-        entry["medium"] = medium
-    tags = prompt_list_add("tags", "tags（逗号分隔，可留空）")
-    if tags:
-        entry["tags"] = tags
-    summary = prompt_text_add("summary", "summary（可留空）")
-    if summary:
-        entry["summary"] = summary
-    start_here = prompt_text_add("startHere", "startHere（可留空；不填则自动推导）")
-    if start_here:
-        entry["startHere"] = start_here
-
-    print_form_section(
-        "第 3 组 / 自动推导 / 可覆盖字段",
-        ["scale", "structure", "href", "cta"],
-        "这一组通常可以先留空；只有你想覆盖默认推导或默认入口时再填写。",
-    )
-    scale = prompt_text_add("scale", "scale（可留空；不填则自动推导）")
-    if scale:
-        entry["scale"] = scale
-    structure = prompt_text_add("structure", "structure（可留空；不填则自动推导）")
-    if structure:
-        entry["structure"] = structure
-    href = prompt_text_add("href", "href（可留空；默认 doc/<folder>/index.html）")
-    if href:
-        entry["href"] = href
-    cta = prompt_text_add("cta", "cta（可留空；默认自动生成）")
-    if cta:
-        entry["cta"] = cta
 
     print_form_section("第 4 组 / 保留字段", ["domainLabel"], "当前首页未直接使用，因此不在新增表单中开放。")
 
@@ -346,78 +374,87 @@ def edit_handbook_interactive() -> int:
         return 0
 
     item = entries[index]
+    before = copy.deepcopy(item)
     print(f"\n编辑手册：{item.get('title')} [{item.get('folder')}]")
     print_entry_preview(item)
     _show_choices()
     print("\n这是一个分组表单：留空保留当前值，输入 - 可清空可选字段。")
     print("建议先看每组字段说明，再决定是否需要覆盖默认值。")
 
-    print_form_section("第 1 组 / 必填字段", ["folder", "title"], "这两项始终应保持有效。")
-    print_field_prompt_intro("folder")
-    item['folder'] = prompt('folder', str(item.get('folder', '')))
-    print_field_prompt_intro("title")
-    item['title'] = prompt('title', str(item.get('title', '')))
+    try:
+        print_form_section("第 1 组 / 必填字段", ["folder", "title"], "这两项始终应保持有效。")
+        print_field_prompt_intro("folder")
+        item['folder'] = prompt('folder', str(item.get('folder', '')))
+        print_field_prompt_intro("title")
+        item['title'] = prompt('title', str(item.get('title', '')))
 
-    print_form_section(
-        "第 2 组 / 常用展示字段",
-        ["subtitle", "domains", "medium", "tags", "summary", "startHere"],
-        "这一组主要影响首页卡片、归类与筛选；通常最值得维护。",
-    )
-    subtitle = prompt_text_edit('subtitle', str(item.get('subtitle', '')) or None)
-    if subtitle:
-        item['subtitle'] = subtitle
-    else:
-        item.pop('subtitle', None)
-
-    domains_default = item.get('domains') or ([] if not item.get('domain') else [item['domain']])
-    domains = prompt_list_edit('domains', domains_default)
-    if domains:
-        item['domains'] = domains
-        item.pop('domain', None)
-    else:
-        item.pop('domains', None)
-        item.pop('domain', None)
-
-    medium_default = item.get('medium') or []
-    medium = prompt_list_edit('medium', medium_default)
-    if medium:
-        item['medium'] = medium
-    else:
-        item.pop('medium', None)
-
-    tags = prompt_list_edit('tags', item.get('tags') or [])
-    if tags:
-        item['tags'] = tags
-    else:
-        item.pop('tags', None)
-
-    summary = prompt_text_edit('summary', str(item.get('summary', '')) or None)
-    if summary:
-        item['summary'] = summary
-    else:
-        item.pop('summary', None)
-
-    start_here = prompt_text_edit('startHere', str(item.get('startHere', '')) or None)
-    if start_here:
-        item['startHere'] = start_here
-    else:
-        item.pop('startHere', None)
-
-    print_form_section(
-        "第 3 组 / 自动推导 / 可覆盖字段",
-        ["scale", "structure", "href", "cta"],
-        "这组字段通常可以继续留空；只有你想覆盖默认推导或默认入口时再修改。",
-    )
-    for key in ['scale', 'structure', 'href', 'cta']:
-        value = prompt_text_edit(key, str(item.get(key, '')) or None)
-        if value:
-            item[key] = value
+        print_form_section(
+            "第 2 组 / 常用展示字段",
+            ["subtitle", "domains", "medium", "tags", "summary", "startHere"],
+            "这一组主要影响首页卡片、归类与筛选；通常最值得维护。",
+        )
+        subtitle = prompt_text_edit('subtitle', str(item.get('subtitle', '')) or None)
+        if subtitle:
+            item['subtitle'] = subtitle
         else:
-            item.pop(key, None)
+            item.pop('subtitle', None)
+
+        domains_default = item.get('domains') or ([] if not item.get('domain') else [item['domain']])
+        domains = prompt_list_edit('domains', domains_default)
+        if domains:
+            item['domains'] = domains
+            item.pop('domain', None)
+        else:
+            item.pop('domains', None)
+            item.pop('domain', None)
+
+        medium_default = item.get('medium') or []
+        medium = prompt_list_edit('medium', medium_default)
+        if medium:
+            item['medium'] = medium
+        else:
+            item.pop('medium', None)
+
+        tags = prompt_list_edit('tags', item.get('tags') or [])
+        if tags:
+            item['tags'] = tags
+        else:
+            item.pop('tags', None)
+
+        summary = prompt_text_edit('summary', str(item.get('summary', '')) or None)
+        if summary:
+            item['summary'] = summary
+        else:
+            item.pop('summary', None)
+
+        start_here = prompt_text_edit('startHere', str(item.get('startHere', '')) or None)
+        if start_here:
+            item['startHere'] = start_here
+        else:
+            item.pop('startHere', None)
+
+        print_form_section(
+            "第 3 组 / 自动推导 / 可覆盖字段",
+            ["scale", "structure", "href", "cta"],
+            "这组字段通常可以继续留空；只有你想覆盖默认推导或默认入口时再修改。",
+        )
+        for key in ['scale', 'structure', 'href', 'cta']:
+            value = prompt_text_edit(key, str(item.get(key, '')) or None)
+            if value:
+                item[key] = value
+            else:
+                item.pop(key, None)
+    except EOFError:
+        print("\n已取消。")
+        return 0
 
     print_form_section("第 4 组 / 保留字段", ["domainLabel"], "当前首页未直接使用，因此不在编辑表单中开放。")
     if item.get('domainLabel'):
         print("已保留现有 domainLabel 值，但当前不会在首页直接生效。")
+
+    if item == before:
+        print("\n未检测到字段变更，已跳过写入。")
+        return 0
 
     save_registry_entries(entries)
     _post_edit_hint(str(item.get('title', '')), str(item.get('folder', '')))
@@ -431,12 +468,16 @@ def remove_handbook_interactive() -> int:
         return 0
     item = entries[index]
     print_entry_preview(item)
-    confirm = input(f"确认删除 {item.get('title')} [{item.get('folder')}] 吗？输入 yes 确认: ").strip().lower()
+    try:
+        confirm = input(f"确认删除 {item.get('title')} [{item.get('folder')}] 吗？输入 yes 确认: ").strip().lower()
+    except EOFError:
+        print("\n已取消。")
+        return 0
     if confirm != 'yes':
         print('已取消。')
         return 0
     removed = entries.pop(index)
     save_registry_entries(entries)
     print(f"已删除手册登记：{removed.get('title')} [{removed.get('folder')}]")
-    print("建议执行 python scripts/project_tools.py verify 确认项目状态。")
+    print("建议执行 python scripts/project_tools.py verify --skip-buttons（或完整 verify）确认项目状态。")
     return 0

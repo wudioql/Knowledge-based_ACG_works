@@ -19,8 +19,8 @@
       "https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
     ],
     mermaid: [
-      "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs",
-      "https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs"
+      "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs",
+      "https://fastly.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs"
     ]
   };
   var libPromises = Object.create(null);
@@ -836,6 +836,9 @@
         mermaid.initialize({
           startOnLoad: false,
           theme: "base",
+          // 锁定 Mermaid 11.x 默认布局与视觉（12.x 默认改为 elk / neo / 120px 节点宽）
+          layout: "dagre",
+          look: "classic",
           themeVariables: {
             primaryColor: "#f3ecd8",
             primaryTextColor: "#3a3a38",
@@ -846,7 +849,9 @@
           },
           flowchart: {
             useMaxWidth: false,
-            htmlLabels: true
+            htmlLabels: true,
+            minNodeWidth: 0,
+            wrappingWidth: 200
           }
         });
         return mermaid.run({ nodes: nodes }).then(bindScrollHints);

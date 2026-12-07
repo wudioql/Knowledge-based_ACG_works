@@ -14,8 +14,8 @@
       'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js'
     ],
     mermaid: [
-      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
-      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
+      'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs'
     ]
   };
   var libPromises = Object.create(null);
@@ -516,11 +516,14 @@
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
+        /* 锁定 Mermaid 11.x 默认布局与视觉（12.x 默认改为 elk / neo / 120px 节点宽）。 */
+        layout: 'dagre',
+        look: 'classic',
         /* useMaxWidth:false —— 关键设置：默认 true 时 Mermaid 会把 SVG 强制设为
            width:100%+max-width:实际像素，导致图表在窄容器里被整体压缩缩小、文字
            随之变得难以辨认；设为 false 后 SVG 按真实设计尺寸渲染，配合下方
            .viz__scrollbox 的横向滚动条，宽图表在窄屏下改为可滚动查看而非被压扁。 */
-        flowchart: { useMaxWidth: false },
+        flowchart: { useMaxWidth: false, minNodeWidth: 0, wrappingWidth: 200 },
         themeVariables: {
           background: '#F1ECDA',
           primaryColor: '#F1ECDA',

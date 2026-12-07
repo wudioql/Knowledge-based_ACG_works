@@ -424,6 +424,7 @@ def render_hero(data: dict[str, object], works: list[dict[str, object]], metrics
         medium_chips.append(
             f'<button class="atlas-medium-chip{active_cls}" data-medium="{e(m["value"])}">{e(m["label"])}</button>'
         )
+    medium_chips_html = "\n            ".join(medium_chips)
 
     total_works = metrics["totalHandbooks"]
     total_pages = metrics["totalPages"]
@@ -461,7 +462,7 @@ def render_hero(data: dict[str, object], works: list[dict[str, object]], metrics
         <div class="atlas-medium-row">
           <span class="atlas-medium-label">媒介</span>
           <div class="atlas-medium-chips" id="atlas-medium-chips" role="group" aria-label="按媒介筛选">
-            {'\n            '.join(medium_chips)}
+            {medium_chips_html}
           </div>
           <span class="atlas-rack-meta" id="atlas-rack-meta">{stats_text}</span>
         </div>
@@ -519,6 +520,7 @@ def render_domains_section(domains: list[dict[str, object]], section: dict[str, 
         <div class="atlas-map-card__glyph">{e(glyph)}</div>
       </div>"""
         )
+    cards_html = "\n      ".join(cards)
     return f"""<section class="atlas-section atlas-reveal" id="knowledge-map">
     <div class="atlas-shell">
       <div class="atlas-section__head">
@@ -529,7 +531,7 @@ def render_domains_section(domains: list[dict[str, object]], section: dict[str, 
         </div>
       </div>
       <div class="atlas-map-grid" id="atlas-map-grid">
-        {'\n      '.join(cards)}
+        {cards_html}
       </div>
     </div>
   </section>"""
@@ -592,6 +594,7 @@ def render_works_section(data: dict[str, object], works: list[dict[str, object]]
       </div>"""
         )
     total = len(works)
+    rows_html = "\n      ".join(rows)
     return f"""<section class="atlas-section atlas-reveal" id="works-index">
     <div class="atlas-shell">
       <div class="atlas-section__head">
@@ -616,7 +619,7 @@ def render_works_section(data: dict[str, object], works: list[dict[str, object]]
         </div>
       </div>
       <div class="atlas-works-list" id="atlas-works-list">
-        {'\n      '.join(rows)}
+        {rows_html}
       </div>
     </div>
   </section>"""
@@ -635,6 +638,7 @@ def render_paths_section(data: dict[str, object]) -> str:
         <div><h3>{e(path['title'])}</h3><p>{e(path['summary'])}</p></div>
       </div>"""
         )
+    path_cards_html = "\n      ".join(path_cards)
     return f"""<section class="atlas-section atlas-reveal" id="reading-paths">
     <div class="atlas-shell">
       <div class="atlas-section__head">
@@ -644,7 +648,7 @@ def render_paths_section(data: dict[str, object]) -> str:
         </div>
       </div>
       <div class="atlas-paths-grid">
-        {'\n      '.join(path_cards)}
+        {path_cards_html}
       </div>
     </div>
   </section>"""
@@ -670,6 +674,8 @@ def render_methodology(data: dict[str, object]) -> str:
         <p>{e(item['text'])}</p>
       </div>"""
         )
+    flow_items_html = "\n      ".join(flow_items)
+    variants_html = "\n      ".join(variants)
     return f"""<section class="atlas-section atlas-reveal" id="methodology">
     <div class="atlas-shell">
       <div class="atlas-section__head">
@@ -680,10 +686,10 @@ def render_methodology(data: dict[str, object]) -> str:
         </div>
       </div>
       <ol class="atlas-method-flow">
-        {'\n      '.join(flow_items)}
+        {flow_items_html}
       </ol>
       <div class="atlas-method-variants">
-        {'\n      '.join(variants)}
+        {variants_html}
       </div>
     </div>
   </section>"""

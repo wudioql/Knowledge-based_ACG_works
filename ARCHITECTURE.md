@@ -19,7 +19,8 @@
 ├── _data/
 │   ├── homepage-data.json          # 首页通用文案 / 区块配置
 │   ├── handbooks.json              # 手册注册表
-│   └── project-metrics.json        # 自动生成的项目级统计摘要
+│   ├── project-metrics.json        # 自动生成的项目级统计摘要
+│   └── cdn-policy.json             # CDN 外部库按库大版本策略
 ├── _shared/
 │   ├── homepage.css                # 首页样式
 │   ├── homepage.js                 # 首页交互
@@ -71,9 +72,10 @@
 - 首页与统计摘要生成
 - 返回首页按钮注入
 - GitHub Pages 部署
-- CDN 外部库版本检查与统一升级
+- CDN 外部库管理（版本检查、按库大版本策略、多源同步与死链修复）
 核心文件：
 - `.github/workflows/deploy.yml`
+- `_data/cdn-policy.json`
 - `_shared/home-button.css`
 - `_shared/home-button.js`
 - `scripts/project_tools.py`
@@ -96,6 +98,10 @@
 负责：
 - 自动生成的项目级统计摘要
 - 供首页展示与维护检查使用
+#### `_data/cdn-policy.json`
+负责：
+- 按库持久化 CDN 大版本约束（`latest`、`11` / `11.x`、`<12`、`<=11`）及原因备注
+- 写入手册与骨架代码时始终解析为满足约束的最新三位稳定版（`x.y.z`），满足 `cdn-pin` 锁定约定
 ### 4.2 生成流
 ```text
 homepage-data.json + handbooks.json + doc/<folder>/*.html
@@ -138,18 +144,23 @@ python scripts/project_tools.py verify
 ```bash
 python scripts/project_tools.py menu
 python scripts/project_tools.py verify
+python scripts/project_tools.py verify --skip-buttons
 python scripts/project_tools.py validate
 python scripts/project_tools.py generate
 python scripts/project_tools.py check-links
 python scripts/project_tools.py inject-home-buttons
 python scripts/project_tools.py strip-home-buttons
 python scripts/project_tools.py check-home-buttons
+python scripts/project_tools.py check-home-buttons --verbose
 python scripts/project_tools.py list-handbooks
 python scripts/project_tools.py add-handbook
 python scripts/project_tools.py edit-handbook
 python scripts/project_tools.py remove-handbook
-python scripts/project_tools.py check-cdn-versions
-python scripts/project_tools.py update-cdn-versions --dry-run
+python scripts/project_tools.py manage-cdn
+python scripts/project_tools.py manage-cdn check
+python scripts/project_tools.py manage-cdn sync --dry-run
+python scripts/project_tools.py manage-cdn policy
+python scripts/project_tools.py manage-cdn fix --dry-run
 ```
 ### 职责
 #### `verify`
@@ -157,8 +168,8 @@ python scripts/project_tools.py update-cdn-versions --dry-run
 1. 注册表校验
 2. 首页生成
 3. 链接检查
-4. 返回首页按钮状态检查
-这是**本地维护与 CI 的统一入口**。
+4. 返回首页按钮状态检查（传入 `--skip-buttons` 时跳过此步，适合本地未注入按钮的源码态常规校验；传入 `--verbose` 可展开逐页按钮明细；`check-home-buttons` 默认在问题较多时按手册目录汇总，退出码不变）
+这是**本地维护与 CI 的统一入口**。交互式 `menu` 将首页收束为 2 项常用快捷操作 + 4 个分类子菜单（`3` 手册登记管理、`4` CDN 库管理、`5` 校验与构建、`6` 返回首页按钮）+ 帮助与退出。
 #### `validate`
 负责：
 - 校验 `_data/handbooks.json` 结构
@@ -187,29 +198,25 @@ python scripts/project_tools.py update-cdn-versions --dry-run
 - 规范化旧标签
 - 注入后立即校验结果
 
-#### `check-cdn-versions`
+#### `manage-cdn`（及兼容命令 `check-cdn-versions` / `update-cdn-versions`）
 负责：
-- 从 npm registry 查询 ECharts、Mermaid、SVG.js 的最新版本
-- 扫描仓库中所有 HTML 文件的 CDN 引用
-- 逐库对比当前版本与最新版本，输出不一致的文件列表
-
-#### `update-cdn-versions`
-负责：
-- 查询最新版本后替换仓库中所有匹配的 CDN 引用
-- 支持 `--dry-run` 预览模式（只打印变更，不写入文件）
-- 替换后输出变更摘要
+- 无子参数时在交互终端打开 **CDN 库管理子菜单**（主菜单编号 `4` 同样进入该子菜单）
+- `check`（兼容 `check-cdn-versions`）：从 npm registry 查询稳定版本索引，按 `_data/cdn-policy.json` 策略对比仓库中所有 HTML 与 JS 文件的 CDN 引用（当前集中于各手册 `_shared/script.js` 与 `agent-kit` 起步骨架 `_shared/script.js`），检查跨源版本一致性；支持 `--lib`、`--probe`（Range GET 实测可达性）、`--strict`、`--constraint`、`--ignore-policy`、`--exclude-scaffold`
+- `sync`（兼容 `update-cdn-versions`）：按策略或 `--constraint` 临时约束保源保路径同步三位具体版本号（支持升级、降级、单库 `--lib` 筛选、`--dry-run` 预览、`--no-probe`、`--on-missing swap|skip|abort`、`--no-fix-dead`、`--exclude-scaffold`）
+- `policy`：查看或设置单个库的大版本策略（`policy set <lib> <constraint> [--reason "..."]`）
+- `fix`：仅修复跨源/跨文件版本不一致与 404 死链，不顺带升降级
 ### 与 Agent 侧工具链（`agent-kit/`）的关系
 `agent-kit/` 不是第 8 个子命令，它是一套**面向「写手册」这件事**的规则与工具：规则文件 + 可独立安装的 skill + 六个检查脚本。它与项目工具的关系是并列而非嵌套。
 
 | | 判什么 | 写什么 | 依赖 |
 |---|---|---|---|
-| `project_tools.py` | 仓库级一致性：注册表、首页生成、返回按钮注入、本地链接、CDN 版本 | `index.html`、`_data/project-metrics.json`、`doc/**/*.html` 的按钮标签 | 标准库 |
+| `project_tools.py` | 仓库级一致性：注册表、首页生成、返回按钮注入、本地链接、CDN 版本 | `index.html`、`_data/project-metrics.json`、`_data/cdn-policy.json`、`doc/**/*.html` 的按钮标签、CDN 版本号 | 标准库 |
 | `agent-kit/` 的六个脚本 | 单本手册的内部质量：结构、编号、链接、索引覆盖、右下角保留区、渲染态版式比对、真实浏览器运行时项 | 只写报告，默认落 `.agent-audits/`（在站点仓库里会自动避开 `doc/`） | 前四个只需 Python 3 标准库；后两个要 node + playwright，缺则记 SKIP |
 
 三条边界：
-- 两套工具互不调用：`agent-kit` 不改 `doc/` 下任何页面，项目工具也不读 `agent-kit/`
+- 两套工具互不调用：`agent-kit` 不改 `doc/` 下任何页面，项目工具常规校验（`verify`）也不读 `agent-kit/`
 - `agent-kit` 的运行产物固定落仓库根 `.agent-audits/`（已在 `.gitignore` 内），不会在 `doc/` 下凭空长出一个被注册表当成手册的目录
-- `agent-kit/` 内有 `.html` 与 `.css`，但都在 `agent-kit/acgn-handbook-builder-skill/assets/scaffold/` 下，`inject-home-buttons` 只作用于 `doc/**/*.html`，因此不会被注入按钮；`check-cdn-versions` 的扫描也命不中它们（骨架不引用任何 CDN 库）。新增 `agent-kit/` 内容时请保持这条约定
+- `agent-kit/acgn-handbook-builder-skill/assets/scaffold/` 下包含起步骨架页面与脚本：`inject-home-buttons` 只作用于 `doc/**/*.html`，不会给骨架注入按钮；`manage-cdn` **默认会同步扫描并维护骨架 `_shared/script.js` 中的 CDN 引用**，确保新建手册默认沿用全站统一验证过的版本（如需仅操作 `doc/`，可加 `--exclude-scaffold`）
 ---
 ## 6. 新增手册接入模型
 当前系统目标是：
@@ -314,7 +321,7 @@ Deploy to GitHub Pages
 ## 9. 维护边界
 ### 可以改的
 - `index.html`（通常由生成器生成）
-- `_data/` 下的首页数据、手册注册表、统计摘要
+- `_data/` 下的首页数据、手册注册表、统计摘要、CDN 策略
 - `_shared/homepage.*`
 - `_shared/home-button.*`
 - `scripts/project_tools.py`

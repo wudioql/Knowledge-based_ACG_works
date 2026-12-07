@@ -119,25 +119,28 @@ python scripts/project_tools.py verify
 - 直接给出各字段的用途说明与常见输入示例
 - 提示哪些字段可以留空
 - 在编辑时区分"保留当前值"和"清空字段"
-- 完成后提示建议的下一步校验命令
-- 询问是否立即执行推荐流程（如注入按钮 + 总校验）
+- 仅在实际保存变更后，按当前返回按钮注入状态提示并询问贴合的下一步校验（中途取消或未改字段不追问）
 - 每次操作结束后会停在结果页，等待你按回车再返回菜单，避免输出被新菜单立刻刷走
-- 菜单按"推荐工作流 / CDN 版本管理 / 手册登记管理 / 核心操作 / 返回首页按钮"分组展示
-- 菜单首页直接展示推荐工作流入口（最常用的是"同步按钮并总校验"）
+- 主菜单收束为「常用快捷操作（1–2） / 分类管理子菜单（3 手册登记管理 · 4 CDN 库管理 · 5 校验与构建 · 6 返回首页按钮） / 其它（7 帮助与速查 · 0 退出）」，顶部以紧凑摘要展示手册、返回按钮与本地 CDN 状态
+- 主菜单首页默认把「源码态常规校验（`verify --skip-buttons`，不改写手册 HTML）」放在首位，「同步返回按钮并总校验（`inject → verify`）」放在第二位
 - 还提供"帮助 / 示例速查"，便于快速查看字段示例与常用流程
 
-推荐日常流程仍然是：
+推荐日常流程：
 
 ```bash
+# 本地源码态常规校验（不改写 doc/ 下手册 HTML）
+python scripts/project_tools.py verify --skip-buttons
+
+# 如需模拟 CI 部署前完整流程（注入返回按钮 + 完整总校验）
 python scripts/project_tools.py inject-home-buttons
-python scripts/project_tools.py
+python scripts/project_tools.py verify
 ```
 
 其中：
 
 - `inject-home-buttons`：把统一返回首页按钮写入所有手册页面源码
 - 默认的 `project_tools.py`：在交互式终端中会进入菜单；在非交互环境下会自动切换到 `verify`
-- `verify`：执行注册表校验、首页生成、按钮状态检查和本地链接检查
+- `verify`：执行注册表校验、首页生成、本地链接检查和返回按钮状态检查（加 `--skip-buttons` 可跳过按钮检查，加 `--verbose` 可展开逐页按钮明细）
 
 并更新：
 
@@ -149,11 +152,12 @@ python scripts/project_tools.py
 ```bash
 python scripts/project_tools.py validate
 python scripts/project_tools.py generate
-python scripts/project_tools.py check-home-buttons
+python scripts/project_tools.py check-home-buttons          # 问题较多时按手册汇总；加 --verbose 展开逐页
 python scripts/project_tools.py check-links
 python scripts/project_tools.py strip-home-buttons
-python scripts/project_tools.py check-cdn-versions
-python scripts/project_tools.py update-cdn-versions --dry-run
+python scripts/project_tools.py manage-cdn
+python scripts/project_tools.py manage-cdn check
+python scripts/project_tools.py manage-cdn sync --dry-run
 ```
 
 ---
@@ -251,7 +255,7 @@ GitHub Pages 工作流会自动完成：
 
 ---
 
-## CDN 外部库版本管理
+## CDN 外部库管理
 
 项目中的部分手册使用了 CDN 引入的外部 JS 库：
 
@@ -259,25 +263,34 @@ GitHub Pages 工作流会自动完成：
 - **Mermaid**（流程图）
 - **SVG.js**（SVG 动画）
 
-### 检查当前版本
+### 打开交互式管理或检查状态
 
 ```bash
-python scripts/project_tools.py check-cdn-versions
+# 打开 CDN 库管理子菜单（或主菜单选 4）
+python scripts/project_tools.py manage-cdn
+
+# 对照 _data/cdn-policy.json 大版本策略检查版本（可选 --lib / --probe / --strict）
+python scripts/project_tools.py manage-cdn check
 ```
 
-自动从 npm registry 查询最新版本，并与仓库中实际引用的版本逐一对比。
+支持在 `_data/cdn-policy.json` 中为单个库配置大版本约束（`latest`、`11` / `11.x`、`<12`、`<=11`），写入代码时始终锁定到满足约束的最新三位稳定版（`x.y.z`），默认连同 `agent-kit` 起步骨架一起同步（可加 `--exclude-scaffold` 排除）。
 
-### 一键升级到最新版本
+### 策略管理、同步与异常修复
 
 ```bash
-# 先预览变更（不写入文件）
-python scripts/project_tools.py update-cdn-versions --dry-run
+# 查看 / 修改单库大版本策略
+python scripts/project_tools.py manage-cdn policy
+python scripts/project_tools.py manage-cdn policy set mermaid "<12" --reason "保持 11.x 视觉"
 
-# 确认无误后执行替换
-python scripts/project_tools.py update-cdn-versions
+# 按策略同步（先预览再执行；支持 --lib 与 --constraint 临时覆盖升降级）
+python scripts/project_tools.py manage-cdn sync --dry-run
+python scripts/project_tools.py manage-cdn sync
+
+# 仅修复跨源版本不一致或 404 死链（不升降级）
+python scripts/project_tools.py manage-cdn fix --dry-run
 ```
 
-也可以在交互式菜单中选择"检查 CDN 库版本"（编号 4），检查完成后会提示是否直接执行升级。
+旧命令 `check-cdn-versions` 与 `update-cdn-versions` 继续保留兼容，并支持相同参数。
 
 ---
 

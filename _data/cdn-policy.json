@@ -1,0 +1,14 @@
+{
+  "ECharts": {
+    "constraint": "latest",
+    "reason": ""
+  },
+  "Mermaid": {
+    "constraint": "latest",
+    "reason": "12.x 已在各手册 mermaid.initialize() 显式锁定 dagre / classic 与节点宽度以保持 11.x 视觉；如需回退 11.x 可改为 <12"
+  },
+  "SVG.js": {
+    "constraint": "latest",
+    "reason": ""
+  }
+}

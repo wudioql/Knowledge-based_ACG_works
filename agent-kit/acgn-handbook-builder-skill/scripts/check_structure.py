@@ -658,6 +658,27 @@ def check_scroll_offset(css_text: str, js_text: str = "") -> list[dict]:
     return findings
 
 
+def _strip_keyframes(css: str) -> str:
+    """移除 @keyframes（含厂商前缀）块，避免把入场动画起始帧 opacity:0 误报为隐藏元素。"""
+    out: list[str] = []
+    pos = 0
+    for m in re.finditer(r"@(?:-[a-z]+-)?keyframes\b[^{]*\{", css, re.I):
+        if m.start() < pos:
+            continue
+        out.append(css[pos : m.start()])
+        depth = 1
+        i = m.end()
+        while i < len(css) and depth > 0:
+            if css[i] == "{":
+                depth += 1
+            elif css[i] == "}":
+                depth -= 1
+            i += 1
+        pos = i
+    out.append(css[pos:])
+    return "".join(out)
+
+
 def check_css(css_files: list[Path], root: Path) -> list[dict]:
     findings: list[dict] = []
     for f in css_files:
@@ -677,8 +698,9 @@ def check_css(css_files: list[Path], root: Path) -> list[dict]:
                         "msg": f"裸 fr 轨道「{decl.strip()[:60]}」，宽内容可能撑出页面级横向滚动，建议 minmax(0, 1fr)",
                     }
                 )
-        # 只用 opacity:0 隐藏
-        for m in re.finditer(r"\{[^{}]*opacity\s*:\s*0[^{}]*\}", text, re.I):
+        # 只用 opacity:0 隐藏（跳过 @keyframes 动画关键帧，且排除 0.x 半透明值）
+        css_no_kf = _strip_keyframes(text)
+        for m in re.finditer(r"\{[^{}]*opacity\s*:\s*0(?:\.0+)?(?![.\d])[^{}]*\}", css_no_kf, re.I):
             block = m.group(0)
             if "visibility" not in block and "display" not in block:
                 findings.append(

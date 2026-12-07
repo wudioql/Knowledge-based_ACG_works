@@ -284,7 +284,15 @@ root.querySelectorAll('[data-filter]:not([data-bound])').forEach(el => {
 ```
 
 ```js
-mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', flowchart: { useMaxWidth: false } });
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: 'strict',
+  // Mermaid 12+ 默认切换为 elk / neo / minNodeWidth: 120 / wrappingWidth: 120；
+  // 显式锁定 dagre / classic 与传统节点宽度，避免流程图箭头突然出现直角折线与短标签被拉宽
+  layout: 'dagre',
+  look: 'classic',
+  flowchart: { useMaxWidth: false, minNodeWidth: 0, wrappingWidth: 200 },
+});
 ```
 
 ```css
@@ -305,7 +313,7 @@ mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', flowchart: { u
 | **JS 库（npm）** | 主源 `cdn.jsdelivr.net`，可选**同构镜像** `fastly.jsdelivr.net` 同版本同路径兜底 | `_shared/script.js` 顶部 `CDN_LIBS` 常量表，按 DOM/队列**按需动态加载** | 在 HTML 页面写外部 `<script src="https://...">` 或内联 `import ... from 'https://...'`；使用 `staticfile.org`、`unpkg.com` 等扁平目录或异构源 |
 
 补充约定：
-- **版本锁三位**：所有 npm 库 URL 必须锁到 `@x.y.z`（如 `echarts@6.1.0`、`mermaid@11.17.2`），禁止 `@6` / `@5.6` / `@latest`（`check_structure.py` 的 `cdn-pin` 记 FAIL，同时扫描 HTML 与 JS `import()`）。
+- **版本锁三位**：所有 npm 库 URL 必须锁到 `@x.y.z`（如 `echarts@6.1.0`、`mermaid@12.4.1`），禁止 `@6` / `@5.6` / `@latest`（`check_structure.py` 的 `cdn-pin` 记 FAIL，同时扫描 HTML 与 JS `import()`）。
 - **Mermaid 统一 ESM**：使用 `dist/mermaid.esm.min.mjs`，由 `_shared/script.js` 检测到 `.mermaid` 节点时再动态 `import()`；分册若需差异化 `themeVariables`，从 `<body data-series="...">` 或 CSS 变量读取，不在每个 HTML 里复制整段 `import`。
 - **ECharts 走回调注册**：页面内联脚本不直接裸调 `echarts.init()`，改用 `(window.__handbookQueue = window.__handbookQueue || []).push(function (hb) { ... })` 配合 `hb.ensureECharts().then(...)`，彻底规避 `defer` / 内联 / CDN 时序竞态。
 - 浏览器无法通过 CSS 加载 JS，因此「两类单点」是最低冗余的标准结构；静态检查由 `check_structure.py` 的 `cdn-pin` / `cdn-source` / `cdn-scattered` 守门。
