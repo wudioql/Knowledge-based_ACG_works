@@ -143,8 +143,8 @@
       'https://fastly.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js',
     ],
     mermaid: [
-      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
-      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
+      'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs',
     ],
   };
 
@@ -216,7 +216,14 @@
     loadEsmWithFallback('mermaid', CDN_LIBS.mermaid, 4500)
       .then(function (mod) {
         var mermaid = mod.default || mod;
-        mermaid.initialize({ startOnLoad: false, theme: 'base', flowchart: { useMaxWidth: false } });
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          // 锁定 Mermaid 11.x 默认布局与视觉（12.x 默认改为 elk / neo / 120px 节点宽）
+          layout: 'dagre',
+          look: 'classic',
+          flowchart: { useMaxWidth: false, minNodeWidth: 0, wrappingWidth: 200 },
+        });
         return mermaid.run({ nodes: nodes });
       })
       .catch(function () {

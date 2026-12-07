@@ -14,7 +14,11 @@ from project_tools_lib.buttons import (
 )
 from project_tools_lib.cdn_versions import (
     cmd_check_cdn_versions,
+    cmd_fix_cdn_references,
+    cmd_set_cdn_policy,
+    cmd_show_cdn_policy,
     cmd_update_cdn_versions,
+    run_cdn_menu,
 )
 from project_tools_lib.checks import cmd_check_links, cmd_validate, print_metrics_summary
 from project_tools_lib.homepage import build_runtime_data, cmd_generate
@@ -142,12 +146,20 @@ def show_help_panel() -> int:
     print("     python scripts/project_tools.py generate")
     print("     python scripts/project_tools.py check-links")
     print("")
-    print("CDN 版本管理：")
-    print("  查看当前版本与最新版本对比：")
-    print("    python scripts/project_tools.py check-cdn-versions")
-    print("  一键升级到最新版本（先预览再执行）：")
-    print("    python scripts/project_tools.py update-cdn-versions --dry-run")
-    print("    python scripts/project_tools.py update-cdn-versions")
+    print("CDN 库管理（策略文件：_data/cdn-policy.json）：")
+    print("  打开 CDN 管理交互子菜单：")
+    print("    python scripts/project_tools.py manage-cdn")
+    print("  检查当前版本与策略目标对比（可加 --lib / --probe / --strict）：")
+    print("    python scripts/project_tools.py manage-cdn check")
+    print("  按策略同步引用（先预览再执行；支持 --lib / --constraint / --no-probe）：")
+    print("    python scripts/project_tools.py manage-cdn sync --dry-run")
+    print("    python scripts/project_tools.py manage-cdn sync")
+    print("  查看或修改单库大版本策略（支持 latest / 11 / <12 / <=11）：")
+    print("    python scripts/project_tools.py manage-cdn policy")
+    print('    python scripts/project_tools.py manage-cdn policy set mermaid "<12" --reason "保持 11.x 视觉"')
+    print("  仅修复跨源版本不一致与 404 死链（不升降级）：")
+    print("    python scripts/project_tools.py manage-cdn fix --dry-run")
+    print("  （兼容旧命令：check-cdn-versions / update-cdn-versions 同样支持上述筛选参数）")
     return 0
 
 
@@ -159,7 +171,7 @@ def print_full_menu(actions, workflow_keys, cdn_keys, registry_keys, core_keys, 
     print("-" * 12)
     for key in workflow_keys:
         print(f"{key}. {actions[key][0]}")
-    print("\nCDN 版本管理")
+    print("\nCDN 库管理")
     print("-" * 12)
     for key in cdn_keys:
         print(f"{key}. {actions[key][0]}")
@@ -187,32 +199,35 @@ def run_menu() -> int:
         "1": ("推荐工作流：同步按钮并总校验", workflow_sync_and_verify),
         "2": ("推荐工作流：首页与链接刷新", workflow_refresh_homepage),
         "3": ("推荐工作流：查看未注入状态", workflow_strip_and_check),
-        "4": ("检查 CDN 库版本", cmd_check_cdn_versions),
-        "5": ("升级 CDN 库到最新版本", cmd_update_cdn_versions),
-        "6": ("列出已登记手册", print_registry),
-        "7": ("新增手册登记", add_handbook_interactive),
-        "8": ("编辑手册登记", edit_handbook_interactive),
-        "9": ("删除手册登记", remove_handbook_interactive),
-        "10": ("项目级总校验（verify）", cmd_verify),
-        "11": ("生成首页与统计摘要（generate）", cmd_generate),
-        "12": ("校验手册注册表（validate）", cmd_validate),
-        "13": ("检查项目本地链接（check-links）", cmd_check_links),
-        "14": ("注入返回首页按钮（inject-home-buttons）", cmd_inject_home_buttons),
-        "15": ("检查返回首页按钮状态（check-home-buttons）", cmd_check_home_buttons),
-        "16": ("移除返回首页按钮（strip-home-buttons）", cmd_strip_home_buttons),
-        "17": ("帮助 / 示例速查", show_help_panel),
+        "4": ("CDN 库管理（检查 / 同步 / 大版本策略 / 死链修复）", run_cdn_menu),
+        "5": ("列出已登记手册", print_registry),
+        "6": ("新增手册登记", add_handbook_interactive),
+        "7": ("编辑手册登记", edit_handbook_interactive),
+        "8": ("删除手册登记", remove_handbook_interactive),
+        "9": ("项目级总校验（verify）", cmd_verify),
+        "10": ("生成首页与统计摘要（generate）", cmd_generate),
+        "11": ("校验手册注册表（validate）", cmd_validate),
+        "12": ("检查项目本地链接（check-links）", cmd_check_links),
+        "13": ("注入返回首页按钮（inject-home-buttons）", cmd_inject_home_buttons),
+        "14": ("检查返回首页按钮状态（check-home-buttons）", cmd_check_home_buttons),
+        "15": ("移除返回首页按钮（strip-home-buttons）", cmd_strip_home_buttons),
+        "16": ("帮助 / 示例速查", show_help_panel),
         "0": ("退出", None),
     }
     workflow_keys = ["1", "2", "3"]
-    cdn_keys = ["4", "5"]
-    registry_keys = ["6", "7", "8", "9"]
-    core_keys = ["10", "11", "12", "13"]
-    button_keys = ["14", "15", "16"]
-    misc_keys = ["17", "0"]
+    cdn_keys = ["4"]
+    registry_keys = ["5", "6", "7", "8"]
+    core_keys = ["9", "10", "11", "12"]
+    button_keys = ["13", "14", "15"]
+    misc_keys = ["16", "0"]
 
     while True:
         print_full_menu(actions, workflow_keys, cdn_keys, registry_keys, core_keys, button_keys, misc_keys)
-        choice = input("请选择操作编号: ").strip()
+        try:
+            choice = input("请选择操作编号: ").strip()
+        except EOFError:
+            print("\n已退出。")
+            return 0
         if choice == "":
             continue
         if choice == "0":
@@ -227,28 +242,62 @@ def run_menu() -> int:
         if func is None:
             return 0
         result = func()
+        if choice == "4":
+            continue
         if result not in (None, 0):
             print(f"操作结束，返回码：{result}")
             pause_before_menu(f'\n\u201c{action_label}\u201d已结束；按回车返回菜单...')
             continue
-        if choice in {"7", "8"}:
+        if choice in {"6", "7"}:
             if ask_yes_no("是否立即执行推荐流程（注入返回按钮 + 项目级总校验）？"):
                 inject_result = cmd_inject_home_buttons()
                 if inject_result == 0:
                     cmd_verify()
-        elif choice == "9":
+        elif choice == "8":
             if ask_yes_no("是否立即执行项目级总校验以确认删除后的状态？"):
                 cmd_verify()
-        elif choice == "14":
+        elif choice == "13":
             if ask_yes_no("按钮已同步，是否立即执行项目级总校验？"):
                 cmd_verify()
-        elif choice == "4":
-            if ask_yes_no("是否立即执行 CDN 版本升级（一键更新到最新版本）？"):
-                cmd_update_cdn_versions()
-        elif choice == "16":
+        elif choice == "15":
             if ask_yes_no("已移除按钮，是否立即执行按钮状态检查（通常会失败，用于确认当前是未注入状态）？"):
                 cmd_check_home_buttons()
         pause_before_menu(f'\n\u201c{action_label}\u201d已完成；按回车返回菜单...')
+
+
+def _add_cdn_check_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--lib",
+        action="append",
+        dest="libs",
+        help="only check specified library (repeatable or comma-separated, e.g. mermaid,echarts)",
+    )
+    parser.add_argument("--probe", action="store_true", help="probe each CDN URL with Range GET")
+    parser.add_argument("--strict", action="store_true", help="exit with code 2 on inconsistency/unpinned/dead URLs")
+    parser.add_argument("--constraint", default=None, help="temporary major constraint override (requires single --lib)")
+    parser.add_argument("--ignore-policy", action="store_true", help="compare against npm latest instead of _data/cdn-policy.json")
+    parser.add_argument("--exclude-scaffold", action="store_true", help="exclude agent-kit scaffold files from scanning")
+
+
+def _add_cdn_sync_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--lib",
+        action="append",
+        dest="libs",
+        help="only sync specified library (repeatable or comma-separated, e.g. mermaid)",
+    )
+    parser.add_argument("--constraint", default=None, help="temporary major constraint override, e.g. '<12' or '11' (requires single --lib)")
+    parser.add_argument("--ignore-policy", action="store_true", help="sync to npm latest instead of _data/cdn-policy.json")
+    parser.add_argument("--dry-run", action="store_true", help="preview changes without writing files")
+    parser.add_argument("--no-probe", action="store_true", help="skip Range GET reachability probe before replacing")
+    parser.add_argument(
+        "--on-missing",
+        choices=("swap", "skip", "abort"),
+        default="swap",
+        help="action when target version is missing on original CDN source (default: swap)",
+    )
+    parser.add_argument("--no-fix-dead", action="store_true", help="do not auto-swap existing 404 dead URLs")
+    parser.add_argument("--exclude-scaffold", action="store_true", help="exclude agent-kit scaffold files")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -261,15 +310,106 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("inject-home-buttons", help="inject shared home buttons into doc HTML pages")
     subparsers.add_parser("strip-home-buttons", help="remove shared home button tags from doc HTML pages")
     subparsers.add_parser("check-home-buttons", help="check whether handbook pages contain the expected home button tags")
-    subparsers.add_parser("check-cdn-versions", help="check CDN library versions (ECharts, Mermaid, SVG.js) against npm latest")
-    update_cdn = subparsers.add_parser("update-cdn-versions", help="update CDN library references to latest versions")
-    update_cdn.add_argument("--dry-run", action="store_true", help="preview changes without writing files")
+
+    manage_cdn = subparsers.add_parser(
+        "manage-cdn",
+        help="manage CDN libraries (interactive menu, check, sync, fix, major-version policy)",
+    )
+    cdn_sub = manage_cdn.add_subparsers(dest="cdn_action")
+    cdn_check = cdn_sub.add_parser("check", aliases=["status"], help="check CDN versions against policy and npm")
+    _add_cdn_check_args(cdn_check)
+    cdn_sync = cdn_sub.add_parser("sync", help="sync CDN references to policy target or override constraint")
+    _add_cdn_sync_args(cdn_sync)
+    cdn_fix = cdn_sub.add_parser("fix", help="fix inconsistent versions and 404 dead links without bumping versions")
+    cdn_fix.add_argument("--lib", action="append", dest="libs", help="only fix specified library")
+    cdn_fix.add_argument("--dry-run", action="store_true", help="preview fixes without writing files")
+    cdn_fix.add_argument("--no-probe", action="store_true", help="skip Range GET reachability probe")
+    cdn_fix.add_argument("--on-missing", choices=("swap", "skip", "abort"), default="swap")
+    cdn_fix.add_argument("--exclude-scaffold", action="store_true", help="exclude agent-kit scaffold files")
+    cdn_policy = cdn_sub.add_parser("policy", help="view or update _data/cdn-policy.json major-version constraints")
+    policy_sub = cdn_policy.add_subparsers(dest="policy_action")
+    policy_list = policy_sub.add_parser("list", help="show current major-version policy (default)")
+    policy_list.add_argument("--exclude-scaffold", action="store_true", help="exclude agent-kit scaffold files")
+    policy_set = policy_sub.add_parser("set", help="set major-version constraint for one library")
+    policy_set.add_argument("lib", help="library name (e.g. mermaid, echarts, svg.js)")
+    policy_set.add_argument("constraint", help="major constraint: latest, 11, 11.x, <12, <=11")
+    policy_set.add_argument("--reason", default=None, help="optional reason note stored in _data/cdn-policy.json")
+
+    check_cdn = subparsers.add_parser(
+        "check-cdn-versions",
+        help="compatible alias of 'manage-cdn check'",
+    )
+    _add_cdn_check_args(check_cdn)
+    update_cdn = subparsers.add_parser(
+        "update-cdn-versions",
+        help="compatible alias of 'manage-cdn sync'",
+    )
+    _add_cdn_sync_args(update_cdn)
+
     subparsers.add_parser("list-handbooks", help="list registered handbooks")
     subparsers.add_parser("add-handbook", help="interactive add handbook entry")
     subparsers.add_parser("edit-handbook", help="interactive edit handbook entry")
     subparsers.add_parser("remove-handbook", help="interactive remove handbook entry")
     subparsers.add_parser("menu", help="open interactive menu")
     return parser
+
+
+def _dispatch_cdn_check(args: argparse.Namespace) -> int:
+    return cmd_check_cdn_versions(
+        probe=getattr(args, "probe", False),
+        strict=getattr(args, "strict", False),
+        libs=getattr(args, "libs", None),
+        ignore_policy=getattr(args, "ignore_policy", False),
+        constraint_override=getattr(args, "constraint", None),
+        include_scaffold=not getattr(args, "exclude_scaffold", False),
+    )
+
+
+def _dispatch_cdn_sync(args: argparse.Namespace) -> int:
+    return cmd_update_cdn_versions(
+        dry_run=getattr(args, "dry_run", False),
+        probe=not getattr(args, "no_probe", False),
+        on_missing=getattr(args, "on_missing", "swap"),
+        fix_dead=not getattr(args, "no_fix_dead", False),
+        libs=getattr(args, "libs", None),
+        constraint_override=getattr(args, "constraint", None),
+        ignore_policy=getattr(args, "ignore_policy", False),
+        include_scaffold=not getattr(args, "exclude_scaffold", False),
+    )
+
+
+def _dispatch_manage_cdn(args: argparse.Namespace) -> int:
+    action = getattr(args, "cdn_action", None)
+    if action is None:
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            return run_cdn_menu()
+        print("未检测到交互式终端，已执行默认版本检查（可用 `manage-cdn --help` 查看子命令）。\n")
+        return cmd_check_cdn_versions()
+    if action in ("check", "status"):
+        return _dispatch_cdn_check(args)
+    if action == "sync":
+        return _dispatch_cdn_sync(args)
+    if action == "fix":
+        return cmd_fix_cdn_references(
+            dry_run=getattr(args, "dry_run", False),
+            probe=not getattr(args, "no_probe", False),
+            on_missing=getattr(args, "on_missing", "swap"),
+            libs=getattr(args, "libs", None),
+            include_scaffold=not getattr(args, "exclude_scaffold", False),
+        )
+    if action == "policy":
+        p_action = getattr(args, "policy_action", None)
+        if p_action in (None, "list"):
+            return cmd_show_cdn_policy(
+                include_scaffold=not getattr(args, "exclude_scaffold", False)
+            )
+        if p_action == "set":
+            return cmd_set_cdn_policy(
+                lib=args.lib,
+                constraint=args.constraint,
+                reason=args.reason,
+            )
+    return 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -301,10 +441,12 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_strip_home_buttons()
     if command == "check-home-buttons":
         return cmd_check_home_buttons()
+    if command == "manage-cdn":
+        return _dispatch_manage_cdn(args)
     if command == "check-cdn-versions":
-        return cmd_check_cdn_versions()
+        return _dispatch_cdn_check(args)
     if command == "update-cdn-versions":
-        return cmd_update_cdn_versions(dry_run=getattr(args, "dry_run", False))
+        return _dispatch_cdn_sync(args)
     if command == "list-handbooks":
         return print_registry()
     if command == "add-handbook":

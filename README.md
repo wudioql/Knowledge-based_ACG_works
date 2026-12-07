@@ -152,8 +152,9 @@ python scripts/project_tools.py generate
 python scripts/project_tools.py check-home-buttons
 python scripts/project_tools.py check-links
 python scripts/project_tools.py strip-home-buttons
-python scripts/project_tools.py check-cdn-versions
-python scripts/project_tools.py update-cdn-versions --dry-run
+python scripts/project_tools.py manage-cdn
+python scripts/project_tools.py manage-cdn check
+python scripts/project_tools.py manage-cdn sync --dry-run
 ```
 
 ---
@@ -251,7 +252,7 @@ GitHub Pages 工作流会自动完成：
 
 ---
 
-## CDN 外部库版本管理
+## CDN 外部库管理
 
 项目中的部分手册使用了 CDN 引入的外部 JS 库：
 
@@ -259,25 +260,34 @@ GitHub Pages 工作流会自动完成：
 - **Mermaid**（流程图）
 - **SVG.js**（SVG 动画）
 
-### 检查当前版本
+### 打开交互式管理或检查状态
 
 ```bash
-python scripts/project_tools.py check-cdn-versions
+# 打开 CDN 库管理子菜单（或主菜单选 4）
+python scripts/project_tools.py manage-cdn
+
+# 对照 _data/cdn-policy.json 大版本策略检查版本（可选 --lib / --probe / --strict）
+python scripts/project_tools.py manage-cdn check
 ```
 
-自动从 npm registry 查询最新版本，并与仓库中实际引用的版本逐一对比。
+支持在 `_data/cdn-policy.json` 中为单个库配置大版本约束（`latest`、`11` / `11.x`、`<12`、`<=11`），写入代码时始终锁定到满足约束的最新三位稳定版（`x.y.z`），默认连同 `agent-kit` 起步骨架一起同步（可加 `--exclude-scaffold` 排除）。
 
-### 一键升级到最新版本
+### 策略管理、同步与异常修复
 
 ```bash
-# 先预览变更（不写入文件）
-python scripts/project_tools.py update-cdn-versions --dry-run
+# 查看 / 修改单库大版本策略
+python scripts/project_tools.py manage-cdn policy
+python scripts/project_tools.py manage-cdn policy set mermaid "<12" --reason "保持 11.x 视觉"
 
-# 确认无误后执行替换
-python scripts/project_tools.py update-cdn-versions
+# 按策略同步（先预览再执行；支持 --lib 与 --constraint 临时覆盖升降级）
+python scripts/project_tools.py manage-cdn sync --dry-run
+python scripts/project_tools.py manage-cdn sync
+
+# 仅修复跨源版本不一致或 404 死链（不升降级）
+python scripts/project_tools.py manage-cdn fix --dry-run
 ```
 
-也可以在交互式菜单中选择"检查 CDN 库版本"（编号 4），检查完成后会提示是否直接执行升级。
+旧命令 `check-cdn-versions` 与 `update-cdn-versions` 继续保留兼容，并支持相同参数。
 
 ---
 

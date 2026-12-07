@@ -14,8 +14,8 @@
       'https://fastly.jsdelivr.net/npm/@svgdotjs/svg.js@3.2.8/dist/svg.min.js'
     ],
     mermaid: [
-      'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs',
-      'https://fastly.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
+      'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs',
+      'https://fastly.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs'
     ]
   };
   var libPromises = Object.create(null);
@@ -562,6 +562,10 @@
         mermaid.initialize({
           startOnLoad: false,
           theme: 'base',
+          // 锁定 Mermaid 11.x 默认布局与视觉（12.x 默认改为 elk / neo / 120px 节点宽）
+          layout: 'dagre',
+          look: 'classic',
+          flowchart: { minNodeWidth: 0, wrappingWidth: 200 },
           securityLevel: 'loose',
           themeVariables: {
             primaryColor: pal[0],
