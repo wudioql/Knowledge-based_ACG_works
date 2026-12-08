@@ -230,12 +230,15 @@ python scripts/project_tools.py strip-home-buttons
 - 本地可先注入到源码中，便于预览最终效果
 - CI 部署前会再次执行注入
 - 因为注入逻辑是幂等的，重复执行不会导致按钮标签不断叠加
-### 6.1 改 `_shared/home-button.css` 时要连带同步的东西
-`agent-kit/` 里那份「右下角保留区」的尺寸是从这个 CSS 抄来的（桌面 `bottom 5.5rem / right 1.5rem / 48×48`，`max-width:768px` 档 `4.5rem / 1rem / 42×42`）。改了它就请连带改三处，否则 kit 的检查会给出过期结论：
-- `agent-kit/acgn-handbook-builder-skill/scripts/check_float_zone.py` 里的 `ZONE` 常量表
-- `agent-kit/acgn-handbook-builder-skill/references/frontend-engineering.md` §10 的数值表
-- `agent-kit/02-ACGN手册构建规则文件.md` §6.8 里写死的尺寸与保留区
-改完跑一遍 kit 自检，它会把文档与常量对不上的地方逐条打出来（期望 `0 项不一致`）：
+### 6.1 保留区参数是单点事实，别再抄第二份
+「右下角保留区」的数值**只写在 `_shared/home-button.css` 顶部的 `:root { --reserved-* }` 里**。
+`check_float_zone.py` 直接解析这份 CSS，不再维护自己的常量表；其余文档一律只写「见
+`_shared/home-button.css` 的 `--reserved-*`」，**不写十进制**。
+
+所以改这一处就是全部：改完跑一遍 kit 自检。它会做三件事——
+（1）核对文档之间的提法是否一致；（2）核对真源 CSS 仍能被解析；
+（3）**反向断言**：文档里如果又出现 `5.5rem / 4.5rem / 88px / 48×48` 这类抄写，直接报红。
+
 ```bash
 python3 agent-kit/tools/check_doc_consistency.py
 ```

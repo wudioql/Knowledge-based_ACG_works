@@ -211,7 +211,7 @@ python scripts/project_tools.py manage-cdn fix --dry-run
 | | 判什么 | 写什么 | 依赖 |
 |---|---|---|---|
 | `project_tools.py` | 仓库级一致性：注册表、首页生成、返回按钮注入、本地链接、CDN 版本 | `index.html`、`_data/project-metrics.json`、`_data/cdn-policy.json`、`doc/**/*.html` 的按钮标签、CDN 版本号 | 标准库 |
-| `agent-kit/` 的六个脚本 | 单本手册的内部质量：结构、编号、链接、索引覆盖、右下角保留区、渲染态版式比对、真实浏览器运行时项 | 只写报告，默认落 `.agent-audits/`（在站点仓库里会自动避开 `doc/`） | 前四个只需 Python 3 标准库；后两个要 node + playwright，缺则记 SKIP |
+| `agent-kit/` 的七支脚本 | 单本手册的内部质量：结构、编号、链接、索引覆盖、右下角保留区、渲染态版式比对、真实浏览器运行时项 | 只写报告，默认落 `.agent-audits/`（在站点仓库里会自动避开 `doc/`） | 静态五支只需 Python 3 标准库（无借口 SKIP）；运行时两支要 node + playwright，缺则记 SKIP |
 
 三条边界：
 - 两套工具互不调用：`agent-kit` 不改 `doc/` 下任何页面，项目工具常规校验（`verify`）也不读 `agent-kit/`

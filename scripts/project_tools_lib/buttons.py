@@ -3,7 +3,16 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .common import CSS_TAG_RE, DOCS_ROOT, HOME_BUTTON_CSS, HOME_BUTTON_JS, JS_TAG_RE, ROOT, print_items
+from .common import (
+    CSS_TAG_RE,
+    DOCS_ROOT,
+    HOME_BUTTON_CSS,
+    HOME_BUTTON_JS,
+    JS_TAG_RE,
+    ROOT,
+    print_items,
+    write_if_changed,
+)
 
 
 def compute_prefix(path):
@@ -70,6 +79,7 @@ def cmd_inject_home_buttons() -> int:
 
     summary = {
         "files": len(html_files),
+        "written": 0,
         "css_inserted": 0,
         "css_updated": 0,
         "css_deduped": 0,
@@ -90,7 +100,9 @@ def cmd_inject_home_buttons() -> int:
             text = path.read_text(encoding="utf-8")
             text, css_status = normalize_tag_block(text, CSS_TAG_RE, css_tag, "</head>")
             text, js_status = normalize_tag_block(text, JS_TAG_RE, js_tag, "</body>")
-            path.write_text(text, encoding="utf-8")
+            # 内容不变就不写盘：重复注入必须做到零写入（mtime 也不能变）
+            if write_if_changed(path, text):
+                summary["written"] += 1
             summary[f"css_{css_status}"] += 1
             summary[f"js_{js_status}"] += 1
 
@@ -104,7 +116,7 @@ def cmd_inject_home_buttons() -> int:
 
     print("Home button injection summary")
     print("=" * 29)
-    print(f"处理页面数：{summary['files']}")
+    print(f"处理页面数：{summary['files']}（实际写盘 {summary['written']}）")
     print(
         "CSS -> inserted: {css_inserted}, updated: {css_updated}, deduped: {css_deduped}, ok: {css_ok}".format(
             **summary
@@ -140,7 +152,7 @@ def cmd_strip_home_buttons() -> int:
         if css_count or js_count:
             new_text = new_text.replace("\n\n</head>", "\n</head>")
             new_text = new_text.replace("\n\n</body>", "\n</body>")
-            path.write_text(new_text, encoding="utf-8")
+            write_if_changed(path, new_text)
         stripped_css += css_count
         stripped_js += js_count
 

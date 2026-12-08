@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SK = ROOT / 'acgn-handbook-builder-skill'
 SCRIPTS = SK / 'scripts'
 SCAFFOLD = SK / 'assets' / 'scaffold'
+SITE_ROOT = ROOT.parent  # 站点仓库根（ROOT 是 agent-kit/）；独立安装 skill 时没有 _shared/home-button.css
 
 DOCS = {
     '01': ROOT / '01-ACGN手册构建委托模板.md',
@@ -27,6 +28,10 @@ DOCS = {
     'root-README': ROOT / 'README.md',
     'skill-README': SK / 'README.md',
     'SKILL': SK / 'SKILL.md',
+    # 站点侧：这两份以前不在核对范围里，恰恰写着「改了要连带改三处」这类会过期的话
+    'site-CONTRIBUTING': SITE_ROOT / 'CONTRIBUTING.md',
+    'site-ARCHITECTURE': SITE_ROOT / 'ARCHITECTURE.md',
+    'site-home-button-css': SITE_ROOT / '_shared' / 'home-button.css',
 }
 for p in sorted((SK / 'references').glob('*.md')):
     DOCS['ref:' + p.stem] = p
@@ -34,7 +39,10 @@ for p in sorted((SK / 'assets' / 'workbench').glob('*.md')):
     DOCS['wb:' + p.stem] = p
 
 # 不进 verify_all 的独立入口：判「注册表文案」而非「一本手册目录」，独立安装 skill 时没有注册表只能 SKIP
-STANDALONE = {'check_handbook_entry.py'}
+# 独立入口：不在 verify_all.sh 的步里，因此不从静态层脚本数里数。
+# check_identity_source.py 判的是 THEME-SOURCE 注释块（C10），是 12d 的前置说明，
+# 不参与 PASS/FAIL——把它算进「静态层 5 个脚本」会让那个数字又与代码不符。
+STANDALONE = {'check_handbook_entry.py', 'check_identity_source.py'}
 
 TXT = {k: (v.read_text(encoding='utf-8') if v.exists() else '') for k, v in DOCS.items()}
 VERBOSE = '--verbose' in sys.argv
@@ -55,16 +63,33 @@ def code_truth():
     t = {}
     va = (SCRIPTS / 'verify_all.sh').read_text(encoding='utf-8')
     t['static_steps'] = len(re.findall(r'^run_static ', va, re.M))
+    # 提示项单独计数：跑得出结论但不计分（现为 12d）。
+    t['advisory_steps'] = len(re.findall(r'^run_advisory ', va, re.M))
     t['runtime_steps'] = len(re.findall(r'^echo "▶ ', va, re.M))
-    t['steps'] = t['static_steps'] + t['runtime_steps']
+    # 总步数 = 计分步（静态 + 运行时）；提示项另列，不进 PASS/FAIL
+    t['steps'] = t['static_steps'] + t['runtime_steps'] + t['advisory_steps']
     ba = (SCRIPTS / 'browser_audit.mjs').read_text(encoding='utf-8')
     t['viewports'] = [int(x) for x in re.findall(r"width:\s*(\d+)", ba.split('const VIEWPORTS')[1].split('];')[0])]
     t['ch_warn'], t['ch_fail'] = int(re.search(r"measure\.ch > (\d+)", ba).group(1)), int(re.search(r"measure\.ch > (\d+) \? 'FAIL'", ba).group(1))
-    fz = (SCRIPTS / 'check_float_zone.py').read_text(encoding='utf-8')
-    z = re.search(r"ZONE = \{(.*?)\n\}", fz, re.S).group(1)
-    t['zone'] = {}
-    for band in re.finditer(r"'(\w+)': dict\(([^)]*)\)", z):
-        t['zone'][band.group(1)] = {k: float(v) for k, v in re.findall(r"(\w+)=([\d.]+)", band.group(2))}
+    # 保留区数值的真源是站点 _shared/home-button.css 的 --reserved-*；
+    # check_float_zone.py 只负责解析它，不再自带常量表。
+    home_css = SITE_ROOT / '_shared' / 'home-button.css'
+    css_text = home_css.read_text(encoding='utf-8') if home_css.exists() else ''
+    rv = {m.group(1): m.group(2).strip()
+          for m in re.finditer(r'(--reserved-[\w-]+)\s*:\s*([^;}]+)', css_text)}
+
+    def _px(name):
+        m = re.fullmatch(r'([0-9.]+)(px|rem|em)', rv.get(name, ''))
+        return float(m.group(1)) * (16.0 if m.group(2) in ('rem', 'em') else 1.0) if m else None
+
+    t['zone'] = {
+        band: {k: _px(var) for k, var in (
+            ('bottom', '--reserved-bottom' + sfx), ('right', '--reserved-right' + sfx),
+            ('size', '--reserved-size' + sfx), ('gap_above', '--reserved-gap-above'),
+            ('gap_below', '--reserved-gap-below'))}
+        for band, sfx in (('desktop', ''), ('mobile', '-mobile'))
+    }
+    t['zone_source'] = str(home_css)
     ls = (SCRIPTS / 'check_layout_similarity.mjs').read_text(encoding='utf-8')
     t['bands'] = [int(x) for x in re.findall(r"width:\s*(\d+)", ls.split('const BANDS')[1].split('];')[0])]
     t['axes'] = len(re.findall(r"\['[^']+', '\w+'\]", ls.split('const AXES = [')[1].split('];')[0]))
@@ -142,13 +167,16 @@ def yaml_leaves(text: str, start: str, end: str):
 T = code_truth()
 
 # ---------- 1. 步数与脚本清单 ----------
-n_check = len([q for q in SCRIPTS.glob('check_*.py') if q.name not in STANDALONE])
+# 静态层有 4 个「计分」脚本；12d 是提示项（run_advisory），identity-source 是独立入口。
+n_check = len([q for q in SCRIPTS.glob('check_*.py')
+               if q.name not in STANDALONE and not q.name.startswith('check_visual_identity')])
 # 静态层脚本数不再硬编码：它以 verify_all 的 run_static 次数为真源，再要求
 # scripts/check_*.py 的数量与之一致。这样新增一个静态检查只改一处，不会出现
 # 「代码 5 个、断言写 4 个」这种只有 CI 才发得出来的假阳性。
 chk('静态层脚本数 = verify_all 的 run_static 次数',
     T['static_steps'] == n_check and n_check >= 4,
-    f"静态层脚本 {n_check} 个（另有 {len(STANDALONE)} 个独立入口不计入）· run_static {T['static_steps']}")
+    f"计分静态脚本 {n_check} 个 · run_static {T['static_steps']} · "
+    f"提示项 {T['advisory_steps']}（12d）· 独立入口 {len(STANDALONE)}")
 n_static = T['static_steps']
 for key in TXT:
     for i, ln in lines_of(key):
@@ -389,10 +417,42 @@ for key in TXT:
                              f'{exp_ranges["bottom"][1][0]}–{exp_ranges["bottom"][1][1]}（窄屏）')
 chk('保留区常量单点定义', int(mz['size']) == 42 and int(dz['size']) == 48,
     f"桌面 {dz['size']} · 窄屏 {mz['size']}")
-for key in ('ref:frontend-engineering', '02'):
+
+# 反向断言①：真源必须真的被解析到。CSS 缺失/改坏时，上面的检查会因为「读不到」而变成
+# 空过（None 已在这里被 int() 炸掉）——这里显式再用一条可读的红灯兜住。
+chk('保留区真源可解析（_shared/home-button.css 的 --reserved-*）',
+    all(t_z['size'] for t_z in (dz, mz)) and 'home-button.css' in T['zone_source'],
+    f"源：{T['zone_source']}")
+
+# 反向断言②：文档里不许再抄十进制。之前实测过：把 home-button.css 的 bottom 改成 3.2rem，
+# 自检仍然 61/61 通过——因为它只核对文档之间是否一致，不核对「文档 vs CSS」。
+# 现在规定：除真源 CSS 与解析它的脚本外，任何文档都不许出现 5.5rem/4.5rem 这类保留区数值。
+_reserved_literals = re.compile(r'(?:bottom|距底)[^\d]{0,10}(?:5\.5rem|4\.5rem|88px|72px)|'
+                                r'(?:48|42)\s*[×x]\s*(?:48|42)')
+for key in TXT:
+    for i, ln in lines_of(key):
+        if 'home-button' not in ln and '保留区' not in ln:
+            continue
+        m = _reserved_literals.search(ln)
+        if m:
+            fails.append(f'{DOCS[key].name}:{i} 又抄了一份保留区数值「{m.group(0)}」——'
+                         f'只写引用（见 _shared/home-button.css 的 --reserved-*）')
+
+# 反向断言③：自检必须覆盖真源文件本身。以前 DOCS 表只收 agent-kit/**.md，
+# 于是 _shared/home-button.css 与根 CONTRIBUTING/ARCHITECTURE 都不在核对范围内。
+chk('自检覆盖根文档与保留区真源',
+    (SITE_ROOT / 'CONTRIBUTING.md') in DOCS.values() and (SITE_ROOT / '_shared' / 'home-button.css') in DOCS.values(),
+    '文档表含 CONTRIBUTING.md / ARCHITECTURE.md / _shared/home-button.css')
+# 只允许「规则文件 02」保留一份尺寸（它是能单独贴进对话的完整规则，必须自洽）；
+# skill 侧的 references 一律只写变量名引用，避免又长出一份会过期的常量。
+chk('02 写了完整保留区数值（规则文件必须自洽）',
+    f'{int(dz["size"])}×{int(dz["size"])}' in TXT['02'] and f'{int(mz["size"])}×{int(mz["size"])}' in TXT['02'],
+    f'{sorted(exp_sizes)}')
+for key in ('ref:frontend-engineering', 'ref:validation-playbook', 'SKILL', 'skill-README'):
     t = TXT[key]
-    chk(f'{key} 写了完整保留区数值（{sorted(exp_sizes)}）',
-        f'{int(dz["size"])}×{int(dz["size"])}' in t and f'{int(mz["size"])}×{int(mz["size"])}' in t, '')
+    chk(f'{key} 只引用不抄写保留区数值',
+        not (f'{int(dz["size"])}×{int(dz["size"])}' in t and f'{int(mz["size"])}×{int(mz["size"])}' in t),
+        '写了 --reserved-* 引用即可')
 
 # ---------- 9. 分层：03 不写判据阈值 ----------
 banned_in_03 = [r'60%', rf'>{T["ch_fail"]} ?字', r'88[–-]136', r'4[28]×4[28]', r'≥ ?95%', r'1\.5rem', r'≥ ?1[08] ?px']
@@ -556,7 +616,8 @@ if fails:
     for line in sorted(set(fails)):
         print('  ✗ ' + line)
 print('-' * 74)
-print(f" 基准：{T['steps']} 步（静态 {T['static_steps']} + 运行时 {T['runtime_steps']}）· 矩阵 {len(T['matrix'])} 项"
+print(f" 基准：{T['steps']} 步 = 静态 {T['static_steps']} + 运行时 {T['runtime_steps']} + 提示项 {T['advisory_steps']}"
+      f"（提示项不计分：{T['advisory_steps']} 项）· 矩阵 {len(T['matrix'])} 项"
       f" · 测度 {T['ch_warn']}/{T['ch_fail']}ch · 12c {T['axes']} 轴（FAIL {T['fail_axes']} / WARN {T['warn_axes']}，"
       f"命中线 {int(T['axis_ratio'] * 100)}%，每轴 ≥{T['min_groups']} 组）· 档位 {T['bands']} / {T['viewports']}"
       f" · 开关 {len(T['nav_vals'])}×{len(T['outline_vals'])}")

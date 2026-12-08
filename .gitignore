@@ -26,9 +26,15 @@ __pycache__/
 .agent-audits/
 
 # 依赖（如果有）
-# node_modules/
-# package.json
-# package-lock.json
+# 2026-12：这三行原本是注释状态，导致 npm i -D playwright 之后
+# `git add -A` 把 179 个 node_modules 文件反复提交进仓库（两次）。
+# 渲染层脚本需要 playwright，但依赖内容不该入库；声明留在 package.json。
+# 注意：用 `git reset --hard <旧提交>` 重建历史时，本文件会被一起回滚——
+# 重建完要复查这三行是否还在。
+node_modules/
+# package.json 保留入库：它只有 playwright 一条声明，是渲染层脚本的依赖契约。
+# 锁文件不入库——它会把解析结果固化，而这个仓库并不靠它复现构建。
+package-lock.json
 
 # 编译输出（如果有）
 # dist/

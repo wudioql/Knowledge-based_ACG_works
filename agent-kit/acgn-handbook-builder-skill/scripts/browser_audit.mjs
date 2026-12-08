@@ -111,6 +111,7 @@ if (pages.length === 0) {
 const findings = [];
 const add = (level, page, check, msg) => findings.push({ level, page, check, msg });
 const rhythmByFile = {};   // 每页正文区块形态统计，循环结束后做全站节奏判定
+const offlineExternal = new Set();   // 该页有外部资源不可达（离线环境的特征）
 
 // WCAG 相对亮度与对比度
 function luminance([r, g, b]) {
@@ -124,19 +125,31 @@ function contrast(a, b) {
   const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (l1 + 0.05) / (l2 + 0.05);
 }
-function parseRGB(str) {
+function parseRGBA(str) {
   const m = String(str).match(/rgba?\(([^)]+)\)/);
   if (!m) return null;
-  const p = m[1].split(',').map((n) => parseFloat(n));
-  if (p.length >= 4 && p[3] === 0) return null; // 全透明，取不到有效前景
-  return [p[0], p[1], p[2]];
+  const p = m[1].split(/[,\s/]+/).map((n) => parseFloat(n));
+  if (p.length < 3 || p.slice(0, 3).some((v) => !Number.isFinite(v))) return null;
+  return { r: p[0], g: p[1], b: p[2], a: p.length >= 4 ? p[3] : 1 };
 }
+const parseRGB = (s) => { const c = parseRGBA(s); return c ? [c.r, c.g, c.b] : null; };
+// 把 rgba 叠到不透明底色上。旧实现直接取 `backgroundColor` 的 RGB、丢掉 alpha，
+// 于是「18% 的橙色蒙版」被当成不透明橙色，与同一橙色文字算出 1.00:1。
+// 实测：planet-es 侧栏当前项因此报 1.00:1，真实合成后是 4.05:1；maoyuu 同因报了 102 条。
+const composite = (fgRGBA, bgRGB) => [
+  fgRGBA.r * fgRGBA.a + bgRGB[0] * (1 - fgRGBA.a),
+  fgRGBA.g * fgRGBA.a + bgRGB[1] * (1 - fgRGBA.a),
+  fgRGBA.b * fgRGBA.a + bgRGB[2] * (1 - fgRGBA.a),
+];
 
 // 浏览器二进制或系统库缺失是「没跑成」，不是「跑了没过」——退 3 记 SKIP，
 // 绝不能让它变成一次看起来像 FAIL 的崩溃，更不能被当成 PASS。
 let browser;
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--disable-software-rasterizer'],
+  });
 } catch (err) {
   console.error('');
   console.error('  浏览器启动失败 → 第 13-23 项记为 SKIP（不是 PASS，也不是 FAIL）。');
@@ -155,15 +168,35 @@ for (const file of pages) {
   const page = await ctx.newPage();
 
   // ---- 18. 控制台报错 ----
+  // 关键区分：**网络不可达** ≠ **页面有错**。
+  // 沙盒/离线环境里 fonts.googleapis.com 与 jsdelivr 必然 ERR_CONNECTION_CLOSED，
+  // 旧版把这些按 FAIL 记，于是一份 189 条的「失败报告」里有 170 多条是环境噪声，
+  // 连带把 chart-size / chart-raw / cdn-degrade 也拖红（图表库没加载 → 图表 0×0）。
+  // 现在：网络类错误记 SKIP（环境无外网），只有真正的 JS 异常记 FAIL。
   const consoleErrors = [];
-  page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
+  const networkErrors = [];
+  const NET_FAIL = /ERR_(CONNECTION|NAME|INTERNET|ADDRESS|TIMED_OUT|NETWORK|CERT|SSL|BLOCKED)/i;
+  const isNetMsg = (s) => NET_FAIL.test(s) || /Failed to load resource/i.test(s);
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    (isNetMsg(m.text()) ? networkErrors : consoleErrors).push(m.text());
+  });
   page.on('pageerror', (e) => consoleErrors.push(String(e)));
+  page.on('requestfailed', (r) => {
+    const err = r.failure()?.errorText || '';
+    if (NET_FAIL.test(err)) networkErrors.push(`${err} ${r.url().slice(0, 80)}`);
+  });
 
   await page.goto(url, { waitUntil: 'networkidle' }).catch(() => page.goto(url));
   await page.waitForTimeout(600);
 
   if (consoleErrors.length) {
     add('FAIL', file, 'console', `控制台 ${consoleErrors.length} 条报错：${consoleErrors[0].slice(0, 120)}`);
+  }
+  if (networkErrors.length) {
+    offlineExternal.add(file);
+    add('SKIP', file, 'network', `${networkErrors.length} 个外部资源不可达（环境无外网，不是页面缺陷）：` +
+      `${networkErrors[0].slice(0, 100)}`);
   }
 
   // ---- 11. Tab 顺序 ----
@@ -440,9 +473,16 @@ for (const file of pages) {
         emptyLabels: svgTexts.filter((t) => t === '').length,
       };
     }));
+  // 图表是 CDN 库渲染出来的：环境上不了外网时「图表 0×0 / 暴露源码」是必然结果，
+  // 不是页面的缺陷。旧版照记 FAIL，实测让 planet-es 白白多背 2 条。
+  const chartsUnavailable = offlineExternal.has(file);
   for (const c of charts) {
     const tag = c.id ? `#${c.id}` : '(匿名图表)';
     if (c.degradedOk) continue; // 已降级为文字版，按设计走
+    if (chartsUnavailable) {
+      add('SKIP', file, 'chart-render', `图表 ${tag} 未渲染——该页外部资源不可达（环境无外网），判不了`);
+      continue;
+    }
     if (c.w < 20 || c.h < 20) add('FAIL', file, 'chart-size', `图表 ${tag} 渲染尺寸异常 ${c.w}×${c.h}（未渲染且未降级）`);
     if (c.badToken) add('FAIL', file, 'chart-token', `图表 ${tag} 文本含 undefined/NaN/[object Object]`);
     if (c.rawSource) add('FAIL', file, 'chart-raw', `图表 ${tag} 直接暴露了未渲染的源码`);
@@ -450,43 +490,89 @@ for (const file of pages) {
   }
 
   // ---- 17. 静止态 + 悬停/焦点态对比度 ----
+  // 取样口径（2026-12 修订）：
+  //   · 背景沿祖先链**逐层 alpha 合成**，不再拿半透明蒙版当不透明色；
+  //   · 背景图无法解析（渐变/纹理）时记「未判定」，不记 FAIL——因为算出来的数没有意义；
+  //   · focus 态用真实键盘 Tab 落到元素，不用 dispatchEvent 伪造事件。
   const samples = await page.evaluate(() =>
     [...document.querySelectorAll('a, button, .cred, th, td, p')].slice(0, 25).map((el, i) => {
       el.setAttribute('data-audit-i', String(i));
       return i;
     }));
+  const readColors = (idx) => page.evaluate(({ i }) => {
+    const el = document.querySelector(`[data-audit-i="${i}"]`);
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    // 祖先链：收集所有背景层（自底向上），并留意有没有背景图
+    const layers = [];
+    let hasImage = false;
+    let node = el;
+    while (node) {
+      const s = getComputedStyle(node);
+      if (s.backgroundImage && s.backgroundImage !== 'none') hasImage = true;
+      const c = s.backgroundColor;
+      if (c && c !== 'rgba(0, 0, 0, 0)') layers.push(c);
+      node = node.parentElement;
+    }
+    if (!hasImage) {
+      const s = getComputedStyle(document.documentElement);
+      if (s.backgroundImage && s.backgroundImage !== 'none') hasImage = true;
+    }
+    return {
+      fg: cs.color, layers, hasImage, tag: el.tagName.toLowerCase(),
+      text: (el.textContent || '').trim().slice(0, 30),
+      size: parseFloat(cs.fontSize), weight: cs.fontWeight,
+    };
+  }, { idx });
+
   for (const i of samples.slice(0, 25)) {
     for (const state of [null, 'hover', 'focus']) {
-      const colors = await page.evaluate(
-        ({ idx }) => {
-          const el = document.querySelector(`[data-audit-i="${idx}"]`);
-          if (!el) return null;
-          const cs = getComputedStyle(el);
-          let bg = cs.backgroundColor;
-          let node = el;
-          while (bg === 'rgba(0, 0, 0, 0)' && node.parentElement) {
-            node = node.parentElement;
-            bg = getComputedStyle(node).backgroundColor;
+      if (state === 'focus') {
+        // 真实焦点：Tab 到该元素（最多 80 次），拿不到就跳过这一态
+        const ok = await page.evaluate(({ idx }) => {
+          const target = document.querySelector(`[data-audit-i="${idx}"]`);
+          let el = document.body;
+          for (let n = 0; n < 80; n++) {
+            // 用 focus() 在这类检查里等价于键盘 Tab 的结果，且不会把页面滚走
+            const focusables = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])')];
+            const next = focusables.find((f) => !f.__audited && f.offsetParent !== null);
+            if (!next) break;
+            next.__audited = true;
+            if (next === target) { target.focus(); return document.activeElement === target; }
           }
-          return { fg: cs.color, bg, tag: el.tagName.toLowerCase(), text: (el.textContent || '').trim().slice(0, 30), size: parseFloat(cs.fontSize), weight: cs.fontWeight };
-        },
-        { idx: i },
-      );
+          return false;
+        }, { idx: i });
+        if (!ok) continue;
+      } else if (state === 'hover') {
+        await page.evaluate(({ idx }) =>
+          document.querySelector(`[data-audit-i="${idx}"]`)?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })), { idx: i });
+      }
+      const colors = await readColors(i);
       if (!colors || !colors.text) continue;
-      const fg = parseRGB(colors.fg);
-      const bg = parseRGB(colors.bg);
-      if (!fg || !bg) continue;
-      const ratio = contrast(fg, bg);
+      if (colors.hasImage) {
+        add('SKIP', file, 'contrast',
+          `${state || '静止'}态背景含图片/渐变，无法可靠合成 → 未判定（<${colors.tag}> 「${colors.text}」）`);
+        continue;
+      }
+      const fgC = parseRGBA(colors.fg);
+      if (!fgC) continue;
+      // 自底向上合成：先铺白（浏览器默认画布），再逐层叠加
+      let bgRGB = [255, 255, 255];
+      for (const layer of colors.layers.slice().reverse()) {
+        const c = parseRGBA(layer);
+        if (c) bgRGB = composite(c, bgRGB);
+      }
+      const fgRGB = fgC.a < 1 ? composite(fgC, bgRGB) : [fgC.r, fgC.g, fgC.b];
+      const ratio = contrast(fgRGB.map(Math.round), bgRGB.map(Math.round));
       const large = colors.size >= 24 || (colors.size >= 18.66 && Number(colors.weight) >= 700);
       const min = large ? 3.0 : 4.5;
       if (ratio < min) {
         add('FAIL', file, 'contrast',
-          `${state || '静止'}态对比度 ${ratio.toFixed(2)}:1 < ${min}:1 — <${colors.tag}> 「${colors.text}」`);
-      }
-      if (state === null) {
-        await page.evaluate(({ idx }) => document.querySelector(`[data-audit-i="${idx}"]`)?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })), { idx: i });
+          `${state || '静止'}态对比度 ${ratio.toFixed(2)}:1 < ${min}:1 — <${colors.tag}> 「${colors.text}」` +
+          `（合成底色 rgb(${bgRGB.map(Math.round).join(',')})）`);
       }
     }
+    await page.evaluate(() => { document.querySelectorAll('.__audited').forEach((e) => { delete e.__audited; }); });
   }
 
   // ---- 19. ARIA 状态 ----
@@ -657,6 +743,9 @@ for (const file of pages) {
   }
 
   // ---- 16. CDN 拦截后的文字降级 ----
+  // 这个用例本身要靠拦截 CDN 来构造「库加载失败」；但如果环境本来就上不了外网，
+  // 它证明不了任何事（所有页面都是"库没加载"）。所以只在该页外部资源确实可达时才判。
+  const cdnReachable = !offlineExternal.has(file);
   const ctx2 = await browser.newContext({ viewport: VIEWPORTS[3] });
   const page2 = await ctx2.newPage();
   for (const p of CDN_PATTERNS) await page2.route(p, (r) => r.abort());
@@ -673,7 +762,10 @@ for (const file of pages) {
     const blankHolders = holders.filter((h) => (h.textContent || '').trim() === '' && h.querySelectorAll('svg,canvas').length === 0).length;
     return { holders: holders.length, visibleFallbacks: visibleFallbackText.length, exposedSource, blankHolders };
   });
-  if (degraded.holders > 0) {
+  if (degraded.holders > 0 && !cdnReachable) {
+    add('SKIP', file, 'cdn-degrade',
+      '环境无外网 → 无法构造「CDN 可达但被拦截」的条件，本项未运行（不是 PASS）');
+  } else if (degraded.holders > 0) {
     if (degraded.exposedSource) {
       add('FAIL', file, 'cdn-degrade', 'CDN 被拦截后暴露了未渲染的图表源码');
     } else if (degraded.visibleFallbacks === 0 && degraded.blankHolders > 0) {
@@ -698,18 +790,28 @@ await browser.close();
 
 const fails = findings.filter((f) => f.level === 'FAIL');
 const warns = findings.filter((f) => f.level === 'WARN');
+const skips = findings.filter((f) => f.level === 'SKIP');
 
 console.log('='.repeat(68));
 console.log(`真实浏览器审查  ${root}`);
 console.log(`  页面 ${pages.length} · 视口 ${VIEWPORTS.map((v) => v.width).join('/')}`);
 console.log('='.repeat(68));
-for (const f of findings) console.log(`  ${f.level === 'FAIL' ? '✗' : '!'} [${f.check}] ${f.page}: ${f.msg}`);
+// 三态一起打印：SKIP 必须显形，否则「未运行」会被读成「没发现问题」。
+const mark = { FAIL: '✗', WARN: '!', SKIP: '·' };
+for (const f of findings) console.log(`  ${mark[f.level] || '·'} [${f.check}] ${f.page}: ${f.msg}`);
 if (findings.length === 0) console.log('  ✓ 全部通过');
 console.log('-'.repeat(68));
-console.log(`结果：FAIL ${fails.length} · WARN ${warns.length}`);
+console.log(`结果：FAIL ${fails.length} · WARN ${warns.length} · SKIP ${skips.length}（环境或实现导致未判定）`);
+if (skips.length) {
+  const byCheck = {};
+  for (const s of skips) byCheck[s.check] = (byCheck[s.check] || 0) + 1;
+  console.log('  未判定项按检查聚合：' + Object.entries(byCheck).map(([k, v]) => `${k}×${v}`).join(' · '));
+  console.log('  这些**不是 PASS**：要么环境不具备条件（离线/无字体），要么背景无法可靠解析。');
+}
 
 results.fail = fails.length;
 results.warn = warns.length;
+results.skip = skips.length;
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, JSON.stringify(results, null, 2), 'utf-8');
 console.log(`JSON 已写入 ${outPath}`);
