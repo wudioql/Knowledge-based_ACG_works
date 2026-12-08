@@ -27,7 +27,7 @@
   --atlas-font-body: "IBM Plex Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
   --atlas-font-mono: "JetBrains Mono","SF Mono",Consolas,monospace;
 
-  --atlas-shell: 1080px;
+  --atlas-shell: 1180px;
 }
 
 * { box-sizing: border-box; }
@@ -149,11 +149,16 @@ img, svg { max-width: 100%; display: block; }
 
 .atlas-hero__grid {
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 34px;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: 28px;
   align-items: center;
   position: relative; z-index: 1;
 }
+/* Grid 子项默认 min-width:auto 会被书架内容的 min-content（~764px）撑宽，
+   导致书架列宽于视口、.atlas-hero 的 overflow:hidden 把右半截裁掉，
+   .atlas-rack 内部反而无滚动条。显式归零最小宽度，让轨道真正被视口限制。 */
+.atlas-hero__grid > * { min-width: 0; }
+.atlas-rack-area { min-width: 0; max-width: 100%; }
 .atlas-hero__copy h1 {
   margin: 7px 0 14px;
   font-family: var(--atlas-font-display);
@@ -174,7 +179,7 @@ img, svg { max-width: 100%; display: block; }
 .atlas-hero__hint { margin-top: 14px; font-size: 13.1px; color: var(--atlas-muted); }
 
 /* Domain bar */
-.atlas-domain-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.atlas-domain-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
 .atlas-domain-pill {
   border: 1px solid #c8ceda;
   background: var(--atlas-card-2);
@@ -221,12 +226,17 @@ img, svg { max-width: 100%; display: block; }
   box-shadow: var(--atlas-shadow);
   padding: 18px 18px 14px;
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 .atlas-rack {
   display: flex; gap: 12px; align-items: flex-end;
   min-height: 225px;
   padding: 6px 4px 38px;
   overflow-x: auto; scrollbar-width: thin;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Spine */
@@ -255,9 +265,9 @@ img, svg { max-width: 100%; display: block; }
 .atlas-spine__glyphs { display: flex; gap: 3px; font-size: 12.5px; opacity: 0.78; }
 .atlas-spine__body {
   writing-mode: vertical-rl; text-orientation: mixed;
-  padding: 10px 8px 6px 14px; flex: 1; position: relative; min-width: 0;
+  padding: 10px 8px 6px 14px; flex: 1 1 auto; position: relative; min-width: 0; min-height: 0;
 }
-.atlas-spine__title { font-weight: 800; font-size: 17px; letter-spacing: 0.05em; line-height: 1.28; color: var(--atlas-ink); }
+.atlas-spine__title { font-weight: 800; font-size: 16px; letter-spacing: 0.04em; line-height: 1.26; color: var(--atlas-ink); }
 .atlas-spine__ghost {
   position: absolute; right: 6px; bottom: 4px;
   writing-mode: horizontal-tb; font-family: var(--atlas-font-display);
@@ -274,22 +284,25 @@ img, svg { max-width: 100%; display: block; }
   padding: 0 9px 0 14px;
   border-top: 1px solid rgba(27,37,53,0.07); background: rgba(255,255,255,0.55);
 }
-.atlas-spine__media { display: flex; gap: 4px; }
-.atlas-spine__media i { width: 5.5px; height: 5.5px; border-radius: 50%; background: rgba(27,37,53,0.22); }
+.atlas-spine__media { display: flex; gap: 3px; flex-shrink: 0; }
+.atlas-spine__media i { width: 4.5px; height: 4.5px; border-radius: 50%; background: rgba(27,37,53,0.22); }
 .atlas-spine__media i.on { background: rgba(27,37,53,0.55); }
 .atlas-spine__tag {
-  font-family: var(--atlas-font-mono); font-size: 9.2px;
+  font-family: var(--atlas-font-mono); font-size: 8.8px;
   color: rgba(27,37,53,0.5); font-weight: 700;
   letter-spacing: 0.01em; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; max-width: 58px; text-align: right;
+  overflow: hidden; text-overflow: ellipsis;
+  flex: 1 1 auto; min-width: 0; max-width: 100%; text-align: right;
 }
 .atlas-spine.is-hidden { display: none; }
 
 /* Rack detail */
 .atlas-rack-detail {
   min-height: 92px; border-top: 1px dashed #bec6d3; padding-top: 12px;
-  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start;
+  min-width: 0;
 }
+.atlas-rack-detail > div { min-width: 0; }
 .atlas-rack-detail__title { font-weight: 800; font-size: 16.5px; margin: 0 0 3px; }
 .atlas-rack-detail__summary { margin: 0; color: var(--atlas-ink-soft); font-size: 13.5px; }
 .atlas-rack-detail__tags { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
@@ -390,6 +403,7 @@ img, svg { max-width: 100%; display: block; }
 .atlas-wi-disciplines {
   flex-basis: 100%;
 }
+.atlas-wi-group--domain { justify-content: center; }
 .atlas-wi-group--medium {
   flex: 1 1 auto;
   margin-top: 2px;
@@ -558,10 +572,12 @@ img, svg { max-width: 100%; display: block; }
 
 /* Responsive */
 @media (max-width: 980px) {
-  .atlas-hero__grid { grid-template-columns: 1fr; align-items: start; }
+  .atlas-hero__grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .atlas-works-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
+  .atlas-rack-detail { grid-template-columns: minmax(0, 1fr); }
+  .atlas-rack-detail__cta { justify-self: start; }
   .atlas-nav-toggle { display: inline-flex; }
   .atlas-nav {
     display: none;
@@ -581,9 +597,10 @@ img, svg { max-width: 100%; display: block; }
 @media (max-width: 520px) {
   .atlas-rack { gap: 10px; }
   .atlas-spine { flex-basis: 72px; width: 72px; height: 198px; }
-  .atlas-spine__title { font-size: 15.5px; }
+  .atlas-spine__title { font-size: 14.5px; }
   .atlas-spine__sub { display: none; }
-  .atlas-rack-detail { grid-template-columns: 1fr; }
+  .atlas-spine__media { display: none; }
+  .atlas-rack-detail { grid-template-columns: minmax(0, 1fr); }
   .atlas-rack-meta { margin-left: 0; width: 100%; }
   .atlas-work-row__extra { grid-template-columns: 1fr; }
 }
@@ -597,7 +614,7 @@ img, svg { max-width: 100%; display: block; }
 /* Filter polish pass — catalog control trays */
 .atlas-domain-bar {
   padding: 10px;
-  gap: 8px;
+  gap: 7px;
   margin-bottom: 10px;
   border: 1px solid rgba(255,255,255,0.72);
   border-radius: 18px;
@@ -614,7 +631,7 @@ img, svg { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 7px 13px 7px 11px;
+  padding: 7px 11px 7px 10px;
   border-radius: 999px;
   border-width: 1px;
   box-shadow:
