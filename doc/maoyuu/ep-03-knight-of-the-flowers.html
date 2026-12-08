@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
 <header class="brand">
   <div class="brand__inner">
@@ -31,7 +32,7 @@
     <div class="rail__nav" data-nav-mount data-active="ep-03"></div>
   </aside>
 
-  <main class="folio">
+  <main id="main" tabindex="-1" class="folio">
     <section class="spread" id="overview">
       <div class="spread__eyebrow">外传 · Episode 2 · 2012.12.22 刊（外传最终刊）</div>
       <div class="spread__vol">外传 第3卷（原作 Episode 2）</div>
@@ -82,18 +83,18 @@ graph TD
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>湖畔修道会的改革</h4>
+          <p class="as-h4">湖畔修道会的改革</p>
           <p>女骑士与圣王女所在的湖畔修道会，代表回归本真信仰、对抗教会世俗化的力量；女骑士甚至被认作“圣人”。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>韦伯与权威类型</h4>
+          <p class="as-h4">韦伯与权威类型</p>
           <p>韦伯《新教伦理》(1905) 与<strong>三种权威（传统／魅力／法理）</strong>论；托克维尔论宗教与市民社会；“因信称义”的去中介化逻辑。</p>
           <a class="ref" href="references.html#reformation">→ 参考：宗教改革</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>路德与宗教改革</h4>
+          <p class="as-h4">路德与宗教改革</p>
           <p>1517年<strong>马丁·路德</strong>《九十五条论纲》；加尔文的<strong>预定论</strong>；改革催生新教诸派、瓦解教会一统权威，并经由<strong>印刷术</strong>迅速扩散，重塑近代欧洲。</p>
         </div>
       </div>
@@ -117,18 +118,18 @@ graph TD
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>被尊为圣人的女骑士</h4>
+          <p class="as-h4">被尊为圣人的女骑士</p>
           <p>女骑士以信仰与武勇，被湖畔修道会认作“圣人”；她以女性之身在封建与教权中开辟出独特的影响力。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>魅力型权威与性别</h4>
+          <p class="as-h4">魅力型权威与性别</p>
           <p>韦伯<strong>“魅力型权威（Charisma）”</strong>可超越传统等级；性别史论<strong>“例外女性”</strong>如何借宗教/王权正当性获得公共舞台。</p>
           <a class="ref" href="references.html#joan">→ 参考：贞德</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>贞德与女性宗教人物</h4>
+          <p class="as-h4">贞德与女性宗教人物</p>
           <p><strong>圣女贞德</strong>（1412–1431）以信仰号召解奥尔良之围、助查理七世加冕，终被火刑、后封圣；她象征<strong>“以信仰正当性突破性别与出身”</strong>的极致原型。</p>
         </div>
       </div>
@@ -142,7 +143,7 @@ graph TD
       然而正如主线第3卷所示，火器正在贬损骑士的价值——<strong>封建的荣誉，终将被中央集权的纪律取代</strong>。
     </p>
     <div class="kp">
-      <div class="kp__head"><span class="tag t-pol">政治</span><span class="tag t-hist">历史</span><h3 class="kp__name" style="margin:0">封建契约与骑士精神</h3></div>
+      <div class="kp__head"><span class="tag t-pol">政治</span><span class="tag t-hist">历史</span><p class="as-h3" class="kp__name" style="margin:0">封建契约与骑士精神</p></div>
       <p class="kp__body">
         <strong>封建制（Feudalism）</strong>以土地（采邑）换军役，领主—附庸关系是<strong>契约性、互惠性</strong>的；
         <strong>骑士精神（Chivalry）</strong>是其道德外衣（忠诚、勇武、护弱、信诺）。但火器与常备军兴起后，

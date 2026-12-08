@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -56,11 +57,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>月飨祭（学园祭）篇</h2>
+      <h1>月飨祭（学园祭）篇</h1>
       <p>远月学园一年一度的学园祭"月飨祭"，各宿舍开设摊位竞争营业额。这是远月学园最盛大的活动，也是学生们展示实力的舞台。创真在极星寮摊位推出各种创意料理，与来自各宿舍的强手们展开激烈竞争。月飨祭期间，创真不断进化，推出了多道令人惊叹的料理，最终极星寮摊位取得了惊人的营业成绩。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>Moon Festival Arc</span>
@@ -454,7 +455,7 @@
 
         <h3>料理知识</h3>
         <p>时雨煮（時雨煮/しぐれに）是日本传统的保存料理（保存食/ほぞんしょく），起源于江户时代。其名称"时雨"取自日本晚秋时节的阵雨（時雨/しぐれ），寓意在食材丰富的秋季制作，保存至冬季食用。</p>
-        <p>时雨煮的基本做法是将小鱼（如小鲭鱼、小�的刀鱼、沙丁鱼等）或肉类用酱油、砂糖、生姜等调味料煮至水分收干。糖分和盐分的高浓度起到了天然的防腐作用，在冷藏技术不发达的江户时代，这是保存食材的重要方法。</p>
+        <p>时雨煮的基本做法是将小鱼（如小鲭鱼、小刀鱼、沙丁鱼等）或肉类用酱油、砂糖、生姜等调味料煮至水分收干。糖分和盐分的高浓度起到了天然的防腐作用，在冷藏技术不发达的江户时代，这是保存食材的重要方法。</p>
         <p>时雨煮的技法要点：</p>
         <ul>
           <li><strong>食材选择：</strong>常用小鲭鱼（小鯖/こさば）、刀鱼（タチウオ）、蛤蜊（あさり）等。爱知县知多地区以蛤蜊时雨煮闻名</li>
@@ -695,7 +696,7 @@
     </article>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <a href="arc-05-stagiaire.html" class="nav-prev">上一篇：实习篇</a>
       <a href="arc-07-train.html" class="nav-next">下一篇：远月列车篇</a>
     </nav>

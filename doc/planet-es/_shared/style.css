@@ -1,3 +1,18 @@
+/* THEME-SOURCE —— 视觉身份六位的来源（机器可读，由 agent-kit/tools/check_identity_source.py 核对）
+
+   为什么写在这里：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」和「为了不撞而调的数」。
+   这七行是那份理由的存档。改任何一位之前先改这里；只改数字不改理由 = 回到「为差异化而差异化」。
+   格式：键: 值 | 理由（竖线前是 12d 会量到的取值，竖线后是它在作品里对应的具体物）
+
+   metaphor: 轨道遥测面板与任务工单
+   type-contrast: 2–4（3.6×） | 取自遥测读数的等宽大字与工单说明的小字，对应「仪表盘上最该先看哪个数字」
+   typeface: 无衬线 | 取自航天工业的标识系统与终端界面都是无衬线，衬线会像报告而不像面板
+   ground: 浅（#DCECF3） | 取自空间站内部墙面的舱内冷白照明
+   radius: 微圆 | 取自仪表与屏幕的倒角，工业设备不会做成完全直角也不会做成药丸
+   hue: 橙 | 取自宇航服的橙色与警示灯，在冷白舱内是唯一高饱和色
+   motion: 过渡 | 取自面板指示灯的渐变与悬停；不做入场，因为仪表盘应当一直在那里
+*/
+
 /* ==========================================================================
    星空清理者 · 知识手册 —— 作品专属样式
    视觉身份：地球大气边缘（Atmospheric Limb） + 飞行日志时间线
@@ -1018,3 +1033,25 @@ table.pl-table tr:nth-child(even) td { background: rgba(18,70,102,0.045); }
   color: #54d2ec; 
   margin-bottom: 0.1rem;
 }
+
+/* 跳过导航链接：键盘用户按第一次 Tab 就能直达正文 —— 由 fix_legacy_a11y.py 注入 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 0.6rem 1rem;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 标题跳级修复：这些原本是 h3/h4，视觉不变、语义改为普通块 —— 由 fix_legacy_a11y.py 注入 */
+.as-h3 { font-size: 1.06em; font-weight: 700; line-height: 1.4; margin: 0.6em 0 0.35em; }
+.as-h4 { font-size: 0.96em; font-weight: 700; line-height: 1.4; margin: 0.5em 0 0.3em; letter-spacing: 0.02em; }

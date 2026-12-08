@@ -1,3 +1,18 @@
+/* THEME-SOURCE —— 视觉身份六位的来源（机器可读，由 agent-kit/tools/check_identity_source.py 核对）
+
+   为什么写在这里：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」和「为了不撞而调的数」。
+   这七行是那份理由的存档。改任何一位之前先改这里；只改数字不改理由 = 回到「为差异化而差异化」。
+   格式：键: 值 | 理由（竖线前是 12d 会量到的取值，竖线后是它在作品里对应的具体物）
+
+   metaphor: 手抄本与羊皮纸账簿
+   type-contrast: 2–4（3.56×） | 取自卷首大字是抄本标题、正文是行会账簿小字，靠「御前会议与账目」的层级对立撑起反差
+   typeface: 衬线 | 取自抄本与印刷术之前的时代气质，正文用衬线才不会像现代网页
+   ground: 浅（#F4EBD6） | 取自同作中「一纸契约」的羊皮纸物料
+   radius: 全直角 | 取自羊皮纸与书页的切边是直的，圆角会显得像卡片 UI 而不是手抄本
+   hue: 橙 | 取自羊皮纸受潮后的暖橙与火漆印的赭红之间
+   motion: 过渡 | 取自翻页与盖印的手感，只有悬停态；抄本不会自己动
+*/
+
 /* =====================================================================
    《魔王勇者》政治经济学知识手册 — 作品级样式
    主题：緋色綸旨（ひいろりんし）／ The Crimson Codex
@@ -420,3 +435,25 @@ small, .sm { font-size: .82rem; color: var(--ink-faint); }
   body { background: #fff; font-size: 11pt; }
   .ledger__grid { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+/* 跳过导航链接：键盘用户按第一次 Tab 就能直达正文 —— 由 fix_legacy_a11y.py 注入 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 0.6rem 1rem;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 标题跳级修复：这些原本是 h3/h4，视觉不变、语义改为普通块 —— 由 fix_legacy_a11y.py 注入 */
+.as-h3 { font-size: 1.06em; font-weight: 700; line-height: 1.4; margin: 0.6em 0 0.35em; }
+.as-h4 { font-size: 0.96em; font-weight: 700; line-height: 1.4; margin: 0.5em 0 0.3em; letter-spacing: 0.02em; }

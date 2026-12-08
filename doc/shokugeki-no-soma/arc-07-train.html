@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -49,11 +50,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>远月列车篇</h2>
+      <h1>远月列车篇</h1>
       <p>薙切蓟（绘里奈之父）登场，推行"中央"主义，废除所有课外活动、社团和宿舍。远月学园陷入内乱，创真等人组成"反叛者联盟"对抗中央。在前往远月列车试炼的旅途中，十杰与新任总帅之间的对立日益激化，各方势力在列车上展开了一场关乎远月学园命运的料理对决。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>Train Arc</span>
@@ -94,7 +95,7 @@
         <h3>料理知识</h3>
         <p>味噌汤（味噌汁/みそしる）是日本料理中最基本的汤品，也是日本家庭餐桌上的灵魂存在。一碗合格的味噌汤需要：</p>
         <ul>
-          <li><strong>出汁（だし）：</strong>以�的昆布和�的�的柴鱼片为基础的高汤，是味噌汤鲜味的来源</li>
+          <li><strong>出汁（だし）：</strong>以昆布和柴鱼片为基础的高汤，是味噌汤鲜味的来源</li>
           <li><strong>味噌：</strong>根据地区和个人喜好选择白味噌、赤味噌或混合味噌</li>
           <li><strong>食材：</strong>豆腐、裙带菜、葱花是最经典的搭配</li>
         </ul>
@@ -386,8 +387,8 @@
         <h3>料理知识</h3>
         <p>椀物（椀物/わんもの）是日本料理形式中的基础品类之一，在怀石料理中通常作为"向付"之后的第二道菜上桌。一碗优秀的椀物需要：</p>
         <ul>
-          <li><strong>出汁（だし）：</strong>以�的昆布和柴鱼片为基础的第一出汁（一番だし），清澈透明，鲜味纯正</li>
-          <li><strong>椀种（椀種/わんだね）：</strong>汤中的主食材，如虾、�的�的真薯、鱼糕、鸡肉等</li>
+          <li><strong>出汁（だし）：</strong>以昆布和柴鱼片为基础的第一出汁（一番だし），清澈透明，鲜味纯正</li>
+          <li><strong>椀种（椀種/わんだね）：</strong>汤中的主食材，如虾、真薯、鱼糕、鸡肉等</li>
           <li><strong>椀妻（椀妻/わんづま）：</strong>装饰用的蔬菜，如三つ葉、柚子皮、松茸等，增添色彩和香气</li>
           <li><strong>调味：</strong>以盐和淡口酱油微调，突出出汁本身的鲜味</li>
         </ul>
@@ -551,7 +552,7 @@
     </article>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <a href="arc-06-moon-festival.html" class="nav-prev">上一篇：月飨祭篇</a>
       <a href="arc-08-regiment.html" class="nav-next">下一篇：联队食戟篇</a>
     </nav>

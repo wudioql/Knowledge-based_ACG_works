@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -50,11 +51,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>Stagiaire（实习）篇</h2>
+      <h1>Stagiaire（实习）篇</h1>
       <p>一年级学生到外部餐厅进行实习修行，在真实的餐厅环境中磨练技艺。学生们被分配到各地的知名餐厅，必须在规定时间内适应专业厨房的高压环境，面对真正的顾客。实习不合格者将面临退学处分。创真先后在法国料理餐厅和温泉旅馆实习，在实战中不断成长。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>Stagiaire Arc</span>
@@ -356,7 +357,7 @@
         <p>幽庵酱的基本配比为<strong>酱油:味醂:清酒 = 1:1:1</strong>，三者等量混合。有时也会加入出汁（だし）稀释，使风味更加柔和。腌制时间通常为数小时至一昼夜，使酱汁的风味充分渗入鱼肉。</p>
         <p>幽庵烧的技法要点：</p>
         <ul>
-          <li><strong>鱼的选择：</strong>鲭鱼、鲑鱼、�的鲷鱼等脂肪适中的鱼最适合幽庵烧</li>
+          <li><strong>鱼的选择：</strong>鲭鱼、鲑鱼、鲷鱼等脂肪适中的鱼最适合幽庵烧</li>
           <li><strong>腌制：</strong>将鱼浸泡在幽庵酱中冷藏腌制，中途翻面确保均匀入味</li>
           <li><strong>烤制：</strong>先以弱火慢烤使鱼肉内部熟透，再转强火烤至表面焦香上色</li>
           <li><strong>酱汁利用：</strong>烤制过程中多次刷涂幽庵酱，形成光泽诱人的酱色表面</li>
@@ -524,7 +525,7 @@
     </article>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <a href="arc-04-kuga-shokugeki.html" class="nav-prev">上一篇：食戟vs久我篇</a>
       <a href="arc-06-moon-festival.html" class="nav-next">下一篇：月飨祭篇</a>
     </nav>

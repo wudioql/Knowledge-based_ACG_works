@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -75,11 +76,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>联队食戟篇</h2>
+      <h1>联队食戟篇</h1>
       <p>反叛者联盟（创真等人）vs 中央阵营（十杰评议会），以5对5团体食戟决定远月学园的命运。全篇最长的篇章，包含多轮精彩对决。在联队食戟中，双方各派出五名代表，以车轮战的形式进行一对一食戟对决，先取得四胜的一方获胜。这场关乎远月学园未来的大规模食戟，汇集了远月最顶尖的学生厨师们，每一场对决都是料理技艺与理念的巅峰碰撞。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>Regiment de Cuisine Arc</span>
@@ -1287,7 +1288,7 @@
     </section>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <a href="arc-07-train.html" class="nav-prev">上一篇：远月列车篇</a>
       <a href="arc-09-blue.html" class="nav-next">下一篇：THE BLUE篇</a>
     </nav>
