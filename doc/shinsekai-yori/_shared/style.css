@@ -1,3 +1,18 @@
+/* THEME-SOURCE —— 视觉身份六位的来源（机器可读，由 agent-kit/tools/check_identity_source.py 核对）
+
+   为什么写在这里：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」和「为了不撞而调的数」。
+   这七行是那份理由的存档。改任何一位之前先改这里；只改数字不改理由 = 回到「为差异化而差异化」。
+   格式：键: 值 | 理由（竖线前是 12d 会量到的取值，竖线后是它在作品里对应的具体物）
+
+   metaphor: 八丁标结界与村落档案
+   type-contrast: 4–6（4.0×） | 取自卷名大字与结界注记的小字，对应「广阔的新世界」与「被围起来的小村」两个尺度
+   typeface: 混排 | 取自档案正文用衬线（史书感）、界面标注用无衬线（现代设备），对应「千年后的未来用着古代制度的器具」这个设定错位
+   ground: 浅（#DFD8C8） | 取自和纸与土墙的米黄，是神栖66町的建筑材料
+   radius: 大圆 | 取自八丁标的圆环与茅轮的形状，圆是「结界」的几何表达
+   hue: 橙 | 取自注连绳、鸟居与祭灯的朱橙，也是作品里「仪式」的颜色
+   motion: 过渡 | 取自作品核心的「压抑与静止」，入场动画会破坏那种不安
+*/
+
 /* ============================================================
    《来自新世界》知识点手册 — 共享视觉系统
    设计基调：结界与虫鸣 Kekkai to Mushi-no-ne
@@ -454,6 +469,15 @@ button:focus-visible,
   margin: 0 auto;
   padding: 40px 24px 32px;
   position: relative;
+  /* 右栏留给结界环：正文限宽，避免与环重叠 */
+  min-height: 380px;
+}
+.hero-inner > .hero-eyebrow,
+.hero-inner > h1,
+.hero-inner > .hero-sub,
+.hero-inner > .lede,
+.hero-inner > .hero-note {
+  max-width: min(100%, clamp(420px, 52vw, 640px));
 }
 
 .hero-eyebrow {
@@ -512,12 +536,91 @@ button:focus-visible,
 
 /* ---- 数据仪表盘卡 ---- */
 
-.stat-row {
+/* ── 结界的四道环：2×2 同心圆排布 ──────────────────────────────
+   2026-12：原来这里是 .stat-row（一行四个等宽方块），与 planet-es 的
+   「左对齐双行大标题 + 一行 4 个指标块」骨架完全同构。改法不是换色，
+   而是把 THEME-SOURCE 里 radius: 大圆（取自八丁标圆环）那一行真正落到版式上——
+   四个数据点排成同心环，外加三道同心虚线环作为八丁标的图形语言。
+   planet-es 的图形语言是直角面板与网格纸；这本书该是圆。 */
+.kekkai-rings {
+  /* 放在 hero 右栏（与右上那个注连绳拱形同一区域），而不是堆在正文下面。
+     堆在下面会把首屏拉到 870px，右侧还留一大片死白。 */
+  position: absolute;
+  right: clamp(0px, 2vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 340px;
+  height: 340px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 12px;
-  margin-top: 36px;
-  max-width: 720px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 30px;
+  padding: 46px;
+  align-items: center;
+  justify-items: center;
+}
+/* 三道同心环：最外一道实线，内两道虚线（八丁标的注连绳意象） */
+.kekkai-rings .ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.kekkai-rings .ring--1 {
+  inset: 0;
+  border: 1px solid rgba(217, 122, 61, 0.42);
+}
+.kekkai-rings .ring--2 {
+  inset: 22px;
+  border: 1px dashed rgba(232, 220, 192, 0.3);
+  animation: kekkaiSpin 90s linear infinite;
+}
+.kekkai-rings .ring--3 {
+  inset: 82px;
+  border: 1px dashed rgba(139, 112, 178, 0.34);
+  animation: kekkaiSpin 60s linear infinite reverse;
+}
+@keyframes kekkaiSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kekkai-rings .ring--2, .kekkai-rings .ring--3 { animation: none; }
+}
+.ring-stat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  /* 四个数字落在环的四角，而不是排成一行 */
+}
+.ring-stat .ring-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--jugen-orange-soft);
+  line-height: 1;
+}
+.ring-stat .ring-label {
+  font-size: 11px;
+  color: rgba(232, 220, 192, 0.7);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+@media (max-width: 1279px) {
+  .kekkai-rings {
+    position: static;
+    transform: none;
+    margin: 28px 0 0;
+    width: 300px; height: 300px; padding: 40px; gap: 26px;
+  }
+  .hero-inner { min-height: 0; }
+}
+@media (max-width: 767px) {
+  .kekkai-rings { width: 260px; height: 260px; padding: 32px; gap: 18px; }
+  .kekkai-rings .ring--3 { inset: 62px; }
+  .ring-stat .ring-num { font-size: 22px; }
 }
 
 .stat-card {
@@ -1379,3 +1482,7 @@ footer.site-footer a { color: var(--jugen-orange-soft); text-decoration: none; }
 
   body { background: #fff !important; }
 }
+
+/* 标题跳级修复：这些原本是 h3/h4，视觉不变、语义改为普通块 —— 由 fix_legacy_a11y.py 注入 */
+.as-h3 { font-size: 1.06em; font-weight: 700; line-height: 1.4; margin: 0.6em 0 0.35em; }
+.as-h4 { font-size: 0.96em; font-weight: 700; line-height: 1.4; margin: 0.5em 0 0.3em; letter-spacing: 0.02em; }

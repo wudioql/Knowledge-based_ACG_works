@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="来自新世界 · 知识点手册">
 <meta name="twitter:description" content="《来自新世界》原作小说、前传《新世界零年》、漫画与动画的知识点手册：以原作情节对照现实科学原理与历史文化源流。">
 <meta name="twitter:image" content="og-cover.jpg">
-<link rel="stylesheet" href="_shared/style.css">
+<link rel="stylesheet" href="_shared/style.css?v=f81ea008">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -160,6 +160,7 @@
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
 <header class="site-header">
   <div class="nav-wrap">
@@ -184,16 +185,34 @@
   <p class="lede">以千年后的日本为舞台，一群持有"咒力"的少年少女在成长中逐步揭开文明崩溃与重建的真相。本手册从原作小说全六部及前传《新世界零年》出发，逐条建立<strong>「原作设定 ↔ 现实科学原理 ↔ 历史文化源流」</strong>的三方对照，帮助读者在阅读故事的同时，同步理解真社会性生物学、精神病理学、生物武器史、优生学争议与超心理学实验史等真实知识。</p>
   <p class="hero-note">说明：本手册为非官方的学习笔记性质整理，仅用于知识科普与交流，故事情节与设定归原作者贵志祐介及相关版权方所有；科学与历史部分力求准确，但读者仍应以严肃学术资料为最终参考。</p>
 
-  <div class="stat-row">
-    <div class="stat-card"><div class="stat-num num">7</div><div class="stat-label">部/册 · 前传+六部</div></div>
-    <div class="stat-card"><div class="stat-num num">1000</div><div class="stat-label">年 · 故事时间跨度</div></div>
-    <div class="stat-card"><div class="stat-num num">12</div><div class="stat-label">篇 · 手册页面</div></div>
-    <div class="stat-card"><div class="stat-num num">8+</div><div class="stat-label">学科 · 知识领域</div></div>
+  <!-- 结界的四道环：把「大圆」这一位真正落成版式，而不只是一个角半径变量。
+       四个数据点排成同心环（2×2），每个环是一道八丁标 —
+       这是 THEME-SOURCE 里 radius 那一行本来就声明的东西，此前只体现在抽屉圆角上。 -->
+  <div class="kekkai-rings" aria-label="全鉴规模">
+    <span class="ring ring--1" aria-hidden="true"></span>
+    <span class="ring ring--2" aria-hidden="true"></span>
+    <span class="ring ring--3" aria-hidden="true"></span>
+    <div class="ring-stat ring-stat--a">
+      <span class="ring-num num">7</span>
+      <span class="ring-label">部 / 册</span>
+    </div>
+    <div class="ring-stat ring-stat--b">
+      <span class="ring-num num">1000</span>
+      <span class="ring-label">年 · 跨度</span>
+    </div>
+    <div class="ring-stat ring-stat--c">
+      <span class="ring-num num">12</span>
+      <span class="ring-label">篇 · 页面</span>
+    </div>
+    <div class="ring-stat ring-stat--d">
+      <span class="ring-num num">8+</span>
+      <span class="ring-label">学科</span>
+    </div>
   </div>
 </div>
 </section>
 
-<main>
+<main id="main" tabindex="-1">
 
   <!-- ============ 方法论 ============ -->
   <section class="block" id="method" data-reveal-group="method">
@@ -237,21 +256,21 @@
         <div class="m-step">
           <div class="m-badge">1</div>
           <div>
-            <h4>锚定原作情节</h4>
+            <p class="as-h4">锚定原作情节</p>
             <p>精确到卷 / 章 / 场景，标注涉及人物与关键台词，避免笼统概括。</p>
           </div>
         </div>
         <div class="m-step">
           <div class="m-badge">2</div>
           <div>
-            <h4>拆解科学原理</h4>
+            <p class="as-h4">拆解科学原理</p>
             <p>用第一性原理追问设定的底层逻辑，区分"作品的虚构假设"与"现实学术界已证实的结论"。</p>
           </div>
         </div>
         <div class="m-step">
           <div class="m-badge">3</div>
           <div>
-            <h4>回溯历史文化</h4>
+            <p class="as-h4">回溯历史文化</p>
             <p>寻找现实世界中可对应的历史事件、文化源流或伦理争议，让虚构故事成为理解真实世界的入口。</p>
           </div>
         </div>
@@ -331,13 +350,13 @@
     </div>
     <p class="section-desc">按小说前传与正传六部拆分，每一部内均以三方对照卡片深入具体知识点。</p>
     <div class="part-grid">
-      <a class="part-card" href="part-01-young-leaves.html"><div class="p-num">PART 01</div><h3>若叶时节</h3><div class="p-jp-title">若葉の季節</div><p class="p-desc">神栖66町的社会结构、咒力初显、图书馆机器人揭示的禁忌历史。</p><div class="p-tags"><span class="pill tag-science">神经科学</span><span class="pill tag-culture">信息管制史</span></div></a>
-      <a class="part-card" href="part-02-summer-dark.html"><div class="p-num">PART 02</div><h3>夏闇</h3><div class="p-jp-title">夏闇</div><p class="p-desc">化鼠巢穴遇险，真社会性生物社会与蜂类隐喻的初步展开。</p><div class="p-tags"><span class="pill tag-science">真社会性生物学</span></div></a>
-      <a class="part-card" href="part-03-deep-autumn.html"><div class="p-num">PART 03</div><h3>深秋</h3><div class="p-jp-title">深秋</div><p class="p-desc">业魔诞生与瞬之死，惊恐障碍与失控心理机制的文学转译。</p><div class="p-tags"><span class="pill tag-danger">精神病理学</span></div></a>
-      <a class="part-card" href="part-04-winter-thunder.html"><div class="p-num">PART 04</div><h3>冬之远雷</h3><div class="p-jp-title">冬の遠雷</div><p class="p-desc">伦理委员会的社会筛选机制，逃亡叙事与化鼠势力格局变化。</p><div class="p-tags"><span class="pill tag-culture">优生学史</span></div></a>
-      <a class="part-card" href="part-05-conflagration.html"><div class="p-num">PART 05</div><h3>劫火</h3><div class="p-jp-title">劫火</div><p class="p-desc">化鼠全面叛乱，生物武器"赛科巴斯特"与攻击抑制的伦理极限。</p><div class="p-tags"><span class="pill tag-danger">生物武器史</span></div></a>
-      <a class="part-card" href="part-06-bonfire-in-darkness.html"><div class="p-num">PART 06</div><h3>暗夜燃烧的篝火</h3><div class="p-jp-title">闇に燃えし篝火は</div><p class="p-desc">废墟东京的终局对决，化鼠真相大白与文明重建的哲学收束。</p><div class="p-tags"><span class="pill tag-culture">基因伦理学</span></div></a>
-      <a class="part-card" href="prequel-zero-year.html"><div class="p-num">PREQUEL · 前传</div><h3>新世界零年</h3><div class="p-jp-title">新世界ゼロ年</div><p class="p-desc">咒力被科学证实的黎明期，社会失序与"暗黑时代"的开端。</p><div class="p-tags"><span class="pill">超心理学史</span><span class="pill">社会失序</span></div></a>
+      <a class="part-card" href="part-01-young-leaves.html"><div class="p-num">PART 01</div><p class="as-h3">若叶时节</p><div class="p-jp-title">若葉の季節</div><p class="p-desc">神栖66町的社会结构、咒力初显、图书馆机器人揭示的禁忌历史。</p><div class="p-tags"><span class="pill tag-science">神经科学</span><span class="pill tag-culture">信息管制史</span></div></a>
+      <a class="part-card" href="part-02-summer-dark.html"><div class="p-num">PART 02</div><p class="as-h3">夏闇</p><div class="p-jp-title">夏闇</div><p class="p-desc">化鼠巢穴遇险，真社会性生物社会与蜂类隐喻的初步展开。</p><div class="p-tags"><span class="pill tag-science">真社会性生物学</span></div></a>
+      <a class="part-card" href="part-03-deep-autumn.html"><div class="p-num">PART 03</div><p class="as-h3">深秋</p><div class="p-jp-title">深秋</div><p class="p-desc">业魔诞生与瞬之死，惊恐障碍与失控心理机制的文学转译。</p><div class="p-tags"><span class="pill tag-danger">精神病理学</span></div></a>
+      <a class="part-card" href="part-04-winter-thunder.html"><div class="p-num">PART 04</div><p class="as-h3">冬之远雷</p><div class="p-jp-title">冬の遠雷</div><p class="p-desc">伦理委员会的社会筛选机制，逃亡叙事与化鼠势力格局变化。</p><div class="p-tags"><span class="pill tag-culture">优生学史</span></div></a>
+      <a class="part-card" href="part-05-conflagration.html"><div class="p-num">PART 05</div><p class="as-h3">劫火</p><div class="p-jp-title">劫火</div><p class="p-desc">化鼠全面叛乱，生物武器"赛科巴斯特"与攻击抑制的伦理极限。</p><div class="p-tags"><span class="pill tag-danger">生物武器史</span></div></a>
+      <a class="part-card" href="part-06-bonfire-in-darkness.html"><div class="p-num">PART 06</div><p class="as-h3">暗夜燃烧的篝火</p><div class="p-jp-title">闇に燃えし篝火は</div><p class="p-desc">废墟东京的终局对决，化鼠真相大白与文明重建的哲学收束。</p><div class="p-tags"><span class="pill tag-culture">基因伦理学</span></div></a>
+      <a class="part-card" href="prequel-zero-year.html"><div class="p-num">PREQUEL · 前传</div><p class="as-h3">新世界零年</p><div class="p-jp-title">新世界ゼロ年</div><p class="p-desc">咒力被科学证实的黎明期，社会失序与"暗黑时代"的开端。</p><div class="p-tags"><span class="pill">超心理学史</span><span class="pill">社会失序</span></div></a>
     </div>
   </section>
 
@@ -368,10 +387,10 @@
       <h2>辅助阅读页</h2>
     </div>
     <div class="quicklink-grid">
-      <a class="quicklink" href="characters.html"><div class="ql-icon">👤</div><div><h4>人物图鉴</h4><p>主要人物与化鼠阵营设定解析</p></div></a>
-      <a class="quicklink" href="worldbuilding-glossary.html"><div class="ql-icon">📖</div><div><h4>世界观术语全解</h4><p>咒力体系、地理与社会制度详解</p></div></a>
-      <a class="quicklink" href="adaptations-compare.html"><div class="ql-icon">🎬</div><div><h4>改编对照</h4><p>小说 · 漫画 · 动画的叙事差异</p></div></a>
-      <a class="quicklink" href="references.html"><div class="ql-icon">📚</div><div><h4>参考文献</h4><p>延伸阅读与学术资料索引</p></div></a>
+      <a class="quicklink" href="characters.html"><div class="ql-icon">👤</div><div><p class="as-h4">人物图鉴</p><p>主要人物与化鼠阵营设定解析</p></div></a>
+      <a class="quicklink" href="worldbuilding-glossary.html"><div class="ql-icon">📖</div><div><p class="as-h4">世界观术语全解</p><p>咒力体系、地理与社会制度详解</p></div></a>
+      <a class="quicklink" href="adaptations-compare.html"><div class="ql-icon">🎬</div><div><p class="as-h4">改编对照</p><p>小说 · 漫画 · 动画的叙事差异</p></div></a>
+      <a class="quicklink" href="references.html"><div class="ql-icon">📚</div><div><p class="as-h4">参考文献</p><p>延伸阅读与学术资料索引</p></div></a>
     </div>
   </section>
 

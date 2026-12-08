@@ -1,3 +1,18 @@
+/* THEME-SOURCE —— 视觉身份六位的来源（机器可读，由 agent-kit/tools/check_identity_source.py 核对）
+
+   为什么写在这里：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」和「为了不撞而调的数」。
+   这七行是那份理由的存档。改任何一位之前先改这里；只改数字不改理由 = 回到「为差异化而差异化」。
+   格式：键: 值 | 理由（竖线前是 12d 会量到的取值，竖线后是它在作品里对应的具体物）
+
+   metaphor: 培养皿与发酵槽
+   type-contrast: 4–6（5.31×） | 取自菌落编号的大字与培养基说明的小字，对应「放大镜下菌落突然变大」的观察经验
+   typeface: 混排 | 取自菌名用圆润无衬线（拟人化的菌）、学名与数据用衬线（教科书），两种字体对应「萌化」与「科普」两条线
+   ground: 浅（#F7FBF2） | 取自琼脂平板本身的培养基绿白
+   radius: 大圆 | 取自菌落与培养皿都是圆的，圆形是这本手册的母题
+   hue: 绿 | 取自菌落与琼脂的绿，也是微生物题材最直接的颜色
+   motion: 入场 | 取自菌落「长出来」的过程本身就是作品的核心画面，入场动画对应菌落生长
+*/
+
 /* ============================================
    《萌菌物语》微生物知识全鉴 — 共享样式表
    设计主题：「培地ノート / Culture Medium Notebook」
@@ -87,7 +102,7 @@ a:hover { color: var(--mold); text-decoration: underline; text-decoration-color:
   border-radius: 3px;
 }
 p { max-width: 68ch; text-wrap: pretty; }
-.petri-hero p, .site-footer p { margin-inline: auto; }
+.site-footer p { margin-inline: auto; }
 
 h1, h2, h3, h4, h5 {
   font-family: var(--font-heading);
@@ -288,51 +303,186 @@ h3, h4, h5 { font-weight: 500; }
 }
 
 /* ===================================================
-   【首页 Hero】— 琼脂皿形状的圆形主视觉（完全区别于矩形 hero）
+   【首页 Hero】— 培养记录单内页
+   2026-12 改：原先「深绿顶栏 + 居中大标题 + 居中圆形皿 + 一行四个等宽数字」
+   与 shokugeki 的「深色整幅 hero + 居中大标题 + 一行数字徽章」骨架同构，
+   首屏一眼看去像同一个模板。改法不是换颜色（配色、bento、字体一律保留），
+   而是换隐喻来源：从「标本封面」换成「化验单/实验记录册的内页」——
+   左对齐正文 + 左侧竖排装订边 + 右栏偏置插图 + 一条带刻度的连续计数条。
    =================================================== */
-.petri-hero {
-  padding: 3rem 0 2rem;
-  text-align: center;
+.record-hero {
+  padding: 2.5rem 0 2rem;
   position: relative;
 }
-.petri-hero .label-row {
+.record-sheet {
+  position: relative;
+  display: grid;
+  /* 只分两列：正文 + 插图。脊线用绝对定位贴在左侧留白里，不占网格列——
+     踩过的坑：脊线若作为网格子项绝对定位，正文会被挤进第一列（实测整屏涨到 841px）。
+     靠 padding 留出脊线位置，网格列数就永远对得上。 */
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem;
+  padding: 1.75rem 0 0 5rem;
+  align-items: start;
+}
+/* 顶部横线只压正文栏，不横跨整行——跨满会盖住右侧插图的呼吸区 */
+.record-body::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--agar-deep);
+  margin-bottom: 1.25rem;
+}
+/* 装订边：竖排的标本号，像实验记录册的侧边
+   绝对定位是必须的：竖排文字（含字距）摞起来有 460px，比正文栏还高，
+   若参与 grid 会把整行撑到 460px、首屏下面空出一大截。
+   让它作为装饰贴在行首、高度跟随整行，就不影响布局高度了。 */
+.record-spine {
+  position: absolute;
+  left: 0;
+  top: 1.75rem;
+  bottom: 0;
+  width: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  border-right: 1px solid var(--paper-edge);
+  padding-right: 0.6rem;
+  overflow: hidden;
+}
+.record-spine > * { white-space: nowrap; }
+.record-spine .spine-id {
+  writing-mode: vertical-rl;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
   color: var(--agar-deep);
-  text-transform: uppercase;
-  margin-bottom: 1rem;
+  font-weight: 700;
 }
-.petri-hero h1 {
-  font-size: clamp(2.35rem, 1.6rem + 3vw, 4.25rem);
-  margin-bottom: 0.55rem;
-  color: var(--agar-deep);
-  letter-spacing: 0.04em;
-  line-height: 1.12;
-  animation: colonyRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+.record-spine .spine-rule {
+  flex: 1;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--paper-edge) 0 4px, transparent 4px 8px);
 }
-.petri-hero .hero-sub-jp {
-  font-family: var(--font-body);
-  font-size: 1.2rem;
-  color: var(--ink-soft);
-  margin-bottom: 0.5rem;
-  font-style: italic;
-}
-.petri-hero .hero-sub-en {
+.record-spine .spine-meta {
+  writing-mode: vertical-rl;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
   color: var(--muted);
   text-transform: uppercase;
-  max-width: 72ch;
-  margin-bottom: 2.5rem;
+  font-size: 0.56rem;
+}
+.record-body {
+  grid-column: 1;
+  text-align: left;
+  align-self: start;
+  min-width: 0;
+}
+.record-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  color: var(--agar);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.record-body h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  color: var(--agar-deep);
+  letter-spacing: 0.02em;
+  line-height: 1.18;
+  margin-bottom: 0.6rem;
+  animation: colonyRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.record-body .record-sub {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 0.4rem;
+}
+.record-body .record-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+/* 连续计数条：用刻度推演出比例，而不是四个独立方块 */
+.record-metrics { max-width: 34rem; }
+.metric-track {
+  display: flex;
+  justify-content: space-between;
+  height: 10px;
+  border-bottom: 1px solid var(--paper-edge);
+  margin-bottom: 0.55rem;
+  position: relative;
+}
+.track-tick {
+  width: 2px;
+  background: var(--paper-edge);
+  height: 100%;
+}
+.track-tick:first-child { background: var(--agar); }
+.metric-list {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+}
+.metric { display: flex; flex-direction: column-reverse; gap: 0.15rem; }
+.metric dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.metric dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--agar-deep);
+  line-height: 1;
+}
+/* 右栏偏置插图 */
+.record-plate {
+  grid-column: 2;
+  margin: 0;
+  text-align: center;
+  align-self: start;
+}
+.record-plate figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-top: 1rem;
+  text-transform: uppercase;
+}
+@media (max-width: 1023px) {
+  .record-sheet { grid-template-columns: minmax(0, 1fr); padding-left: 4.25rem; }
+  .record-body, .record-plate { grid-column: 1; }
+  .record-plate { margin-top: 1.5rem; }
+}
+@media (max-width: 767px) {
+  .record-sheet { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .record-spine { position: static; width: auto; flex-direction: row;
+                  border-right: none; border-bottom: 1px solid var(--paper-edge);
+                  padding: 0 0 0.6rem; overflow: visible; }
+  .record-spine .spine-id, .record-spine .spine-meta { writing-mode: horizontal-tb; }
+  .record-spine .spine-rule { display: none; }
+  .record-body, .record-plate { grid-column: 1; }
 }
 
 /* 圆形 hero：培地皿 */
 .petri-dish {
-  width: 280px;
-  height: 280px;
-  margin: 0 auto 2.5rem;
+  width: 230px;
+  height: 230px;
+  margin: 0 auto;
   border-radius: 50%;
   animation: dishSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   background:
@@ -1724,4 +1874,22 @@ ul.spec-list li::before {
   background: var(--agar);
   color: var(--paper);
   box-shadow: inset 0 -4px 0 var(--spore);
+}
+
+/* 跳过导航链接：键盘用户按第一次 Tab 就能直达正文 —— 由 fix_legacy_a11y.py 注入 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 0.6rem 1rem;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
