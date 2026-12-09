@@ -21,16 +21,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Inject shared home button into handbook pages
-        run: python scripts/project_tools.py inject-home-buttons
+      - name: Verify project contracts
+        run: python3 scripts/project_tools.py verify
 
-      - name: Verify project
-        run: python scripts/project_tools.py verify
+      - name: Build clean _site artifact with #home-button injected
+        run: python3 scripts/project_tools.py build --out _site
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
 
   deploy:
     environment:

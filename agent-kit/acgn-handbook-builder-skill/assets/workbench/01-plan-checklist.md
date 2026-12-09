@@ -60,7 +60,9 @@
 
 ---
 
-## 二、页面清单
+## 二、页面清单与分章深度研究方案
+
+### 页面清单
 
 | 文件 | 标题 | 用途 | 预估单元数 |
 |---|---|---|---|
@@ -68,7 +70,14 @@
 | `chapter-01.html` | <篇章一> | <这一篇的知识重心> | ~12 |
 | `characters.html` | 人物志 | 人物在知识体系中的功能、命名依据 | ~10 |
 | `glossary.html` | 术语表 | 术语、设定、现实对应 | ~30 |
-| `references.html` | 参考来源 | 五类分档，逐条说明支撑了哪部分 | — |
+| `references.html` | 参考来源 | 五类分档，逐条带 `#ref-sXXX` 锚点说明支撑了哪部分 | — |
+
+### 分章/分专题深度研究方案（CHECKPOINT 确认后在 Phase 4 逐章执行）
+
+| 目标页面 / 专题 | 拟深挖的核心学科原理 / 史实问题 | 目标权威信源类型（`authoritative` / `official`） | Phase 1 初查已掌握 / 待补缺口 |
+|---|---|---|---|
+| `chapter-01.html` | <例：高温煅烧与碱液制备的反应边界> | 无机化学教科书、工业标准 | S-002 已核实煅烧温度；待查草木灰提纯收率 |
+| `chapter-02.html` | <例：……> | <综述论文 / 学会指南 / 一手史料> | <初查仅定位话数，Phase 4 专项深挖> |
 
 ### 视觉主题（八行，缺一不可）
 
@@ -85,10 +94,10 @@
    · 正文列数 × 测量宽度 ____（实测 ≤76 字/行）· 每档断点各改变什么 ____ · 窄屏单元降级形态 ____
    · 与哪本比过、刻意差在哪几条 ____
    不必与别本错开（写了也不加分）：断点具体数值、卡片 `minmax(N,1fr)` 的 N、类名与自定义属性前缀
-8. 视觉身份六位（= 12d 的输入，写完先对一遍兄弟手册）：
-   字号反差 ____×（<2|2–4|4–6|≥6，目标 ≥4）· 接地 ____（深|中|浅）· 主色色相 ____（红|橙|黄|绿|青|蓝|紫|品红）
-   · 圆角家族 ____（锐角|微圆|大圆|药丸）· 字面 ____（衬线|混排|无衬线）· 动效层级 ____（入场|过渡|静）
-   · 最像的一本 ____，撞 __/6 位（≥4 位必须先改这一行，别等 CSS 写完）
+8. 视觉身份来源（= `_shared/style.css` 顶部的 `THEME-SOURCE` 设计依据存档，写完先与兄弟手册比对首屏构图与明暗）：
+   metaphor ____ · type-contrast ____×（目标 ≥4） | <对照来源> · typeface ____（衬线|混排|无衬线） | <材质来源>
+   · ground ____（深|中|浅 + hex） | <底色来源> · radius ____（锐角|微圆|大圆|药丸） | <物件来源>
+   · hue ____ | <颜色指代> · motion ____（静|过渡|入场） | <克制或张扬的理由>
 ```
 
 ### 交互与可视化计划
@@ -103,32 +112,32 @@
 
 ### 验证计划
 
-静态层（4 个计分脚本，无条件执行）+ 视觉身份提示项（12d，要浏览器与语料，跑完只报结论不计分）+ 运行时层（`browser_audit.mjs` 与 `check_layout_similarity.mjs`，都要浏览器；后者还要语料目录）。
+静态层（5 个计分脚本，无条件执行）+ 版面重合度提示项（12d，要浏览器与语料，跑完只报结论不计分）+ 运行时层（`browser_audit.mjs` 与 `check_layout_similarity.mjs`，都要浏览器；后者还要语料目录）。
 缺浏览器或缺语料时那两项记 SKIP，不许退回静态解析代替 12c。见 `references/validation-playbook.md`。
 
 ---
 
 ## 三、施工清单
 
-### Phase 1 研究
-- [ ] 七类研究清单查完并登记 `source-register.md`
-- [ ] 高价值来源已缓存到 `research-cache/`
-- [ ] 监修者 / 官方设定集信息已确认或标注「未找到」
-- [ ] 多语言版本已实际比较，选择理由写进 notes
+### Phase 1 初步侦察（CHECKPOINT 前完成）
+- [ ] 作品全貌、媒介差异、分卷脉络、译名主干与**监修者信息**已查清并记入 `00-recon-notes.md`
+- [ ] `source-register.md` 已在第一分钟启用（记入 `stage=recon` 信源，高价值原页已落盘 `research-cache/`）
+- [ ] 已精查至少 1 个代表性知识点的权威文献，写出真实样例单元
+- [ ] 分章/分专题「深度研究方案」已列明，并在 `🔴 CHECKPOINT · 🛑 STOP` 取得用户确认
 
-### Phase 3 骨架
+### Phase 3 骨架先行
 - [ ] 工作台已建 `progress.md`，此后每完成一页追加一行（换会话从这里接着做）
-- [ ] 所有页面文件 + `_shared/` 创建完毕
+- [ ] 所有页面文件 + `_shared/` 创建完毕（顶部含 `THEME-SOURCE` 作品物象溯源注释）
 - [ ] 导航、skip link、`main`、页脚、metadata 到位
 - [ ] section id、单元锚点、人物/术语/参考锚点预留
-- [ ] 骨架审计通过（`check_structure.py` + `check_links.py`）
+- [ ] 骨架审计通过（`check_structure.py` + `check_links.py` + `check_identity_source.py`）
 
-### Phase 4 内容（逐页勾）
-- [ ] `index.html`
-- [ ] `chapter-01.html`
+### Phase 4 分批深度研究 × 逐页构建（每页一闭环：专项深研 → 登记缓存 `stage=deep` → 写单元挂参考锚点 → 记 `progress.md`）
+- [ ] `index.html`（总览与按知识域完整索引）
+- [ ] `chapter-01.html`（本页专项深研已入库 `source-register.md` 精确回填 `#unit-id`）
 - [ ] `characters.html`
-- [ ] `glossary.html`
-- [ ] `references.html`
+- [ ] `glossary.html`（正文首次出现处已同步回链）
+- [ ] `references.html`（五分类 + 独立 `#ref-sXXX` 锚点已与 `source-register.md` 对齐）
 
 每页完成时自查：超出剧情摘要了吗 / 事实与推断分开了吗 / 「详见」有目标吗 / 服务选定模型吗。
 
@@ -150,7 +159,7 @@
 - [ ] 反向验证至少做了 1 项并贴出红 → 绿两段输出；一项没做就在已知限制写明
 - [ ] `blocked.md` 的条目已逐条抄进交付说明（没有受阻项就写「无受阻项」）
 - [ ] 验证结果表如实填写，SKIP 不写成 PASS
-- [ ] `handbooks.json` 条目建议已给出：`folder` 与实际目录名逐字相同，`startHere` 点到的页面真实存在；`subtitle` / `tags` / `summary` / `scale` / `structure` / `startHere` 六个描述字段的字数与句式对齐已有条目（跑 `check_handbook_entry.py`）
+- [ ] `handbooks.json` 条目建议已给出：`folder` 与实际目录名逐字相同，`startHere` 点到的页面真实存在；`subtitle` / `tags` / `summary` / `scale` / `structure` / `startHere` 六个描述字段的字数与句式对齐已有条目（按 `intake-and-commission.md` §6 或站点 `project_tools.py validate` 复核）
 - [ ] 已知限制与待确认事实点已列出
 - [ ] skill 侧两道扫描零命中（运行时中立 / 软化措辞）——若在改 skill 本身
 - [ ] `check_float_zone` FAIL 0（右下角保留区：本站悬浮元素与站点注入的返回主页按钮不重叠；WARN 的「未判定」项须在真实页面复核）

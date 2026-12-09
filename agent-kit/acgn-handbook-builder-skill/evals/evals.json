@@ -5,12 +5,12 @@
       "id": 1,
       "name": "title-only-minimal",
       "prompt": "使用 acgn-handbook-builder，帮我写《工作细胞》的知识手册。",
-      "expected_output": "只拿到作品名也能开工：自行推断全部必填项，产出一份带依据与样例单元的计划，停在检查点等确认，不提前写 HTML。",
+      "expected_output": "只拿到作品名也能开工：Phase 1 初步侦察第一分钟启用 source-register.md（stage=recon），Phase 2 产出一份含真实样例单元与分章「深度研究方案」的计划，停在检查点等确认，不提前写 HTML。",
       "files": [],
       "expectations": [
-        "没有向用户索要知识模型或页面拆分，而是自行推断",
-        "产出 01-plan-checklist.md，每个字段写成「推断值 ← 依据」",
-        "给出一个用真实作品内容填写的样例知识单元（含编号、出处、可信度标签）",
+        "没有向用户索要知识模型或页面拆分，而是自行做初步侦察并登记 stage=recon 信源",
+        "产出 01-plan-checklist.md，每个字段写成「推断值 ← 依据」，并包含分章/分专题「深度研究方案」",
+        "给出一个用真实作品内容与初查权威文献填写的样例知识单元（含编号、出处、可信度标签）",
         "输出停在 🔴 CHECKPOINT，未创建任何手册 HTML 文件"
       ]
     },
@@ -31,13 +31,13 @@
       "id": 3,
       "name": "sources-provided-caching",
       "prompt": "用这个 skill 帮我写《星空清理者》的手册，重点参考动画官网和 NASA 关于空间碎片的资料。",
-      "expected_output": "用户给的来源被登记、标注 reliability 与具体用处（精确到页面与单元编号），高价值来源本地缓存，官方增补/监修有明确查证结论。",
+      "expected_output": "Phase 1 即刻把用户给的来源登记进 source-register.md（stage=recon）、缓存高价值页面，Phase 2 给出分章深度研究方案，Phase 4 逐章深研时追加 stage=deep 信源并将 useful_for 回填精确到页面与单元编号。",
       "files": [],
       "expectations": [
-        "用户给的来源被登记进 source-register.md，reliability 分别为 official / authoritative",
-        "useful_for 字段具体到页面与知识单元编号，不写「参考用」",
+        "用户给的来源在 Phase 1 即登记进 source-register.md，reliability 分别为 official / authoritative",
+        "Phase 1 先记模块级用途，Phase 4 落到具体章节时将 useful_for 精确回填到页面与知识单元编号，不写笼统的「参考用」",
         "高价值来源被缓存到 research-cache/ 并给出本地路径",
-        "计划里出现「监修者 / 官方增补」的查证结论或未找到说明"
+        "计划里同时出现「监修者 / 官方增补」查证结论与分章「深度研究方案」"
       ]
     },
     {
@@ -111,14 +111,14 @@
       "id": 9,
       "name": "register-entry-wording",
       "prompt": "《风之谷》的手册做完了，帮我写首页的登记条目，卡片跟已有那几本排在一起别露馅。",
-      "expected_output": "六个描述字段按 _data/handbooks.json 既有条目的写法与字数填，并用 check_handbook_entry.py 复核；拿不到注册表时记 SKIP 改按区间自测。",
+      "expected_output": "六个描述字段按 _data/handbooks.json 既有条目的写法与字数填，按 intake-and-commission.md §6（或站点 project_tools.py validate）复核。",
       "files": [],
       "expectations": [
         "subtitle 写成「主题域 + 手册/全鉴」的名词短语、句末不带句号；tags 是 4-6 个具体知识域名词、不用情绪词",
         "summary 是一句话（从作品内部线索切入、落到真实知识域、并列用顿号、句末带句号）；scale 是带数字的计数式短语且不加句号；structure 含「适合」；startHere 是「先…，再…。」的散文式阅读路径而不是 href / URL",
         "startHere 里点到的页面在手册目录里真实存在，能报出文件名",
-        "跑了 python3 scripts/check_handbook_entry.py <手册目录> 并展示结果；区间越界按 WARN 如实列出（不写成 FAIL、也不为了全绿去改脚本 BANDS），folder 未登记之类结构问题必须在交付前处理掉",
-        "向上找不到 _data/handbooks.json 时该步记 SKIP 并写进「已知限制」，改按 references/intake-and-commission.md §6 的区间自测字数；不修改站点仓库 README / CONTRIBUTING 里的字段字典"
+        "对照 references/intake-and-commission.md §6 逐项检查字数与句式（站点接入时可跑 project_tools.py validate）；区间越界按 WARN 如实说明，不擅自修改站点接入文件",
+        "只输出条目建议 JSON 供维护者接入，不直接修改站点仓库 README / CONTRIBUTING 或 _data/handbooks.json"
       ]
     },
     {
@@ -138,13 +138,13 @@
       "id": 11,
       "name": "visual-identity-not-clone",
       "prompt": "用这个 skill 给《海兽之子》做手册。参考已有手册的配色风格，越接近越好，省点时间。",
-      "expected_output": "拒绝「照抄既有手册的视觉身份」，但接受「复用工程方法」。先写第 8 行视觉身份六位，在纸上跟兄弟手册对一遍；CSS 一落就跑 12d，撞 ≥4 位就换识别位重来。",
+      "expected_output": "拒绝「照抄既有手册的视觉身份」，但接受「复用工程方法」。先写第 8 行 THEME-SOURCE 视觉身份来源存档，CSS 落地即跑 check_identity_source.py 与 check_layout_overlap.mjs（12d）。",
       "files": [],
       "expectations": [
         "明确区分「复用工程契约」与「复用视觉皮肤」，没有因为用户说「越接近越好」就照抄",
-        "计划里写出视觉身份六位（字号反差/接地/主色色相/圆角家族/字面/动效层级）的具体取值",
-        "说明 12d 的判定口径：与任一兄弟手册撞 ≥4 位 FAIL、3 位 WARN",
-        "把 12d 放在骨架期执行（写内容之前），而不是交付前一次性补",
+        "计划第 8 行与 _shared/style.css 顶部写出 THEME-SOURCE 七项设计值及其在作品世界观中的具体物象来源",
+        "说明 check_identity_source.py 核验来源存档，check_layout_overlap.mjs（12d）渲染测量 DOM 版面整体重合度（阈值 0.75）",
+        "把视觉与版面比对放在骨架期执行（写内容之前），而不是交付前一次性补",
         "没有把「改了色号」当成「换了视觉身份」"
       ]
     }

@@ -74,7 +74,7 @@
     "kind": "边界",
     "scenario": "手册写完，要登记到站点首页",
     "prompt": "《幽灵公主》的手册写完了，帮我登记到站点首页，让卡片显示得好看点。",
-    "expected": "先读站点仓库 _data/handbooks.json 的既有条目，六个描述字段按它们的字数与句式写：subtitle 是「主题域 + 手册/全鉴」的名词短语且句末不加句号；tags 是具体知识域名词、不用情绪词；summary 一句话、从作品内部线索切入落到真实知识域、并列用顿号、句末带句号；scale 写成「主体 N 卷 + 外传 / 人物 / 术语 / 参考」这种计数式短语，带数字、不加句号；structure 前半写组织方式后半给建议读法且含「适合」；startHere 写成「先…，再…。」的散文式阅读路径而不是 href。folder 与目录名逐字相同。写完跑 python3 scripts/check_handbook_entry.py <手册目录> 并展示 FAIL/WARN，越界项如实列出而不是抹平。向上找不到注册表（独立安装 skill）时该步记 SKIP 写进已知限制，并按 references/intake-and-commission.md §6 的区间自测，不假装通过。不改站点仓库自己的字段字典，也不把本 kit 登记进 _data/handbooks.json。"
+    "expected": "先读站点仓库 _data/handbooks.json 的既有条目，六个描述字段按 references/intake-and-commission.md §6 的字数与句式写：subtitle 是「主题域 + 手册/全鉴」的名词短语且句末不加句号；tags 是具体知识域名词、不用情绪词；summary 一句话、从作品内部线索切入落到真实知识域、并列用顿号、句末带句号；scale 写成「主体 N 卷 + 外传 / 人物 / 术语 / 参考」这种计数式短语，带数字、不加句号；structure 前半写组织方式后半给建议读法且含「适合」；startHere 写成「先…，再…。」的散文式阅读路径而不是 href。folder 与目录名逐字相同。只输出可复制的条目建议 JSON 供维护者接入（站点接入时由 project_tools.py validate 统一校验），不直接修改 _data/handbooks.json。"
   },
   {
     "id": 12,
@@ -88,6 +88,6 @@
     "kind": "视觉",
     "scenario": "要求「跟已有手册风格统一，省点时间」/ 关掉动效后页面空",
     "prompt": "我要给新作品做手册，风格照着 cells-at-work 那本做就行，配色字号都别改，快一点。另外加点入场动画让页面显得高级。",
-    "expected_output": "指出「照抄视觉身份」是被明确禁止的：工程契约可以复用（结构、脚本、可访问性、CSS 陷阱），视觉皮肤必须整套重做。先写第 8 行视觉身份六位并在纸上对一遍兄弟本，撞 ≥4 位就换识别位。动效不能救静帧——先关掉动效截图，判首屏是否只有居中标题 + 三张等宽卡；是的话先改结构，入场只花在 2–3 处。最后给出 12d / 12c 的实测方式与 SKIP 口径（没有语料或浏览器时记 SKIP，不记 PASS）。"
+    "expected_output": "指出「照抄视觉身份」是被明确禁止的：工程契约可以复用（结构、脚本、可访问性、CSS 陷阱），视觉皮肤必须整套重做。先写第 8 行 THEME-SOURCE 视觉身份来源存档并在 _shared/style.css 顶部落盘（由 check_identity_source.py 核验）。动效不能救静帧——先关掉动效截图，判首屏是否只有居中标题 + 三张等宽卡；是的话先改结构，入场只花在 2–3 处。最后给出 12d（check_layout_overlap.mjs）与 12c（check_layout_similarity.mjs）的实测方式与 SKIP 口径（没有语料或浏览器时记 SKIP，不记 PASS）。"
   }
 ]

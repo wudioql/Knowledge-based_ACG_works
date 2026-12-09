@@ -2,7 +2,7 @@
 
 > SKILL.md 的「Phase 5 验证」与「Phase 6 交付」引用本文件。核心命题：**未运行、依赖缺失、条件不满足的检查，一律不得记为 PASS**；「验证过了」是脚本的退出码，不是叙述。
 >
-> 目录：1 三态口径 · 2 检查矩阵 · 3 静态层（4 个计分脚本，含 3.0 存量清算与 CI 门禁、3.1 右下角保留区） · 3.3 视觉身份 12d（提示项） · 4 运行时层（含 4.1 跨本版式决策比对 12c、4.2 正文测度与区块节奏、4.3 常驻顶栏的偏移与遮挡） · 5 无浏览器时怎么办 · 6 回归纪律 · 7 审查方法论 · 8 结果表格式 · 9 skill 侧自检扫描
+> 目录：1 三态口径 · 2 检查矩阵 · 3 静态层（5 个计分脚本，含 3.0 存量门禁、3.1 右下角保留区、3.2 注册表文案规范、3.3 视觉来源存档） · 4 运行时层（含 4.1 跨本版式决策比对 12c、4.2 版面整体重合度 12d、4.3 正文测度与区块节奏、4.4 常驻顶栏的偏移与遮挡） · 5 无浏览器时怎么办 · 6 回归纪律 · 7 审查方法论 · 8 结果表格式 · 9 skill 侧自检扫描
 
 ---
 
@@ -42,9 +42,9 @@ SKIP = 未运行：依赖缺失 / 环境不允许 / 条件不满足（必须写�
 | 10 | 知识单元被目录/索引/正文引用覆盖率 ≥95% | 静态 | `check_index_coverage.py` | ✅ |
 | 11 | 术语条目在正文首次出现处回链 | 静态 | `check_index_coverage.py` | ✅ |
 | 12 | CDN 锁三位小版本、单源白名单与单点按需加载（`cdn-pin` / `cdn-source` / `cdn-scattered`）；正文无施工 / TODO / 调试内容 | 静态 | `check_structure.py` | ✅ |
-| 12b | 右下角保留区：不与 CI 注入的 `#home-button` 重叠（含同列间隔与 `:hover` 放大） | 静态 | `check_float_zone.py` | ✅（绝对定位元素需运行时复核） |
-| 12c | 渲染后的版式决策不与兄弟手册雷同：目录方位、目录与大纲的显隐逻辑、页内大纲形态三轴 | **运行时**（需浏览器 + 语料） | `check_layout_similarity.mjs` | ✅（缺浏览器或缺语料记 SKIP） |
-| 12d | 视觉身份不与兄弟手册雷同：字号反差、接地明度、主色色相、圆角家族、字面、动效层级六位 | 静态（读 CSS，不渲染） | `check_visual_identity.py` | ✅（缺语料记 SKIP；**不需要浏览器**） |
+| 12b | 右下角保留区：不与部署期注入的 `#home-button` 重叠（含同列间隔与 `:hover` 放大） | 静态 | `check_float_zone.py` | ✅（绝对定位元素需运行时复核） |
+| 12c | 渲染后的版式决策不与兄弟手册雷同：目录方位、目录与大纲的显隐逻辑、页内大纲形态三轴 | **运行时**（需浏览器 + 语料） | `check_layout_similarity.mjs` | ❌（缺浏览器或缺语料记 SKIP） |
+| 12d | 视觉来源存档（`THEME-SOURCE` 注释块）+ 版面整体重合度提示项（阈值 0.75） | 静态 + **运行时提示** | `check_identity_source.py` + `check_layout_overlap.mjs` | 半（`THEME-SOURCE` 纯静态可判；重合度量渲染 DOM，缺浏览器记 SKIP） |
 | 13 | Tab 顺序覆盖导航、章节、卡片、知识单元、滚动容器，且不含不可见元素 | **运行时** | `browser_audit.mjs` | ❌ |
 | 14 | 锚点跳转与 Shift+Tab 回跳落点：宽/窄屏实操点击 + 截图视觉确认，焦点跟随、不被常驻顶栏（含多层堆叠）遮住，也未因双重偏移过度偏下（`>48px`） | **运行时**（偏移与双重叠加可静态扫） | `browser_audit.mjs` + `check_structure.py` | 半 |
 | 15 | 目录高亮与实际滚动位置一致 | **运行时** | `browser_audit.mjs` | ❌ |
@@ -61,46 +61,31 @@ SKIP = 未运行：依赖缺失 / 环境不允许 / 条件不满足（必须写�
 
 ---
 
-## 3. 静态层（4 个计分脚本 + 1 个提示项）
+## 3. 静态层（5 个计分脚本）
 
 ```bash
-python3 scripts/check_structure.py   <handbook-dir>
-python3 scripts/check_links.py       <handbook-dir>
-python3 scripts/check_index_coverage.py <handbook-dir>
-python3 scripts/check_float_zone.py  <handbook-dir>   # 右下角保留区，见 §3.1
-python3 scripts/check_visual_identity.py <handbook-dir> --corpus <doc-root>   # 视觉身份，见 §3.3
+python3 scripts/check_structure.py       <handbook-dir>
+python3 scripts/check_links.py           <handbook-dir>
+python3 scripts/check_index_coverage.py  <handbook-dir>
+python3 scripts/check_float_zone.py      <handbook-dir>   # 右下角保留区，见 §3.1
+python3 scripts/check_identity_source.py <handbook-dir>   # 视觉身份来源存档，见 §3.3
 ```
 
 静态层里没有「版式是否雷同」这一项，是有意为之：源码里的类名与断点数值推不出渲染结果。
 第一版 12c 用静态 CSS 解析做跨本比对，跑得出数字，但判的是「代码是否同源」——
-改名就能让分数变好看而页面纹丝不动。所以它挪到了运行时层（§4.1）。
+改名就能让分数变好看而页面纹丝不动。所以版面比对（12c 与 12d 重合度）一律放在运行时层渲染后测量。
 
-五个都只依赖 Python 3 标准库，任何环境都能跑，**没有借口 SKIP**；只有 12d 需要兄弟手册做语料，没有语料时它自己记 SKIP（见 §3.3）。跑在骨架阶段一次（Phase 3 结束）、内容阶段每页一次、交付前完整一次。
+五个静态脚本都只依赖 Python 3 标准库，任何环境都能跑，**没有借口 SKIP**。跑在骨架阶段一次（Phase 3 结束）、内容阶段每页一次、交付前完整一次。
 
-### 3.0 存量手册的清算与 CI 门禁（2026-12 起）
+### 3.0 存量门禁与质量基线
 
-静态层四支脚本（结构 / 链接 / 索引覆盖 / 保留区）在 2026-12 之前**从来没进过 CI**，后果是 8 本手册累计 305 条结构 FAIL 在无人拦阻下上线。现在分两层处理：
+统一 CI 工作流（`.github/workflows/ci.yml`）在每次推送与 PR 时强制运行全部 8 本手册的五个静态层检查（结构 / 链接 / 索引覆盖 / 保留区 / 视觉来源），要求 **FAIL = 0**。
 
-**第一层：机械可修的，用工具修掉。** `agent-kit/tools/fix_legacy_a11y.py`：
+两个历史教训：
+- **判据错在检查侧的，去改判据而不是改页面。** 例如早期 `chart-fallback` 曾把脚本运行时降级误报为缺失；如果往页面塞 `<div class="chart-fallback" hidden>` 让脚本变绿，那是作弊达标（读者永远看不见死 HTML）。
+- **必须读懂内容才能改的，人工逐处核销。** 如 `promise`（正文承诺「将在第 X 卷展开」却没有跳转）、`term-backlink`（术语页有词条、正文从不回链）、`bad-char`（U+FFFD 编码损坏）。
 
-```bash
-python3 agent-kit/tools/fix_legacy_a11y.py doc --all --dry-run   # 先看会改什么
-python3 agent-kit/tools/fix_legacy_a11y.py doc --all             # 真改
-python3 agent-kit/tools/fix_legacy_a11y.py doc --all --baseline  # 把当前计数写成欠账上限
-```
-
-工具只做四件事，全部幂等（已是目标形态就不动，重复跑零写入）：插 skip-link（并给 `<main>` 补 `id="main" tabindex="-1"`）、给重复的 `nav aria-label` 加序号、补整页缺失的 h1、把跳级的 `h3/h4` 降级为 `<p class="as-h3">`。
-
-**第二层：判据错在检查侧的，去改判据而不是改页面。** 两个实例：
-
-- `chart-fallback` 的 33 条**全是误报**——手册本来就有运行时降级（图表库加载失败时 `hidden` 掉图、插入可读文字），只是不叫 `.chart-fallback`。判据现在接受「静态容器 / 脚本运行时降级 / 相邻 `<figcaption>`」三种等价形态。
-- 初版 fixer 曾往页面插 `<div class="chart-fallback" hidden>` 让检查变绿。**这是作弊达标**：那个 div 带 `hidden`，读者永远看不到，等于用死 HTML 骗脚本。已删除该逻辑。
-
-**第三层：必须读懂内容才能改的，人工改。** `promise`（正文承诺「将在第X卷展开」却没有跳转）、`term-backlink`（术语页有词条、正文从不回链）、`bad-char`（U+FFFD 编码损坏，要按上下文补回原字，机械删除会留半截词）。
-
-**门禁**：`.github/workflows/handbook-quality.yml` 要求每本「结构 / 链接 / 保留区 / 索引覆盖」四层 FAIL = 0，并用 `agent-kit/legacy-a11y-baseline.json` 防止回退。当前 8 本全部 0 条，baseline 为空表 = 要求保持零。
-
-> 口径提醒：CI 全绿只等于**静态层没有结构缺陷**。12d 视觉身份与 `browser_audit.mjs` 依赖 playwright，CI 装不上 chromium 会落成 SKIP，不进这条门禁——「像不像」仍要在本地并排看。
+> 口径提醒：CI 静态门禁全绿只等于**静态层没有结构缺陷**。`browser_audit.mjs`、`check_layout_similarity.mjs` 与 `check_layout_overlap.mjs` 依赖真实浏览器渲染，缺 Chromium 时记 SKIP，「像不像、有没有遮挡」仍需浏览器环境实测。
 
 ### 3.1 右下角保留区（12b）
 
@@ -123,52 +108,25 @@ python3 scripts/check_float_zone.py <handbook-dir>
 
 **PASS 的措辞要准确**：静态层过了只说明「静态可判的部分没冲突」；四带运行时也过了，才能写成「右下角保留区无冲突」。
 
-### 3.3 视觉身份（12d）
+### 3.2 注册表条目的写法与字数（站点级接入检查）
 
-12c 判「版式骨架像不像」——目录在哪、怎么显隐。但两本手册完全可以版式不同构、**视觉上还是同一张脸**：
-同样的米白纸、同样的小字号标题、同样那支无衬线。12d 专门判这一层，而且**只读 CSS，不需要浏览器**——
-它是「每部手册相似性要低」这条要求在默认环境里唯一真正跑得动的闸门。
-
-```bash
-python3 scripts/check_visual_identity.py <handbook-dir> --corpus <doc-root>
-```
-
-六个识别位都从 CSS 计算，不看类名、不看变量命名：
-
-| 位 | 取值 | 为什么它决定「像不像」 |
-|---|---|---|
-| 字号反差 | `<2` / `2–4` / `4–6` / `≥6`（最大字号 ÷ 16） | 获奖站实测展示字约为正文的 8 倍；落在 16–48px 之间的页面「看着平」就是这个数太小 |
-| 接地明度 | 深 / 中 / 浅（背景色平均亮度） | 深底与浅纸是第一眼最大差别 |
-| 主色色相 | 红/橙/黄/绿/青/蓝/紫/品红/无 | 色相家族相同就是「同一个颜色」，差几度不算换色 |
-| 圆角家族 | 锐角 / 微圆 / 大圆 / 药丸 | 锐角与药丸是两种语气，混用会像两套模板拼起来 |
-| 字面 | 衬线 / 混排 / 无衬线 | 「随便加一支 serif 兜底」会被判混排——它是最常见的撞位之一 |
-| 动效层级 | 入场 / 过渡 / 静 | 全页统一 fade-up 与「只做必要过渡」是两种不同的克制程度 |
-
-**判定**：与任一本兄弟手册撞 **≥4 位 → 高度相似**，撞 3 位 → 值得并排看，≤2 位 → 无提示。**这三档都是提示，不是 PASS/FAIL**——脚本默认恒返回 0，`verify_all.sh` 把它单列为「提示项」，不计入通过率。
-阈值不是拍的：对现存 8 本实测，最像的一对撞 5 位，4 位有 8 对，3 位 7 对，2 位 11 对，均值 2.89。
-把 FAIL 线放在 4，含义是「存量手册的历史债务不追溯，新手册不许再走进 4 位以上」。
-
-**只看「最像的那一本」，不看平均值**：两本并排像，读者的判断只需要一对。
-
-**它抓不到什么**（别把它当全部）：首页构图、栅格列数、组件形状、真实渲染后的视觉重量。
-这些仍然要在 CHECKPOINT 上把两本并排打开看第一屏——脚本给的是六位数字，不是眼睛。
-
-### 3.2 登记条目的写法与字数（七步之外的一条）
-
-`check_handbook_entry.py` 判的不是「一本手册目录」，而是**注册表里那段面向首页卡片的文案**：`subtitle` / `tags` / `summary` / `scale` / `structure` / `startHere` 六个描述字段。基准是脚本里的 `BANDS`，来自站点仓库 `_data/handbooks.json` 既有条目的实测；四份规则文档写同一批区间，`tools/check_doc_consistency.py` 会核对它们与 `BANDS` 是否一致。
-
-```bash
-python3 scripts/check_handbook_entry.py <手册目录>        # 从手册目录向上找注册表，只判这一条
-python3 scripts/check_handbook_entry.py <仓库根> --all    # 扫全表（老条目也一起报，只报不拦）
-```
+面向站点首页卡片的文案（`subtitle` / `tags` / `summary` / `scale` / `structure` / `startHere` 六个描述字段）在站点仓库侧由 `python3 scripts/project_tools.py validate` 统一按 `_data/handbooks.schema.json` 与字数句式软区间核验：
 
 | 情形 | 结果口径 |
 |---|---|
-| 字数或句式越界（缺句号、`scale` 没数字、`structure` 没有「适合」、`startHere` 写成链接） | **WARN**，逐条列出。越界不等于文案差，改不改由人判断 |
-| `folder` 未在注册表里、`tags` 不是字符串数组、`startHere` 点到不存在的页面 | **FAIL**，交付前处理掉 |
-| 向上找不到 `_data/handbooks.json`（skill 独立安装） | **SKIP**、退出码 0：不是通过也不是失败，写进「已知限制」 |
+| 字数或句式越界（缺句号、`scale` 没数字、`structure` 没有「适合」、`startHere` 写成链接） | **WARN**，逐条列出。越界不等于文案差，改不改由维护者判断 |
+| 违反 Schema（缺必填字段、`tags` 类型不对、`folder` 格式非法或对应手册目录不存在） | **FAIL**，阻断合并 |
+| 独立使用 skill 构建手册（尚无站点 `_data/handbooks.json`） | 按 `intake-and-commission.md` §6 的字数与句式区间自测后输出条目建议 JSON |
 
-它不占 26 项矩阵的编号，也不接进 `verify_all.sh`：七步的输入是手册目录，这条的输入是仓库注册表，塞进去只会在独立安装时多一条 SKIP 噪音。
+### 3.3 视觉身份来源存档（`THEME-SOURCE`）
+
+在写 CSS 之前，必须在 `_shared/style.css` 顶部写出 `THEME-SOURCE` 注释块，把核心隐喻、字号反差、字面、底色明度、圆角、主色色相、动效层级七项设计选择逐条落回**作品世界观内部的具体物象**。
+
+```bash
+python3 scripts/check_identity_source.py <handbook-dir>
+```
+
+只堆砌「现代简洁高级感」这类通用 UI 形容词（剥除通用词后无实质内容）会被直接判 FAIL。这条静态检查与运行时层的 `check_layout_overlap.mjs`（§4.2）互为表里：前者问「你的设计选择来自作品里的什么物象」，后者在浏览器里量「渲染出来的首屏和版面有没有跟兄弟手册撞脸」。
 
 ## 4. 运行时层
 
@@ -270,11 +228,11 @@ node scripts/check_layout_similarity.mjs <handbook-dir> --corpus <站点仓库>/
 
 ```markdown
 ### 已知限制
-本环境无法运行浏览器，以下 12 项运行时检查未执行（记为 SKIP，非 PASS）。清单与 `assets/workbench/02-validation-report.md` 的「已知限制」段必须逐字同源；12d 视觉身份不在其中——它只读 CSS，没有浏览器也必须跑：
+本环境无法运行浏览器，以下 13 项运行时检查未执行（记为 SKIP，非 PASS）。清单与 `assets/workbench/02-validation-report.md` 的「已知限制」段必须逐字同源：
 Tab 顺序 / 锚点焦点 / 目录高亮 / 图表渲染 / 多视口溢出 / CDN 降级 / 悬停对比度 / 控制台报错 / ARIA 状态 /
-正文测度（22）/ 区块节奏（23）/ 跨本版式决策比对（12c）。
-这 12 项在**任何有浏览器的环境**里都该补跑：`node scripts/browser_audit.mjs <dir>` 与
-`node scripts/check_layout_similarity.mjs <dir> --corpus <doc>`。12c 补跑还需要兄弟手册语料目录。
+正文测度（22）/ 区块节奏（23）/ 跨本版式决策比对（12c）/ 版面整体重合度提示项（12d）。
+这几项在**任何有浏览器的环境**里都该补跑：`node scripts/browser_audit.mjs <dir>`、
+`node scripts/check_layout_similarity.mjs <dir> --corpus <doc>` 与 `node scripts/check_layout_overlap.mjs <doc>`。跨本比对还需要兄弟手册语料目录。
 ```
 
 不要用「代码符合规范所以应该没问题」替代这段说明。
@@ -355,28 +313,16 @@ grep -rnE "(视情况而定|灵活把握|酌情|可以考[虑]|尽量保证|适[
 
 **评分口径提醒**：若用 9 维 rubric 给 skill 打绝对分，分数只能用于「先改哪个」的粗排（同一份未改文字换个 judge 可摆 ±8），不能用于「改完是不是更好了」的判断——后者要么用 paired 同 judge 比较，要么用本 kit 这种**可客观验证的替代指标**：脚本对自带骨架实跑四层 + 注入缺陷的负向测试。
 
-### 3.4 版面重合度（12d 的新主判据，2026-12 起）
+### 4.2 版面整体重合度（12d 提示项）
 
-**判定从「两两必不同」改为「整体重合度」。**
+**判定从早期的「六位识别位两两必不同」升级为「渲染后 DOM 版面整体重合度」。**
 
-旧判据是「与任一本兄弟手册撞 ≥4/6 个识别位 → FAIL」。实测这条做不到：
+旧判据「与任一本兄弟手册撞 ≥4/6 个识别位 → FAIL」经实测证明容量见底（6 位里 4 位在浅底长文阅读站上天然收敛为常量，只剩主色与字面 2 位有效，逼人无意义改数字）。
 
-| 识别位 | 8 本里的取值分布 | 归一化熵 |
-|---|---|---|
-| 接地明度 | 浅 7 / 深 1 | 0.18 |
-| 动效层级 | 过渡 7 / 入场 1 | 0.18 |
-| 字号反差 | 2 种 | 0.32 |
-| 圆角家族 | 大圆 4 / 微圆 4 | 0.33 |
-| 字面 | 3 种 | 0.50 |
-| 主色色相 | 5 种 | 0.72 |
-
-4 位退化成常量，只剩主色与字面 2 位有效。8 本要两两不同至少需要 8 种组合，而 2 位 × 3 种取值 = 9 种组合——**已经用掉 8 种，容量见底**。这类判据逼出来的只会是「把数字改一改」，不会让页面更像那部作品。
-
-新的问法：**有没有哪一对整体同构又同脸**。同构但不同脸是可接受的——那是同一套工程方法配不同隐喻的正常结果。
+现在的问法：**有没有哪一对整体同构又同脸**。同构但不同脸是可接受的——那是同一套工程方法配不同隐喻的正常结果。
 
 ```bash
-CHROMIUM_PATH=/tmp/chromium/chromium LD_LIBRARY_PATH=/tmp/chromium/al2023/lib \
-node agent-kit/tools/check_layout_overlap.mjs doc --json /tmp/overlap.json
+node scripts/check_layout_overlap.mjs <站点仓库>/doc --json audits/layout-overlap.json
 ```
 
 它从 DOM 量 9 条版面轴，逐轴打印 8 本的取值分布（**判别力可见**），再算 28 对的重合度：
@@ -459,7 +405,7 @@ HTML 里用到的 class，在样式表（**含页面内联 `<style>`**）里找�
 
 #### 为什么不用首屏像素距离当主判据
 
-做过校准实验（`agent-kit/tools/calibrate_screen_distance.mjs`：对同一页做五档幅度递增的改动）：
+曾对同一页做五档幅度递增的校准实验（记录于 `check_layout_overlap.mjs` 的 `REJECTED` 台账中）：
 
 | 改动 | 与原页的 8×8 网格距离 |
 |---|---|
@@ -468,6 +414,6 @@ HTML 里用到的 class，在样式表（**含页面内联 `<style>`**）里找�
 | 换皮肤（接地+主色+圆角） | 151.8 |
 | 换布局（再压成单栏） | 185.7 |
 
-它几乎抓不到「只改数字」——而那正是 12d 最容易被骗的手法。更关键的是它在真实语料上判反了：把 maoyuu ↔ moyashimon（羊皮纸加红框 vs 绿顶栏居中构图）判成「最像」的一对（38.5，全库最小），因为 7 本浅底，网格被底色主导。
+它几乎抓不到局部微调，更关键的是在真实语料上因为 7 本浅底而被底色主导判反（把羊皮纸红框的 maoyuu 与绿顶栏居中的 moyashimon 判成最近一对）。因此采用 DOM 版面结构轴 + 亮度剖面两段式判据。
 
-**已知限制**：这条检查不判「好看」「有没有作品气质」「文字内容是否雷同」。它只说版面轴没有重合，剩下的仍要并排看截图。
+**已知限制**：这条检查不判「好看」「有没有作品气质」「文字内容是否雷同」。它只说版面轴没有过度重合，剩下的仍要并排看截图。

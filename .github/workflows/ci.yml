@@ -1,0 +1,69 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches: [main, master, "arena/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Site, Handbooks & Agent-Kit Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compile Python scripts
+        run: |
+          python3 -m py_compile \
+            scripts/project_tools.py \
+            scripts/project_tools_lib/*.py \
+            agent-kit/tools/*.py \
+            agent-kit/acgn-handbook-builder-skill/scripts/check_*.py
+
+      - name: Site-level verification (Schema, homepage, links, clean source & CDN pins)
+        run: python3 scripts/project_tools.py verify
+
+      - name: Clean site build & #home-button injection verification
+        run: |
+          python3 scripts/project_tools.py build
+          rm -rf _site
+
+      - name: Scaffold self-verification (5 static checks, 0 FAIL)
+        run: |
+          for script in check_structure check_links check_index_coverage check_float_zone check_identity_source; do
+            python3 "agent-kit/acgn-handbook-builder-skill/scripts/${script}.py" \
+              agent-kit/acgn-handbook-builder-skill/assets/scaffold
+          done
+
+      - name: Corpus static gate (all handbooks across 5 static layers must have FAIL = 0)
+        run: |
+          fail=0
+          for hb in doc/*/; do
+            [ -f "${hb}index.html" ] || continue
+            name=$(basename "$hb")
+            for script in check_structure check_links check_index_coverage check_float_zone check_identity_source; do
+              if ! out=$(python3 "agent-kit/acgn-handbook-builder-skill/scripts/${script}.py" "$hb" 2>&1); then
+                echo "::error::${name} · ${script} 未通过"
+                echo "$out"
+                fail=1
+              else
+                summary=$(echo "$out" | grep -E '结果：' | tail -1)
+                echo "✓ ${name} · ${script} · ${summary}"
+              fi
+            done
+          done
+          exit $fail
+
+      - name: Agent-Kit SSOT & structural contract check
+        run: |
+          python3 agent-kit/tools/build_standalone_rules.py --check
+          python3 agent-kit/tools/check_doc_consistency.py

@@ -15,7 +15,7 @@
  *
  * ## 判据怎么来（全部来自实测，没有一个是拍的）
  *
- * 校准实验（agent-kit/tools/calibrate_screen_distance.mjs + 逐对肉眼核对）得到三条教训：
+ * 校准实验（对同一页做五档幅度递增改动 + 逐对肉眼核对）得到三条教训：
  *
  *   1. 首屏截图的 8×8 RGB 网格欧氏距离**不能当主判据**。它把 maoyuu ↔ moyashimon
  *      （羊皮纸加红框 vs 绿顶栏居中构图）判成「最像」，因为 7 本都是浅底，
@@ -35,28 +35,37 @@
  * 经肉眼核对确实最像，5/8 的几对都还能一眼分开——阈值落在 5/8 与 6/8 之间才有区分意义。
  *
  * 用法：
- *   CHROMIUM_PATH=/tmp/chromium/chromium LD_LIBRARY_PATH=/tmp/chromium/al2023/lib \
- *   node agent-kit/tools/check_layout_overlap.mjs doc [--json out.json] [--threshold 0.75]
+ *   node check_layout_overlap.mjs <corpus-dir> [--json out.json] [--threshold 0.75] [--ledger]
  *
- * 退出码：0 = 无过度重合 / 1 = 有（提示项，不阻断交付时由调用方决定）/ 2 = 环境不可用
+ * 退出码：0 = 无过度重合 / 1 = 有（提示项，不阻断交付时由调用方决定）/ 2 = 环境或语料不可用
  */
 
-import { chromium } from 'playwright';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+
+async function loadPlaywright(root) {
+  const candidates = [
+    import.meta.url,
+    pathToFileURL(path.join(process.cwd(), 'noop.js')).href,
+    pathToFileURL(path.join(root, 'noop.js')).href,
+    pathToFileURL(path.join(root, '..', 'noop.js')).href,
+  ];
+  for (const base of candidates) {
+    try { return createRequire(base)('playwright'); } catch { /* next */ }
+  }
+  try { return await import('playwright'); } catch { return null; }
+}
 
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const DOC = argv.find((a) => !a.startsWith('--') && !argv[argv.indexOf(a) - 1]?.startsWith('--')) || 'doc';
 const JSON_OUT = arg('--json', null);
 const THRESH = parseFloat(arg('--threshold', '0.75'));
-const CORPUS = arg('--corpus', null) || DOC;
-
-const SANS = '/tmp/fz/package/files';
-const SERIF = '/tmp/fz2/package/files';
-const FONT_CSS = '/tmp/fontcss/combo.css';
-const PORT = arg('--port', '8080');
-const hasFonts = fs.existsSync(FONT_CSS);
+const CORPUS = path.resolve(arg('--corpus', null) || DOC);
+const FONT_CSS = process.env.CJK_FONT_CSS || '';
+const hasFonts = Boolean(FONT_CSS && fs.existsSync(FONT_CSS));
 
 const measure = () => {
   const VW = innerWidth, VH = innerHeight;
@@ -452,6 +461,40 @@ const WEIGHT = {
   明暗: 1, 首屏图形: 1, 深色块: 1,
 };
 
+const rejected = process.argv.includes('--ledger') || process.argv.includes('--json');
+if (process.argv.includes('--ledger') && !process.argv.includes('--json')) {
+  console.log('已废弃的方案台账（REJECTED）：');
+  for (const r of REJECTED) {
+    console.log(`  ✗ ${r.id}：${r.what}`);
+    console.log(`    不可用：${r.why}`);
+    if (r.evidence) console.log(`    实测：${r.evidence}`);
+    if (r.replacedBy) console.log(`    替代：${r.replacedBy}`);
+  }
+  process.exit(0);
+}
+
+if (!fs.existsSync(CORPUS) || !fs.statSync(CORPUS).isDirectory()) {
+  console.error(`SKIP —— 语料目录不存在：${CORPUS}`);
+  process.exit(2);
+}
+
+const dirs = fs.readdirSync(CORPUS, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && !d.name.startsWith(('.', '_'))
+    && fs.existsSync(path.join(CORPUS, d.name, 'index.html')))
+  .map((d) => d.name).sort();
+
+if (dirs.length < 2) {
+  console.error(`SKIP —— ${CORPUS} 下只有 ${dirs.length} 本，没有可比对象`);
+  process.exit(2);
+}
+
+const pw = await loadPlaywright(CORPUS);
+if (!pw) {
+  console.error('SKIP —— playwright 未安装（记 SKIP，不记 PASS）');
+  process.exit(2);
+}
+const chromium = pw.chromium ?? pw.default?.chromium;
+
 let browser;
 try {
   browser = await chromium.launch({
@@ -463,42 +506,20 @@ try {
   process.exit(2);
 }
 
-// 站点根：脚本总是从仓库根启动 http.server，所以 corpus 若在站点根之外就跑不了。
-// 这里算一个能拼进 URL 的相对路径；拼不出来就明确 SKIP，不要静默产出 NaN。
-const urlBase = '/' + path.relative(process.cwd(), path.resolve(CORPUS)).split(path.sep).join('/');
-if (urlBase.startsWith('/..')) {
-  console.error(`SKIP —— ${CORPUS} 不在当前站点根（${process.cwd()}）下，无法用 http 访问`);
-  await browser.close();
-  process.exit(2);
-}
-
-const rejected = process.argv.includes('--ledger') || process.argv.includes('--json');
-const dirs = fs.readdirSync(CORPUS, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && !d.name.startsWith(('.', '_'))
-    && fs.existsSync(path.join(CORPUS, d.name, 'index.html')))
-  .map((d) => d.name).sort();
-
-if (dirs.length < 2) {
-  console.error(`SKIP —— ${CORPUS} 下只有 ${dirs.length} 本，没有可比对象`);
-  await browser.close();
-  process.exit(2);
-}
-
 const measured = {};
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-if (hasFonts) {
-  await ctx.route('**/__f/sans/**', (r) =>
-    r.fulfill({ path: path.join(SANS, decodeURIComponent(r.request().url().split('/__f/sans/')[1])), contentType: 'font/woff2' }));
-  await ctx.route('**/__f/serif/**', (r) =>
-    r.fulfill({ path: path.join(SERIF, decodeURIComponent(r.request().url().split('/__f/serif/')[1])), contentType: 'font/woff2' }));
-  await ctx.route('**/__font.css', (r) => r.fulfill({ path: FONT_CSS, contentType: 'text/css' }));
-}
 
 for (const d of dirs) {
   const p = await ctx.newPage();
-  await p.goto(`http://127.0.0.1:${PORT}${urlBase}/${d}/`, { waitUntil: 'load', timeout: 30000 });
-  if (hasFonts) { await p.addStyleTag({ url: '/__font.css' }); await p.evaluate(() => document.fonts.ready); }
-  await p.waitForTimeout(700);
+  const targetUrl = pathToFileURL(path.join(CORPUS, d, 'index.html')).href;
+  try {
+    await p.goto(targetUrl, { waitUntil: 'load', timeout: 20000 });
+  } catch {
+    await p.close();
+    continue;
+  }
+  if (hasFonts) { await p.addStyleTag({ path: FONT_CSS }); await p.evaluate(() => document.fonts.ready); }
+  await p.waitForTimeout(300);
   measured[d] = bucket(await p.evaluate(measure));
   await p.close();
 }

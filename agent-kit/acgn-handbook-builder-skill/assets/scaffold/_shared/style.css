@@ -1,12 +1,11 @@
-/* THEME-SOURCE —— 视觉身份六位的来源（机器可读，由 agent-kit/tools/check_identity_source.py 核对）
+/* THEME-SOURCE —— 视觉身份设计来源（机器可读，由 scripts/check_identity_source.py 核对）
  *
- * 为什么必须在生成期就写：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」
- * 和「为了不撞而调的数」。这份存档就是那份理由——**先想清楚这本作品长什么样，
- * 再写 CSS**，而不是写完 CSS 拿 12d 跑一遍、撞了就随手改数字。
+ * 为什么必须在生成期就写：避免「写完 CSS 再凑数字改色号」，必须**先想清楚这本作品长什么样，
+ * 再写 CSS**。这份注释块记录每个关键视觉维度在作品世界观里的具体物象来源。
  *
- * 格式：键: 值 | 理由。竖线前是 12d 会量到的取值，竖线后是它在作品里对应的具体物。
+ * 格式：键: 值 | 理由。竖线前是设计取值，竖线后是它在作品里对应的具体物。
  * 理由只堆「现代简洁高级感」这类通用词会被判 FAIL（剥掉通用词后不剩内容）。
- * 下面六行是**示例**，每一项都要按你手上这本作品重写，不要照抄。
+ * 下面各行是**示例**，每一项都要按你手上这本作品重写，不要照抄。
  *
  *   metaphor: <作品世界观内部的物件，如「标本柜与切片台」>
  *   type-contrast: <如 4-6（5.3×）> | <这个反差来自作品里的什么对照>
@@ -21,7 +20,7 @@
  *
  * 这不是一套要照抄的皮肤，而是一份「工程契约」：
  * 变量名和结构可以留，色值、字体、组件长相必须按 references/visual-theme-factory.md
- * 的六行视觉设定整套换掉。复用工程方法，不复用视觉皮肤。
+ * 的视觉设定整套换掉。复用工程方法，不复用视觉皮肤。
  *
  * 字体/样式 CDN 单点约定（方案 B）：
  *   如需加载外部字体，只在本文件最顶部用单条 @import 引入（带 &display=swap），
@@ -33,9 +32,8 @@
 :root {
   /* —— 换主题时只改这一段 —— */
   /* 骨架自带一套「校样/勘误」主题：冷灰纸 + 靛蓝墨 + 品红勘误戳。
-     它存在的意义是**不是米白纸 + 陶土红**——那套正是八本存量里最常见的底色。
-     复制骨架后，这一段必须整套换掉（见 references/visual-theme-factory.md 第 2-3 节），
-     换完跑 scripts/check_visual_identity.py，撞位 ≥4 就说明只换了色号没换身份。 */
+     复制骨架后，这一段必须按本作世界观整套换掉（见 references/visual-theme-factory.md），
+     并同步重写文件顶部的 THEME-SOURCE 注释，跑 scripts/check_identity_source.py 核验。 */
   --ink: #171a1f;
   --ink-soft: #4b525c;
   --paper: #eef1f4;
@@ -55,8 +53,7 @@
   --radius: 3px;
   --measure: 70ch;
   /* 骨架只声明一支无衬线主线：标题反差交给字号与字重。
-     要衬线就必须**只有衬线**或**明确的主/从分工**——「随便加一支 serif 兜底」会被
-     check_visual_identity.py 判成「混排」，而混排是目前最常见的撞位之一。 */
+     如需衬线，请明确主/从分工（例如正文衬线 + 表格/标签无衬线，或标题衬线 + 正文无衬线）。 */
   --font-text: "Inter Tight", "Helvetica Neue", Inter, system-ui, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
 }

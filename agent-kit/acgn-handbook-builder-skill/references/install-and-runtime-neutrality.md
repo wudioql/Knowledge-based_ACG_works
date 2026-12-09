@@ -2,7 +2,7 @@
 
 > 首次接触本 skill 时读一遍即可。核心命题：**skill 的可分发性取决于它不绑定任何单一 agent 运行时**——被误判成「只给某一家用的」skill，会在其他 agent 解析时被直接拒装。
 >
-> 目录：1 三层安装法 · 2 权限与写操作边界 · 3 依赖与降级 · 4 文件放置结构 · 5 语言策略 · 6 运行时中立性扫描 · 7 无构建链原则
+> 目录：1 三层安装法 · 2 权限与写操作边界 · 3 依赖与降级 · 4 文件放置结构 · 5 语言策略 · 6 自主组合其他 Skills 的中立约定 · 7 运行时中立性扫描 · 8 无构建链原则
 
 ---
 
@@ -44,8 +44,8 @@
 
 | 层 | 依赖 | 装不上时 |
 |---|---|---|
-| 静态层（4 个计分脚本：结构 / 链接 / 索引 / 保留区） | 仅 Python 3 标准库 | **没有借口 SKIP**；缺 `python3` 就装 `python3` |
-| 视觉身份（12d，提示项） | Node + playwright（必须量渲染后的值） | 缺浏览器或兄弟手册就记 SKIP（不是 PASS）；跑完只报撞位与屏幕距离，**不计分** |
+| 静态层（5 个计分脚本：结构 / 链接 / 索引 / 保留区 / 视觉来源） | 仅 Python 3 标准库 | **没有借口 SKIP**；缺 `python3` 就装 `python3` |
+| 版面整体重合度（12d，提示项） | Node 18+ 与 playwright + 兄弟手册语料 | 缺浏览器或兄弟手册就记 SKIP（不是 PASS）；跑完报 DOM 版面轴重合度，**不阻断交付** |
 | 运行时层一：`browser_audit.mjs`（第 13-23 项） | Node 18+ 与 playwright；首次需下载浏览器二进制 | `npx playwright install chromium`；缺系统库再 `npx playwright install-deps chromium`（需 root）；仍不行 → 第 13-23 项记 SKIP 并写进「已知限制」 |
 | 运行时层二：`check_layout_similarity.mjs`（12c） | Node 18+ 与 playwright，外加兄弟手册语料目录 | 缺浏览器或缺语料 → 12c 记 SKIP。**不许退回静态解析**：静态只能证明代码是否同源，判不出视图是否雷同 |
 | 手册产物 | 无 | 原生 HTML/CSS/JS，图表库走 CDN（锁小版本）+ 文字降级 |
@@ -67,9 +67,9 @@ acgn-handbook-builder/
 ├── evals/evals.json            11 条具名 eval（expected_output + expectations）
 ├── references/                 渐进披露：按 Phase 按需读取（8 个文件）
 ├── assets/
-│   ├── scaffold/               起步骨架（5 页 + 共享 CSS/JS，七步验证全通过）
+│   ├── scaffold/               起步骨架（5 页 + 共享 CSS/JS，验证套件全通过）
 │   └── workbench/              计划清单、来源登记表、研究笔记、验证结果表、progress.md、blocked.md 模板
-└── scripts/                    verify_all.sh + 5 个 Python 静态检查 + 1 个登记条目检查（独立入口）+ 2 个 .mjs 浏览器脚本（运行时审查 / 跨本版式比对）
+└── scripts/                    verify_all.sh + 5 个 Python 静态检查 + 3 个 .mjs 浏览器脚本（运行时审查 / 跨本版式比对 / 版面重合度提示项）
 ```
 
 `SKILL.md` 只放「流程 + 会翻车的三件事」，细节留在 `references/`；每个 reference 开头都有「何时读取」与目录行，超过 300 行的必须有目录。这是为了**不稀释**：一次性把所有规则灌进上下文，等于没有规则。
@@ -88,7 +88,17 @@ acgn-handbook-builder/
 
 ---
 
-## 6. 运行时中立性扫描
+## 6. 自主组合其他 Skills 的中立约定
+
+运行时中立性同样适用于**多 Skill 协同**：
+
+1. **允许并鼓励在运行时自主调度环境内已有的其他专业 skills**（如深度文献检索、前端审美/排版设计、数据可视化、浏览器走查等），但不得在 `SKILL.md` 里写死某一个平台专有的插件名或私有斜杠命令（否则会触发第 7 节红灯扫描）。
+2. **契约写「能力角色 + 验收底线」，不写「具体商品名」**：外部 skill 产出的数据必须归档进 `source-register.md`，外部前端 skill 产出的样式必须保持零构建链纯静态并跑过 `verify_all.sh`。
+3. **优雅退化**：当运行环境只装了 `acgn-handbook-builder` 这一个 skill（甚至只贴了单文件 `02`）时，Agent 依靠基础工具链照样能无阻碍走完 Phase 0–6。
+
+---
+
+## 7. 运行时中立性扫描
 
 改完 `SKILL.md` / `README.md` / `references/*.md` 后跑：
 
@@ -120,7 +130,7 @@ grep -rnE "(视情况而定|灵活把握|酌情|可以考[虑]|尽量保证|适[
 
 ---
 
-## 7. 无构建链原则
+## 8. 无构建链原则
 
 产物只写原生 HTML/CSS/JS：不引入打包器、不引入 npm 依赖、不引入框架——除非用户明确要求。
 
