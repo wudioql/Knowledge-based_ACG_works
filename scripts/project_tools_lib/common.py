@@ -21,6 +21,7 @@ DOC_LINK_FILES = [
     ROOT / "README.md",
     ROOT / "ARCHITECTURE.md",
     ROOT / "CONTRIBUTING.md",
+    ROOT / "AGENTS.md",
 ]
 HTML_LINK_ROOTS = [ROOT / "index.html", ROOT / "doc"]
 
@@ -93,14 +94,7 @@ def load_json(path: Path) -> object:
 
 
 def write_if_changed(path: Path, text: str, *, encoding: str = "utf-8") -> bool:
-    """内容没变就不写盘，返回「是否真的写了」。
-
-    为什么必须这样：`inject-home-buttons` 每次都会走一遍全部 137 页，
-    即便内容逐字节相同也会 `write_text`。结果是内容幂等、mtime 全变——
-    git 看起来永远是脏的、编辑器与同步工具被无谓触发，更要紧的是
-    **「文件有没有被改动」这个信号被用坏了**：它本来可以直接回答
-    「这一轮到底做了什么」，现在回答不了。重复运行必须做到零写入。
-    """
+    """仅在文件内容实际发生变化时写盘，保持幂等与零脏 mtime。"""
     try:
         if path.exists() and path.read_text(encoding=encoding) == text:
             return False
@@ -156,21 +150,3 @@ def print_items(label: str, items: Iterable[str]) -> None:
     print(f"\n{label} ({len(items)}):")
     for item in items:
         print(f"  - {item}")
-
-
-def ask_yes_no(message: str, default: bool = False) -> bool:
-    prompt_tag = "[Y/n]" if default else "[y/N]"
-    try:
-        raw = input(f"{message} {prompt_tag}: ").strip().lower()
-    except EOFError:
-        return False
-    if raw == "":
-        return default
-    return raw in {"y", "yes"}
-
-
-def pause_before_menu(message: str = "按回车继续...") -> None:
-    try:
-        input(f"\n{message}")
-    except EOFError:
-        pass

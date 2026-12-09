@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACG Knowledge Handbooks Registry",
+  "description": "项目级手册注册表（_data/handbooks.json）声明契约",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["folder", "title"],
+    "additionalProperties": false,
+    "properties": {
+      "folder": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "对应 doc/<folder>/ 目录名（小写 kebab-case）"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "首页作品卡片主标题"
+      },
+      "subtitle": {
+        "type": "string",
+        "description": "卡片副标题（建议 6–13 字名词短语，不带句号）"
+      },
+      "domains": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["formal", "natural", "social", "humanities", "applied", "other"]
+        },
+        "uniqueItems": true,
+        "description": "知识领域数组"
+      },
+      "medium": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": ["novel", "manga", "anime", "game", "other"]
+        },
+        "uniqueItems": true,
+        "description": "作品媒介数组"
+      },
+      "tags": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 2, "maxLength": 12 },
+        "minItems": 3,
+        "maxItems": 8,
+        "description": "首页卡片知识域标签（推荐 4–6 项，单签 2–9 字，总字数 12–30 字）"
+      },
+      "summary": {
+        "type": "string",
+        "description": "首页卡片一句话摘要（建议 25–34 字，句号收尾）"
+      },
+      "scale": {
+        "type": "string",
+        "description": "规模说明（计数式短语，用 ' + ' 连接，不带句号）"
+      },
+      "structure": {
+        "type": "string",
+        "description": "结构亮点（建议 27–35 字，含'适合'，句号收尾）"
+      },
+      "startHere": {
+        "type": "string",
+        "description": "起读引导（建议 18–32 字，以'先'起头，句号收尾，不写 URL）"
+      },
+      "href": {
+        "type": "string",
+        "description": "覆盖默认入口地址（默认 doc/<folder>/index.html）"
+      },
+      "cta": {
+        "type": "string",
+        "description": "覆盖卡片底部入口按钮文案"
+      }
+    }
+  }
+}
