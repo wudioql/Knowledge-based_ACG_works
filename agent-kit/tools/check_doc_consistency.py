@@ -199,8 +199,12 @@ scripts = {p.name for p in SCRIPTS.iterdir() if p.suffix in ('.py', '.mjs', '.sh
 refs = '\n'.join(TXT.values())
 # 引用名允许写成 `tools/x.py` 或 `scripts/x.py`；只要仓内有同名文件就不算幽灵引用
 every = {q.name for q in ROOT.rglob('*') if q.is_file() and q.suffix in ('.py', '.mjs', '.sh') and '.git' not in q.parts}
+# 2026-12：新增 `scripts/check_home_button_loop.py`（站点侧）后这里误报「引用了不存在的脚本」——
+# 因为它只搜 skill 的 scripts/ 与 ROOT 下的文件，没搜站点根 scripts/。改为搜整个仓库。
 ghost = sorted({m for m in re.findall(r'(?<![/\w])([a-z_]+\.(?:py|mjs|sh))', refs)
-                if m.startswith(('check_', 'browser_', 'verify_', 'lint_')) and m not in every and m not in scripts})
+                if m.startswith(('check_', 'browser_', 'verify_', 'lint_', 'corpus_'))
+                and m not in every and m not in scripts
+                and not (ROOT.parent / 'scripts' / m).exists()})
 chk('文档没有引用不存在的脚本', not ghost, ', '.join(ghost))
 # 独立入口脚本（定义在文件头）：判的对象不是「一本手册目录」，输入也不同（要仓库注册表），
 # 所以不进 verify_all；作为交换，它必须在 intake §6 与 skill README 里都有落点。
@@ -563,6 +567,85 @@ FORBID = [
 for pat, why in FORBID:
     hits = [f'{DOCS[k].name}:{i}' for k in TXT for i, ln in lines_of(k) if re.search(pat, ln)]
     chk(f'无残留：/{pat}/', not hits, f'{why} → {", ".join(hits[:3])}' if hits else '')
+
+# ---------- 9c. 全库状态区块：文档里的表必须等于「现在跑出来的」 ----------
+# 这一条治的是「验证结果转述」：以前 8 本的状态靠人逐本跑、手抄进对话与文档，抄过就会漂。
+# 现在表由 tools/corpus_status.py 生成；这里要求两份文档的受管区块与实跑逐字一致。
+# 只比结构（每本的 FAIL 数 + 合计），不比整张表——失败项明细里可能有自由文本。
+import json  # noqa: E402
+import subprocess  # noqa: E402
+
+BLOCK_START, BLOCK_END = '<!-- BEGIN:corpus-status', '<!-- END:corpus-status -->'
+
+
+def _block_of(text: str) -> str | None:
+    if BLOCK_START not in text or BLOCK_END not in text:
+        return None
+    return text.split(BLOCK_START, 1)[1].split(BLOCK_END, 1)[0]
+
+
+def _fails_from_block(block: str) -> dict[str, int] | None:
+    rows = re.findall(r'^\|\s*`([\w-]+)`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|', block, re.M)
+    return {b: int(f) for b, _pages, f in rows} if rows else None
+
+
+_doc_blocks = {k: _block_of(TXT[k]) for k in ('03', '04')}
+chk('全库状态区块在 03 与 04 里都存在',
+    all(v is not None for v in _doc_blocks.values()),
+    '缺：' + ', '.join(DOCS[k].name for k, v in _doc_blocks.items() if v is None) if any(
+        v is None for v in _doc_blocks.values()) else '两份都有一块（由 corpus_status.py --write 生成）')
+
+_live = None
+try:
+    # 必须先写临时文件再读：`--json /dev/stdout` 会把脚本自己的进度输出与 JSON 混在一起
+    # （实测 `JSONDecodeError: Extra data`），而 `json.loads(stdout[stdout.index('{'):])`
+    # 又会把前面的 ✓/✗ 行当正文切掉一半。落盘最稳。
+    import tempfile
+    with tempfile.NamedTemporaryFile('w+', suffix='.json', delete=False) as _tf:
+        _tmp = _tf.name
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'corpus_status.py'), '--json', _tmp],
+                   capture_output=True, text=True, timeout=180)
+    _live = json.loads(pathlib.Path(_tmp).read_text(encoding='utf-8'))
+    pathlib.Path(_tmp).unlink(missing_ok=True)
+except Exception as e:  # 跑不起来不是「文档错了」，但也不能当成通过
+    chk('全库状态可实跑（用于核对文档区块）', False, f'{type(e).__name__}: {e}')
+
+if _live:
+    _truth = {b['book']: b['fail'] for b in _live['books']}
+    _tot = sum(_truth.values())
+    for k, block in _doc_blocks.items():
+        if block is None:
+            continue
+        got = _fails_from_block(block)
+        chk(f'{DOCS[k].name} 的状态表 = 实跑（每本 FAIL 数）',
+            got == _truth,
+            f'文档 {got} · 实跑 {_truth}' if got != _truth else f'{len(_truth)} 本一致')
+        m = re.search(r'静态层合计 \*\*FAIL (\d+)\*\*', block)
+        chk(f'{DOCS[k].name} 的合计 FAIL 数 = 实跑',
+            bool(m) and int(m.group(1)) == _tot,
+            f'文档写 {m.group(1) if m else "未写"} · 实跑 {_tot}')
+
+# ---------- 9e. 交接入口唯一 + 报告由脚本出 ----------
+# 本轮（2026-12 流程优化）治的两类人工开销，写成可判定项：
+#   ① 交接靠人复述 → AGENTS.md 必须存在，且它引用的三个检查命令都真实存在
+#   ② 状态靠人手抄 → corpus_status.py 必须存在，且 02/SKILL 里指向它而不是「手抄进对话」
+_agents = SITE_ROOT / 'AGENTS.md'
+chk('仓库根有 AGENTS.md（新会话的单一交接入口）', _agents.exists(),
+    '没有它，换会话只能靠人复述上下文' if not _agents.exists() else '存在')
+if _agents.exists():
+    _at = _agents.read_text(encoding='utf-8')
+    _cmds = ('project_tools.py', 'check_doc_consistency.py', 'verify_all.sh',
+             'check_home_button_loop.py', 'corpus_status.py')
+    _missing = [c for c in _cmds if c not in _at]
+    chk('AGENTS.md 的入口链接都指向真实存在的脚本', not _missing, '缺：' + ', '.join(_missing))
+    chk('AGENTS.md 守住长度上限（120 行）', len(_at.splitlines()) <= 120,
+        f'{len(_at.splitlines())} 行——超了说明在往里塞细则，应挪进 reference')
+chk('状态汇报由脚本生成（corpus_status.py 存在）',
+    (ROOT / 'tools' / 'corpus_status.py').exists(), '')
+_cs_missing = [DOCS[k].name for k in ('02', 'SKILL') if 'corpus_status' not in TXT[k]]
+chk('规则层指向 corpus_status 而不是「手抄结果」', not _cs_missing,
+    ('缺：' + ', '.join(_cs_missing) + '（Agent 会继续手工抄写验证结果）') if _cs_missing
+    else '02 与 SKILL.md 都指向脚本')
 
 # ---------- 9d. 过程纪律：默认值可见 / 交接文件 / 止损线三处都有落点 ----------
 # 这三条是「脚本判不出对错、但判得出有没有写」的规则：多份文档必须同时出现，
