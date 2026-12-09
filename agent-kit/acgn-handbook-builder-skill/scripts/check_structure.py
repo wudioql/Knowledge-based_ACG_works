@@ -795,20 +795,44 @@ def collect_layout_vitals(root: Path, pages: list[str] | None = None) -> dict:
 
     必须扫**所有**页面，不能只看 index.html：
     .stat-row 是章节页的东西，index 上根本没有，只扫首页会量到空。
-    第一版就犯了这个错，结果是「量不到体征 → 跳过」，
-    事故（四个方块塌成纵向堆叠）恰好就发生在章节页上。
+    使用 file:// 打开本地手册文件并自动探测 playwright 安装位置，不依赖外部 8080 服务。
     """
     import shutil
     import subprocess
+    import tempfile
     node = shutil.which("node")
     if not node:
         return {}
     targets = pages or sorted(p.name for p in root.glob("*.html"))
-    PW = str((root.parent.parent / "node_modules" / "playwright").resolve())
+
+    pw_dir = None
+    for base in (Path(__file__).resolve().parent, root, Path.cwd()):
+        cur = base
+        for _ in range(7):
+            cand = cur / "node_modules" / "playwright"
+            if cand.is_dir():
+                pw_dir = str(cand.resolve())
+                break
+            if cur.parent == cur:
+                break
+            cur = cur.parent
+        if pw_dir:
+            break
+    if not pw_dir:
+        pw_dir = "playwright"
+
     script = r"""
-const { chromium } = require(process.argv[4]);
+const path = require('path');
+const { pathToFileURL } = require('url');
+let chromium;
+try {
+  ({ chromium } = require(process.argv[4]));
+} catch {
+  process.exit(2);
+}
 const sels = JSON.parse(process.argv[2]);
 const targets = JSON.parse(process.argv[3]);
+const rootDir = process.argv[5];
 (async () => {
   const b = await chromium.launch({
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
@@ -817,7 +841,8 @@ const targets = JSON.parse(process.argv[3]);
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   const all = {};
   for (const t of targets) {
-    await p.goto(process.argv[5] + t, { waitUntil: 'load' });
+    const fileUrl = pathToFileURL(path.join(rootDir, t)).href;
+    await p.goto(fileUrl, { waitUntil: 'load', timeout: 15000 });
     await p.waitForTimeout(120);
     const res = await p.evaluate((sels) => {
       const out = {};
@@ -836,25 +861,23 @@ const targets = JSON.parse(process.argv[3]);
   }
   console.log(JSON.stringify(all));
   await b.close();
-})();
+})().catch(() => process.exit(2));
 """
-    # 必须写成临时脚本文件再执行。`node -e` 下 process.argv 的索引与文件模式不同，
-    # 实测错位成「JSON.parse 读到了换行」——踩过一次，别改回 -e。
-    import tempfile
+    js_path = ""
     try:
         with tempfile.NamedTemporaryFile("w", suffix=".cjs", delete=False, encoding="utf-8") as fh:
             fh.write(script)
             js_path = fh.name
         out = subprocess.run(
-            [node, js_path, str(__import__("json").dumps(VITALS_SELECTORS)),
-             str(__import__("json").dumps(targets)), PW,
-             f"http://127.0.0.1:8080/doc/{root.name}/"],
+            [node, js_path, json.dumps(VITALS_SELECTORS),
+             json.dumps(targets), pw_dir, str(root)],
             capture_output=True, text=True, timeout=180)
         Path(js_path).unlink(missing_ok=True)
         if out.returncode == 0 and out.stdout.strip():
-            import json as _json
-            return _json.loads(out.stdout.strip().splitlines()[-1])
+            return json.loads(out.stdout.strip().splitlines()[-1])
     except Exception:
+        if js_path:
+            Path(js_path).unlink(missing_ok=True)
         return {}
     return {}
 
@@ -1020,7 +1043,7 @@ def main() -> int:
         import json as _json
         v = collect_layout_vitals(root)
         if not v:
-            print("[错误] 量不到布局体征：需要 node + playwright，且本地 8080 有站点服务", file=sys.stderr)
+            print("[错误] 量不到布局体征：需要 node + playwright（及可用 Chromium）", file=sys.stderr)
             return 2
         (root / ".layout-vitals.json").write_text(_json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"布局体征已写入 doc/{root.name}/.layout-vitals.json（{sum(len(x) for x in v.values())} 个选择器）")

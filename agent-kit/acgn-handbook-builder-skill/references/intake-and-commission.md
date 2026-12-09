@@ -233,17 +233,17 @@ handoff:
 为什么要卡字数：首页卡片是同排渲染的，字数差一倍时读者先看到「不齐」而不是「谁写得好」。
 这几个字段仓库都有自动兜底，留空不报错，但会掉成通用文案，与手工写过的那几条并排就露馅。
 
-可跑：`python3 acgn-handbook-builder-skill/scripts/check_handbook_entry.py doc/<folder>`（读仓库的 `_data/handbooks.json`，按上面六个区间逐字段比对；它不在七步验证里——判的是注册表文案而非手册内部；独立使用 skill 时没有注册表就记 SKIP）。
+站点仓库接入时可跑：`python3 scripts/project_tools.py validate`（按 `_data/handbooks.schema.json` 与上述六个区间逐字段比对；独立使用 skill 时直接按上表区间自测）。
 
 交付时只**输出这段 JSON 建议**，不直接修改目标仓库的 `_data/handbooks.json`。
 
 ### 视觉身份的来源存档（生成期就要写，不是事后补）
 
-委托里「风格方向」那一栏，落到代码上要多做一件事：在 `_shared/style.css` 顶部写一段 `THEME-SOURCE` 注释块，把八行视觉设定里的六位取值**连它在作品里对应的具体物**一起记下来。
+委托里「风格方向」那一栏，落到代码上要多做一件事：在 `_shared/style.css` 顶部写一段 `THEME-SOURCE` 注释块，把核心隐喻、字号反差、字面、底色明度、圆角、主色色相、动效层级七项取值**连它在作品里对应的具体物**一起记下来。
 
-理由：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」和「为了不撞而调的数」。没有这份存档，12d 的最省力解法就是「撞了就把数字改一改」——六位不再撞，页面却没有更像那部作品。
+理由：如果只比对样式数值或版面重合度，最省力的逃避方式就是「为了不撞而随手改数字」，页面并不会因此更像那部作品。`THEME-SOURCE` 强制在写 CSS 前先写清每项选择在作品世界观里的物象依据。
 
-可跑：`python3 agent-kit/tools/check_identity_source.py <handbook-dir>`（或 `doc --all`）。它判：块在不在、某位理由是否留空、理由是否只堆「现代简洁高级感」这类通用词（判据是「剥掉通用词后还剩不剩内容」）。**它抓不住「把数字改到不撞、理由原封不动」**——这一步仍要人看。它是独立入口，不在 `verify_all.sh` 的步里。
+可跑：`python3 scripts/check_identity_source.py <handbook-dir>`（或 `<doc-root> --all`）。它判：块在不在、某项理由是否留空、理由是否只堆「现代简洁高级感」这类通用词（判据是「剥掉通用词后还剩不剩内容」）。该检查已纳入 `verify_all.sh` 的静态层。
 
 ---
 

@@ -63,23 +63,23 @@ acgn-handbook-builder/
 │   ├── knowledge-models.md              决策树、八种模型详解、单元契约、可信度标签、三项对照反例、收尾自检
 │   ├── research-and-sources.md          七类清单、信源优先级、登记表、缓存、限流判定、参考页分类、事实边界
 │   ├── frontend-engineering.md          页面骨架契约、共享脚本契约、键盘可达、ARIA、脚本顺序、宽图、降级、溢出、对比度、右下角保留区
-│   ├── visual-theme-factory.md          八行视觉设定（含视觉身份六位）、隐喻库、色彩系统、各节奏默认几何、标志组件、AI 味闸门与动效表、反同质化自检（C1-C9）、CSS 契约与手感参数
+│   ├── visual-theme-factory.md          八行视觉设定（含视觉身份来源存档）、隐喻库、色彩系统、各节奏默认几何、标志组件、AI 味闸门与动效表、反同质化自检（C1-C10）、CSS 契约与手感参数
 │   ├── validation-playbook.md           三态口径、26 项检查矩阵、无浏览器处理、回归纪律、审查方法论、结果表
 │   ├── failure-modes.md                 触发→一线修复→兜底 全表 + 死代码与技术债 + 相关簇提醒
 │   └── install-and-runtime-neutrality.md 三层安装、依赖、语言策略、运行时中立扫描、无构建链原则
 ├── assets/
-│   ├── scaffold/                         起步骨架：5 页 + 共享 CSS/JS（七步验证全通过，可直接复制）
+│   ├── scaffold/                         起步骨架：5 页 + 共享 CSS/JS（验证套件全通过，可直接复制）
 │   └── workbench/                        计划清单 / 来源登记表 / 研究笔记 / 验证结果表 / progress.md（会话外记忆）/ blocked.md（有受阻项才建）
 └── scripts/
-    ├── verify_all.sh                     一键跑全部七步，汇总三态
-    ├── check_structure.py                结构 / 可访问性骨架 / 编号体系 / CSS 陷阱（含常驻顶栏有没有留偏移）/ 正文纯净
+    ├── verify_all.sh                     一键跑完整验证套件，汇总三态（零外层目录依赖，拷贝本目录即可独立运行）
+    ├── check_structure.py                结构 / 可访问性骨架 / 编号体系 / CSS 陷阱 / 缓存指纹 / 孤儿类 / 正文纯净
     ├── check_links.py                    站内链接、跨页锚点、资源路径（外链只登记不请求）
     ├── check_index_coverage.py           索引覆盖率、可见编号、「详见」承诺、术语回链
-    ├── check_float_zone.py                 右下角保留区：本站悬浮元素与站点注入按钮是否相交
-    ├── check_layout_similarity.mjs         跨本版式决策比对（12c）：渲染后比目录方位 / 显隐逻辑 / 大纲形态（需 chromium + 语料）
-    ├── browser_audit.mjs                 真实浏览器运行时审查（Tab/焦点/图表/溢出/降级/对比度/ARIA/保留区四视口/正文测度/区块节奏/顶栏遮挡）
-    └── check_handbook_entry.py           登记条目写法检查：六个描述字段的字数与句式对齐仓库已有 7 条（独立入口，不在七步里）
-    └── ../../tools/check_identity_source.py   视觉身份来源检查：THEME-SOURCE 注释块在不在、理由有没有内容（独立入口，不在七步里）
+    ├── check_float_zone.py               右下角保留区：手册悬浮元素与站点返回主页按钮是否相交
+    ├── check_identity_source.py          视觉身份来源检查：THEME-SOURCE 注释块在不在、设计依据是否落回作品世界观
+    ├── check_layout_overlap.mjs          版面重合度提示项（12d）：渲染后比对 DOM 版面轴与整体重合度（阈值 0.75，需 chromium + 语料）
+    ├── check_layout_similarity.mjs       跨本版式决策比对（12c）：渲染后比目录方位 / 显隐逻辑 / 大纲形态（需 chromium + 语料）
+    └── browser_audit.mjs                 真实浏览器运行时审查（Tab/焦点/图表/溢出/降级/对比度/ARIA/保留区四视口/正文测度/区块节奏/顶栏遮挡）
 ```
 
 ---
