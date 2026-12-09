@@ -23,11 +23,15 @@ on:
     paths:
       - 'doc/**'
       - 'agent-kit/**'
+      - 'scripts/**'
+      - '_shared/**'
       - '.github/workflows/handbook-quality.yml'
   pull_request:
     paths:
       - 'doc/**'
       - 'agent-kit/**'
+      - 'scripts/**'
+      - '_shared/**'
   workflow_dispatch:
 
 permissions:
@@ -46,6 +50,11 @@ jobs:
 
       - name: 语法检查（脚本能跑起来才算通过）
         run: python3 -m py_compile agent-kit/tools/*.py agent-kit/acgn-handbook-builder-skill/scripts/check_*.py
+
+      - name: 返回主页按钮的部署回路（真源 / 注入脚本 / 文档三处必须一致）
+        # 治的是「同一份规格抄三个地方」：真源改了、文档还在写旧区间，这类漂移
+        # 静态层其余检查全绿（它们只看手册本身，不看站点工具）。详见脚本文件头。
+        run: python3 scripts/check_home_button_loop.py .
 
       - name: 每本手册 结构 / 链接 / 保留区 必须零 FAIL
         run: |

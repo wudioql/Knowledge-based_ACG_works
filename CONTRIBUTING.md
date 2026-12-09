@@ -242,6 +242,21 @@ python scripts/project_tools.py strip-home-buttons
 ```bash
 python3 agent-kit/tools/check_doc_consistency.py
 ```
+
+同一份规格被抄成三处的另一种：**按钮的保留区尺寸**。真源仍是 `_shared/home-button.css`，
+但注入脚本与规则文件里都提到它。改真源的同时要改派生区间（如 `bottom 88–136px`），
+漏改不会报错——按钮只是压住别的东西。这条现在有闸门：
+
+```bash
+python3 scripts/check_home_button_loop.py .
+```
+
+想知道「8 本现在什么状态」，不要逐本手跑再手抄进对话（抄过就会漂）：
+
+```bash
+python3 agent-kit/tools/corpus_status.py           # 出一张表
+python3 agent-kit/tools/corpus_status.py --write   # 写进 03/04 的受管区块，CI 会核对表 = 实跑
+```
 ---
 ## 7. CDN 外部库管理
 

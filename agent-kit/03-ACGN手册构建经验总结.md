@@ -152,6 +152,30 @@ jsdom 可用于结构和部分事件测试，但不能替代浏览器。
 
 ---
 
+## 9b. 全库现状（脚本生成的受管区块）
+
+> 「8 本现在什么状态」不再由人逐本跑、手抄进对话与文档——那一步抄过就会漂。
+> 下面的表由 `python3 agent-kit/tools/corpus_status.py --write` 生成，
+> 并由 `check_doc_consistency.py` 在 CI 里核对「表 = 实跑」。**区块内不要手改。**
+
+<!-- BEGIN:corpus-status（本区块由 tools/corpus_status.py --write 生成，勿手改） -->
+| 手册 | 页面 | 静态层 FAIL | 失败项 |
+|---|---:|---:|---|
+| `cells-at-work` | 42 | 0 | — |
+| `maoyuu` | 12 | 0 | — |
+| `moyashimon` | 17 | 0 | — |
+| `nausicaa` | 23 | 0 | — |
+| `orb` | 12 | 0 | — |
+| `planet-es` | 8 | 0 | — |
+| `shinsekai-yori` | 12 | 0 | — |
+| `shokugeki-no-soma` | 11 | 0 | — |
+
+- 站点级校验：**通过**（断链 0）· 按钮部署回路 FAIL 0 · WARN 0
+- 8 本静态层合计 **FAIL 0**
+<!-- END:corpus-status -->
+
+---
+
 ## 10. 固定交付检查
 
 每次交付前至少检查（**三态口径：PASS 跑过且通过 / FAIL 跑过没通过 / SKIP 没跑过**，SKIP 绝不能写成 PASS）：

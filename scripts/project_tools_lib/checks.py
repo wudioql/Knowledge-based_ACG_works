@@ -26,6 +26,10 @@ def normalize_target(raw: str) -> str | None:
     if not value or value.startswith(IGNORE_PREFIXES):
         return None
     value = value.split("#", 1)[0].strip()
+    # 查询串只用于缓存指纹（`_shared/style.css?v=81b06143`），文件是否存在与它无关。
+    # 2026-12 的回归：给 8 本手册的样式表加 `?v=<md5>` 后本检查报出 29 条「无效本地链接」，
+    # 而 deploy 流水线正依赖它——加指纹本身是对的（治浏览器缓存旧 CSS），漏的是这里没剥 `?`。
+    value = value.split("?", 1)[0].strip()
     if not value or value.startswith(IGNORE_PREFIXES):
         return None
     return value

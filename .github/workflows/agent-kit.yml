@@ -7,9 +7,11 @@ on:
   push:
     paths:
       - 'agent-kit/**'
+      - 'AGENTS.md'          # 交接入口也是「会漂的共享事实」，改了要连带跑一致性自检
   pull_request:
     paths:
       - 'agent-kit/**'
+      - 'AGENTS.md'
   workflow_dispatch:
 
 permissions:

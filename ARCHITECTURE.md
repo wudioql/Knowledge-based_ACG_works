@@ -34,9 +34,10 @@
 ├── agent-kit/                      # Agent 侧手册构建工具链（不参与部署，项目工具不改写它）
 │   ├── 01 / 02 / 03 / 04 四份根文档  # 委托模板、规则、经验清单、取舍与验证记录
 │   ├── acgn-handbook-builder-skill/  # 可独立安装的 skill：脚本 + 起步骨架 + 工作台模板
-│   └── tools/check_doc_consistency.py  # kit 文档与脚本常量的漂移自检
+│   └── tools/                      # 跨本入口：check_doc_consistency（文档漂移）/ corpus_status（全库状态）
 ├── scripts/
 │   ├── project_tools.py            # 项目级统一工具入口
+│   ├── check_home_button_loop.py   # 按钮规格三处一致性（真源 CSS / 注入脚本 / 文档）
 │   └── project_tools_lib/          # 内部按职责拆分的实现模块
 └── .github/workflows/
     └── deploy.yml                  # 校验、生成、注入、部署

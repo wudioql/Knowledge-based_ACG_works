@@ -13,6 +13,7 @@
          或同时写了两份顶栏高度导致双重叠加偏下（第 14 项的静态那一半；遮挡与过偏像素仍要运行时量）
   6. 单元编号在正文/索引里可见出现（不只有锚点）
   7. 横向滚动容器可聚焦、图表有文字降级、折叠控件契约
+  7b. 缓存指纹：`?v=<md5>` 与文件内容一致，且全本各页用同一个
  12. CDN 版本锁定到小版本、单源白名单与单点按需加载、正文无施工 / TODO / 调试内容
 
 用法：
@@ -24,6 +25,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -882,6 +884,42 @@ def check_layout_vitals(root: Path, vitals_file: Path) -> list[dict]:
     return findings
 
 
+def check_cache_fingerprint(root: Path, pages: list[Path], raws: dict) -> list[dict]:
+    """`?v=<md5 前 8 位>` 缓存指纹：页面上写的一定要等于样式表现在的内容。
+
+    为什么要有这一条：改 CSS 而页面还引用旧指纹时，维护者看到的是新页面，
+    用户看到的是旧样式——2026-12 因此被用户报过两次「样式丢了」，而所有静态检查全绿
+    （它们只看页面结构，不看「页面引用的版本号对不对」）。
+
+    纯标准库可判：读文件算 md5，比字符串。同样的指纹必须用在全本所有页面上——
+    一页 81b06143、另一页 ce33fd25 意味着有人只改了一半。
+    """
+    findings: list[dict] = []
+    pat = re.compile(r'(?:href|src)="([^"?]+)\?v=([0-9a-fA-F]{6,32})"')
+    seen: dict[str, dict[str, str]] = {}
+    for page in pages:
+        rel = str(page.relative_to(root))
+        for m in pat.finditer(raws.get(rel, "")):
+            target, ver = m.group(1), m.group(2).lower()
+            seen.setdefault(target, {})[rel] = ver
+            asset = (page.parent / target).resolve()
+            if not asset.is_file():
+                findings.append({"level": "FAIL", "page": rel, "check": "cache-fingerprint",
+                                 "msg": f"指纹指向的资源不存在：{target}?v={ver}"})
+                continue
+            real = hashlib.md5(asset.read_bytes()).hexdigest()[:len(ver)]
+            if real != ver:
+                findings.append({"level": "FAIL", "page": rel, "check": "cache-fingerprint",
+                                 "msg": f"{target} 的指纹是 {ver}，文件实际是 {real}"
+                                        f"（改了 CSS 没换指纹 = 用户会拿到旧样式）"})
+    for target, by_page in seen.items():
+        if len(set(by_page.values())) > 1:
+            detail = "、".join(f"{p}={v}" for p, v in sorted(by_page.items())[:4])
+            findings.append({"level": "FAIL", "page": str(root.name), "check": "cache-fingerprint",
+                             "msg": f"{target} 在页面间的指纹不一致（{detail}）：只改了一半"})
+    return findings
+
+
 def check_orphan_classes(root: Path, css_files: list[Path]) -> list[dict]:
     """HTML 里用到的 class，在样式表里找不到任何规则。
 
@@ -1075,6 +1113,7 @@ def main() -> int:
         js_text += "\n" + "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", "\n".join(raws.values()), re.S | re.I))
         all_findings.extend(check_scroll_offset(strip_comments(sheet) + "\n" + strip_comments(inline), js_text))
 
+    all_findings.extend(check_cache_fingerprint(root, pages, raws))
     all_findings.extend(check_cdn_in_shared(css_files, js_files, root))
 
     if not (root / "_shared" / "script.js").exists():

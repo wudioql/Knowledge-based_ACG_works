@@ -71,8 +71,18 @@ acgn-handbook-builder-skill/
 ├── references/               8 份按需读取的详细规则（每份开头标「何时读」+ 目录）
 ├── assets/scaffold/          起步骨架：5 页 + 共享 CSS/JS（含保留区变量与回顶按钮），七步验证全通过（带语料时）
 ├── assets/workbench/         计划清单 / 来源登记表 / 研究笔记 / 验证结果表 / 进度（progress.md）/ 受阻（blocked.md）模板
-└── scripts/                  verify_all.sh + 5 个 Python 静态检查 + 2 个真实浏览器脚本（审查 / 跨本版式比对）+ 1 个登记条目检查（独立入口，不在七步里）
+└── scripts/                  verify_all.sh + 4 个计分 Python 静态检查 + 1 个提示项（12d）+ 2 个真实浏览器脚本（审查 / 跨本版式比对）+ 1 个登记条目检查（独立入口，不在七步里）
 ```
+
+`tools/` 里有三个跨本入口，**都不在 verify_all 的步里**：
+
+| 脚本 | 什么时候跑 | 判什么 |
+|---|---|---|
+| `tools/corpus_status.py` | 想知道「全库现在什么状态」时 | 一次跑完 8 本静态层 + 站点级校验，出一张表；`--write` 写进 `03`/`04` 的受管区块，再由 `check_doc_consistency.py` 核对「表 = 实跑」 |
+| `tools/check_doc_consistency.py` | 改了任何文档或脚本常量之后 | 文档 ↔ skill ↔ 脚本的共享事实是否一致（71 项） |
+| `check_layout_overlap.mjs`（`tools/`） | 要判「两本并排像不像」时 | 12 条版面轴的整体重合度，`--ledger` 打印被否掉的方案台账 |
+
+站点侧另有一个：`scripts/check_home_button_loop.py`（见 `AGENTS.md` §2）。
 
 ---
 
@@ -157,7 +167,7 @@ baseline 门禁负向测试（删掉 orb 的 skip-link + nav 标签）→ check-
 skip-link 键盘实测（Tab 第一站）                 → 第一站即 .skip-link，聚焦后从 left:-9999px 移到 left:0 可见
 右下角保留区负向测试（把回顶按钮塞进注入按钮的矩形）→ check_float_zone FAIL 1 + 浏览器审查 4 视口 FAIL，改回后双 0
 注入缺陷负向测试                                → html-lang / disclosure-contract / unit-number-visible 三项检查全部命中
-文档一致性自检 python3 tools/check_doc_consistency.py → 66 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
+文档一致性自检 python3 tools/check_doc_consistency.py → 76 项通过 · 0 项不一致；临时注入 8 处漂移（矩阵项数 / 静态脚本数 / 保留区尺寸 / 12c 档位 / 顶栏修法措辞 / 编造的检查 id / 骨架变量断链 / 第 14 项旧措辞）全部被抓，回滚后归零
 运行时中立扫描 + 软化措辞扫描                   → 双绿灯，零命中（含 2026-09-02 优化后复跑）
 折叠控件真实交互（playwright 点按）             → 收起时 hidden+inert，展开后 aria-expanded=true，收起后焦点留在按钮
 对已交付的 7 本手册实跑保留区检查               → FAIL 2（重叠）· WARN 2（无法静态判定）
