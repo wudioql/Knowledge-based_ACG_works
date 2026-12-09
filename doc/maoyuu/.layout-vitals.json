@@ -1,0 +1,98 @@
+{
+ "characters.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 286
+  }
+ },
+ "ep-01-magician-of-the-elm.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "ep-02-archer-of-the-desert.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "ep-03-knight-of-the-flowers.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "glossary.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 286
+  }
+ },
+ "index.html": {
+  ".stat-row": {
+   "display": "flex",
+   "cols": 1,
+   "w": 937,
+   "h": 62
+  }
+ },
+ "references.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 286
+  }
+ },
+ "vol-01-pact-and-perpetual-war.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "vol-02-kurultai-and-coin.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "vol-03-holy-key-and-firearms.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "vol-04-hands-and-famine.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ },
+ "vol-05-beyond-the-hill.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 736,
+   "h": 276
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "characters.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "domain-art-costume.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-biotech-ethics.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-ecology.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-engineering.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-environment.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-linguistics.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-politics.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-production-history.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-religion-myth.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "domain-warfare.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 245
+  }
+ },
+ "film-vs-manga.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "glossary.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "index.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 2,
+   "w": 339,
+   "h": 313
+  }
+ },
+ "references.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "timeline.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-01-valley-of-wind.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-02-lake-of-acid.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-03-dorok-war-dead.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-04-toward-catastrophe.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-05-great-insect-tide.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-06-blue-land.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ },
+ "vol-07-the-crypt.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 947,
+   "h": 281
+  }
+ }
+}

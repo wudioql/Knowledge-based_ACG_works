@@ -1,0 +1,12 @@
+# 孤儿类基线：这些 class 在 HTML 里被使用，但样式表（含内联 <style>）里没有规则。
+# 存档意味着「已确认它们无样式也不影响布局」（多是裸 div，浏览器默认值够用）。
+# 本文件由 check_structure.py --write-orphan-baseline 生成，新增孤儿会 FAIL。
+chapter-search
+curriculum-map
+guide-badge
+guide-card-top
+guide-meta
+search-section
+specimen-body
+spin-matrix-section
+transfer-badge

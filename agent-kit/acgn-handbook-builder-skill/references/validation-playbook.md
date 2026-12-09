@@ -397,6 +397,44 @@ node agent-kit/tools/check_layout_overlap.mjs doc --json /tmp/overlap.json
 
 阈值 0.75（可判轴里重合 ≥6 条）。来源：语料里最像的一对（moyashimon ↔ shokugeki）肉眼核对确实同构同脸，5/8 那几对都能一眼分开，阈值落在两者之间才有区分意义。
 
+#### 删样式会静默弄坏别的页面（2026-12 事故）
+
+改 shinsekai-yori 首页首屏时，把 `.stat-row` / `.stat-card` 整段 CSS 换成了新的
+`.kekkai-rings`。但 `.stat-row` 不是首页专用——**7 个章节页都在用**。删掉之后它们
+失去 `display: grid`，四个数字块塌成一行一个的纵向堆叠，屏幕上是「正文上方的数字
+变成竖排、右侧一大片空白」。当时**所有静态检查全绿**，因为那些检查只看 HTML、
+不看「删掉一条 CSS 规则会不会影响别的页面」。
+
+现在补了两道检查，都在 `check_structure.py` 里：
+
+**① 孤儿类检查（`orphan-class`）**
+HTML 里用到的 class，在样式表（**含页面内联 `<style>`**）里找不到任何规则。
+第一版漏了内联 `<style>`，一次性报出 23 个假阳性——`quicklink-grid`、`method-wrap`
+这些都写在 `index.html` 的内联样式里，实测 `display` 分别是 `grid` / `grid`。
+改用基线区分：`.orphan-baseline` 里存的算历史遗留（多是不需要样式的裸 div，
+如 `.specimen-body` 从来就没写过规则），**基线外新增的才 FAIL**。
+
+**② 布局体征快照（`layout-vitals`）**
+上面那条救不了「规则被删」：`.stat-row` 早就在基线里（它之前有规则，不是孤儿），
+规则删了基线当然查不到。所以换个方向——不看有没有规则，看**元素算出来的样子**。
+把关键容器的 `display` / 网格列数 / 宽度存进 `.layout-vitals.json`，之后任何改动
+让它们变样就 FAIL。这条能直接抓住本次事故：
+
+```
+.stat-row  布局变了：display grid→block，宽度 720→1132px
+.stat-card 布局变了：宽度 171→1132px
+```
+
+`171px → 1132px` 正是「每块占满整行、塌成纵向堆叠」。
+
+两个坑记在这里：
+- **必须扫所有页面，不能只看 `index.html`**。`.stat-row` 是章节页的东西，只扫首页
+  量到空，于是「跳过」——事故恰好就发生在章节页上。
+- **`node -e` 的 `process.argv` 与脚本文件模式索引不同**，实测错位导致
+  `JSON.parse` 读到换行。一律写成临时 `.cjs` 文件再执行。
+
+有意的改动重跑 `--write-layout-vitals` 更新基线；`--write-orphan-baseline` 同理。
+
 #### 废弃台账：别再重试这些
 
 有一条规矩：**试过并确认不可用的判据，要记在代码里而不是只记在文档里**——文档会被跳过，

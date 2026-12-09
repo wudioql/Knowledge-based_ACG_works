@@ -1,0 +1,72 @@
+{
+ "characters.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "glossary.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "index.html": {
+  ".pl-panel": {
+   "display": "block",
+   "cols": 1,
+   "w": 906,
+   "h": 326
+  },
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "references.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "vol-01-debris-section.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "vol-02-orbital-lives.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "vol-03-deep-space-ambition.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ },
+ "vol-04-the-wanderers.html": {
+  ".pl-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 248,
+   "h": 900
+  }
+ }
+}
