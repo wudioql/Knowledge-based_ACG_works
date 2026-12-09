@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -47,11 +48,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>Le Dessert 番外篇</h2>
+      <h1>Le Dessert 番外篇</h1>
       <p>Jump GIGA连载的3话番外，包含BLUE后日谈、角色过去篇和创真与伙伴们的未来篇。这是正篇的温馨收尾，展现了各角色在故事结束后的生活。BLUE大赛的硝烟散去，远月学园迎来了新的时代。番外篇以三话的篇幅，从不同角度为读者呈现了角色们各自的道路——有人肩负重任，有人继续修行，有人追逐梦想。这些短篇虽然篇幅不长，却充满了对正篇的温情回顾与对未来的美好展望。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>Le Dessert Extra Chapters</span>
@@ -190,7 +191,7 @@
         <div class="recipe-ingredients">
           <h4>主要食材</h4>
           <ul>
-            <li><label class="ingredient-item"><input type="checkbox"><span>�的�的鲷鱼刺身 100g</span></label></li>
+            <li><label class="ingredient-item"><input type="checkbox"><span>鲷鱼刺身 100g</span></label></li>
             <li><label class="ingredient-item"><input type="checkbox"><span>牛油果 1个</span></label></li>
             <li><label class="ingredient-item"><input type="checkbox"><span>柚子 1个</span></label></li>
             <li><label class="ingredient-item"><input type="checkbox"><span>味噌（白味噌） 2大匙</span></label></li>
@@ -367,7 +368,7 @@
           <h4>聚餐料理一览</h4>
           <ul>
             <li><label class="ingredient-item"><input type="checkbox"><span>田所惠：北海道海鲜丼（海鲜盖饭）</span></label></li>
-            <li><label class="ingredient-item"><input type="checkbox"><span>一色慧：一色家秘传�的�的�的精进料理（素斋）</span></label></li>
+            <li><label class="ingredient-item"><input type="checkbox"><span>一色慧：一色家秘传精进料理（素斋）</span></label></li>
             <li><label class="ingredient-item"><input type="checkbox"><span>斋藤综明：江户前手握寿司拼盘</span></label></li>
             <li><label class="ingredient-item"><input type="checkbox"><span>丸井善二：法式千层酥与马卡龙</span></label></li>
             <li><label class="ingredient-item"><input type="checkbox"><span>塔克米·阿尔迪尼：意式手工面配肉酱</span></label></li>
@@ -402,7 +403,7 @@
     </article>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <a href="arc-09-blue.html" class="nav-prev">上一篇：THE BLUE篇</a>
       <a href="index.html" class="nav-next">返回首页</a>
     </nav>

@@ -374,12 +374,20 @@ CSS Grid 的 `fr` 单位规范上带 `min-width: auto`（轨道最小宽度 = �
 
 站点部署时 CI 会向手册的每个页面（**除手册自己的 `index.html`**）注入一个「返回项目主页」的悬浮按钮，样式与脚本来自站点仓库的 `_shared/home-button.{css,js}`：
 
+数值**不在本文抄写**，唯一真源是站点仓库 `_shared/home-button.css` 顶部的 `:root { --reserved-* }`，
+`check_float_zone.py` 直接解析那份 CSS（解析不到就记 SKIP，绝不回退到内置数字）。
+为什么连「48×48」这行也不留：抄一份就等于多一处会过期的常量——曾经 9 个文件各有一份，
+改一处漏八处，而自检只核对文档之间是否一致，核对不到「文档 vs CSS」。
+
 | 视口 | 选择器 | 定位 | 距底 | 距右 | 尺寸 | z-index | `:hover` |
 |---|---|---|---|---|---|---|---|
-| 桌面（默认） | `#home-button` | `position:fixed` | `5.5rem` = 88px | `1.5rem` = 24px | 48×48 | 90 | `scale(1.1)` |
-| 窄屏 `max-width:768px` | `#home-button` | 同上 | `4.5rem` = 72px | `1rem` = 16px | 42×42 | 90 | 同上 |
+| 桌面（默认） | `#home-button` | `position:fixed` | `--reserved-bottom` | `--reserved-right` | `--reserved-size` | 90 | `scale(--reserved-hover-scale)` |
+| 窄屏 `max-width:768px` | `#home-button` | 同上 | `--reserved-bottom-mobile` | `--reserved-right-mobile` | `--reserved-size-mobile` | 90 | 同上 |
 
-于是**保留区**是：桌面 `bottom 88–136px × right 24–72px`，窄屏 `72–114px × 16–58px`。它由站点仓库写死，**手册作者没写它、本地打开也看不到它**，线上却一定在——这类冲突属于「本地不可见」，只能靠约定加静态检查提前抓。
+**保留区** = 按钮本体矩形（`距底 … 距底+尺寸` × `距右 … 距右+尺寸`），另加
+`--reserved-gap-above` / `--reserved-gap-below` 两个最小间隙。
+它由站点仓库写死，**手册作者没写它、本地打开也看不到它**，线上却一定在——
+这类冲突属于「本地不可见」，只能靠约定加静态检查提前抓。
 
 三条合法摆法：
 

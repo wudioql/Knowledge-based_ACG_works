@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
 <header class="brand">
   <div class="brand__inner">
@@ -31,7 +32,7 @@
     <div class="rail__nav" data-nav-mount data-active="ep-02"></div>
   </aside>
 
-  <main class="folio">
+  <main id="main" tabindex="-1" class="folio">
     <section class="spread" id="overview">
       <div class="spread__eyebrow">外传 · Episode 0 · 2012.06.30 刊</div>
       <div class="spread__vol">外传 第2卷（原作 Episode 0）</div>
@@ -81,18 +82,18 @@ graph LR
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>沙丘之国的商队</h4>
+          <p class="as-h4">沙丘之国的商队</p>
           <p>弓使所在的沙漠世界以驼队商路连接绿洲与远方市场；贸易的兴衰决定城邦的命运，呼应主线“通商替代战争”的主题。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>长途贸易与市场广度</h4>
+          <p class="as-h4">长途贸易与市场广度</p>
           <p>希克斯《经济史理论》论<strong>习俗→命令→市场</strong>的演化；斯密“分工受市场广度限制”；阿布-卢格霍德《欧洲霸权之前》论<strong>13世纪世界体系</strong>。</p>
           <a class="ref" href="references.html#silkroad">→ 参考：丝绸之路</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>丝绸之路与撒哈拉黄金盐贸易</h4>
+          <p class="as-h4">丝绸之路与撒哈拉黄金盐贸易</p>
           <p><strong>丝绸之路</strong>以驼队串连东亚—中亚—地中海；<strong>跨撒哈拉的“黄金换盐”贸易</strong>催生加纳、马里、桑海等西非富国（曼萨·穆萨闻名欧洲）；骆驼驯化是这一切的前提。</p>
         </div>
       </div>
@@ -129,18 +130,18 @@ graph LR
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>沙漠的兴衰逻辑</h4>
+          <p class="as-h4">沙漠的兴衰逻辑</p>
           <p>弓使目睹沙丘之国的城邦在贸易与武力间起伏；游牧部族的团结与定居者的腐化，构成这片土地反复上演的兴衰剧本。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>《历史导论》</h4>
+          <p class="as-h4">《历史导论》</p>
           <p>伊本·赫勒敦《历史导论》(Muqaddimah, 1377)：<strong>“集团团结（asabiyyah）”</strong>是王朝兴起的动力，定居的奢侈导致衰落；被视为<strong>历史社会学</strong>的奠基。</p>
           <a class="ref" href="references.html#khaldun">→ 参考：伊本·赫勒敦</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>游牧帝国的兴衰</h4>
+          <p class="as-h4">游牧帝国的兴衰</p>
           <p><strong>阿拉伯扩张、塞尔柱、蒙古</strong>等游牧/草原力量凭团结崛起、征服定居文明，继而自身被同化与腐化——赫勒敦所论的循环在欧亚史上反复上演。</p>
         </div>
       </div>
@@ -154,7 +155,7 @@ graph LR
       也为“武力随技术流转”的主题（主线第3卷的火器）提供了前奏。
     </p>
     <div class="kp">
-      <div class="kp__head"><span class="tag t-tech">科技</span><span class="tag t-hist">历史</span><h3 class="kp__name" style="margin:0">复合弓与骑射</h3></div>
+      <div class="kp__head"><span class="tag t-tech">科技</span><span class="tag t-hist">历史</span><p class="as-h3" class="kp__name" style="margin:0">复合弓与骑射</p></div>
       <p class="kp__body">
         <strong>复合弓</strong>以角、木、筋层压，短小而强劲，适合马上张弛；配以游牧民自幼的骑射训练，
         形成<strong>“机动＋远程”</strong>的战术优势。<strong>匈人、蒙古</strong>的骑射手曾令欧亚定居军队胆寒。

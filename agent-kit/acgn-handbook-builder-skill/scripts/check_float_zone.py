@@ -29,10 +29,69 @@ import re
 import sys
 from pathlib import Path
 
-ZONE = {
-    'desktop': dict(bottom=88.0, right=24.0, size=48.0, gap_above=10.0, gap_below=8.0),
-    'mobile': dict(bottom=72.0, right=16.0, size=42.0, gap_above=10.0, gap_below=8.0),
-}
+# ── 保留区数值的唯一真源：站点仓库的 _shared/home-button.css 里的 --reserved-* ──
+# 历史教训：这里原来另写一份常量表（bottom=88 / right=24 / size=48 …），
+# 于是同一组数字在 9 个文件里各有一份，改一处漏七处。现在只从这里解析；
+# 解析不到就**记 SKIP 并说清原因**，绝不回退到内置数字——
+# 内置数字会让「CSS 改成 3.2rem」这种漂移静默通过。
+RESERVED_VARS = (
+    '--reserved-bottom', '--reserved-right', '--reserved-size',
+    '--reserved-gap-above', '--reserved-gap-below',
+    '--reserved-bottom-mobile', '--reserved-right-mobile', '--reserved-size-mobile',
+)
+SITE_CSS_REL = Path('_shared') / 'home-button.css'
+
+
+def find_site_css(start: Path) -> Path | None:
+    """向上找到站点仓库的 _shared/home-button.css（独立安装 skill 时没有，属正常）。"""
+    d = start.resolve()
+    for _ in range(9):
+        cand = d / SITE_CSS_REL
+        if cand.exists():
+            return cand
+        if (d / '_data' / 'handbooks.json').exists() and cand.exists():
+            return cand
+        up = d.parent
+        if up == d:
+            break
+        d = up
+    return None
+
+
+def load_zone(site_css: Path | None) -> tuple[dict, str]:
+    """从 home-button.css 读出保留区。返回 (zone, 说明或空串)。"""
+    if site_css is None:
+        return {}, f'未找到 {SITE_CSS_REL}（独立安装 skill 时属正常）→ 保留区数值不可知'
+    text = re.sub(r'/\*.*?\*/', ' ', site_css.read_text(encoding='utf-8'), flags=re.S)
+    raw = {m.group(1): m.group(2).strip()
+           for m in re.finditer(r'(--reserved-[\w-]+)\s*:\s*([^;}]+)', text)}
+    missing = [k for k in RESERVED_VARS if k not in raw]
+    if missing:
+        return {}, f'{site_css} 缺 {missing} → 保留区数值不完整，不猜'
+
+    def px(name):
+        val = raw[name]
+        m = re.fullmatch(r'([0-9.]+)(px|rem|em)', val)
+        if not m:
+            return None
+        return float(m.group(1)) * (16.0 if m.group(2) in ('rem', 'em') else 1.0)
+
+    zone = {
+        'desktop': dict(bottom=px('--reserved-bottom'), right=px('--reserved-right'),
+                        size=px('--reserved-size'),
+                        gap_above=px('--reserved-gap-above'), gap_below=px('--reserved-gap-below')),
+        'mobile': dict(bottom=px('--reserved-bottom-mobile'), right=px('--reserved-right-mobile'),
+                       size=px('--reserved-size-mobile'),
+                       gap_above=px('--reserved-gap-above'), gap_below=px('--reserved-gap-below')),
+    }
+    bad = [k for band in zone.values() for k, v in band.items() if v is None]
+    if bad:
+        return {}, f'{site_css} 的 --reserved-* 有不可折算的值（{sorted(set(bad))}）'
+    zone['_source'] = str(site_css)
+    return zone, ''
+
+
+ZONE: dict = {}          # 由 main() 用 load_zone() 填；空 = 未加载（SKIP，不判 PASS）
 LABEL = {'desktop': '桌面', 'mobile': '窄屏'}
 BAND_RANGE = {'mobile': (0.0, 768.0), 'desktop': (768.0, float('inf'))}
 DEFAULT_SIZE = 40.0
@@ -371,12 +430,31 @@ def main(argv=None):
         print(f'[错误] 目录不存在：{root}')
         return 2
 
+    zone, zone_note = load_zone(find_site_css(root))
+    if zone:
+        ZONE.update(zone)
+    else:
+        print('=' * 68)
+        print(f'右下角保留区检查  {root}')
+        print(f'  结果：SKIP —— {zone_note}')
+        print('  （保留区数值不内置：内置一份就等于又抄了一份，漂移会静默通过）')
+        if a.json_out:
+            Path(a.json_out).write_text(json.dumps(
+                {'zone': None, 'status': 'SKIP', 'reason': zone_note,
+                 'expected': list(RESERVED_VARS)}, ensure_ascii=False, indent=2), encoding='utf-8')
+        return 2
+
     fails, warns, notes, info = check_dir(root)
     info['clear'] = len(notes)
     print('=' * 68)
     print(f'右下角保留区检查  {root}')
+    dz, mz = ZONE['desktop'], ZONE['mobile']
     print(f'  页面 {info["html_files"]} · 样式表 {info["css_files"]} · '
-          f'保留区 桌面 bottom 88–136px（锚右 24–72px）/ 窄屏 72–114px（锚右 16–58px）')
+          f'保留区（读自 {ZONE["_source"]}）')
+    print(f'    桌面 bottom {dz["bottom"]:.0f}–{dz["bottom"] + dz["size"]:.0f}px'
+          f'（锚右 {dz["right"]:.0f}–{dz["right"] + dz["size"]:.0f}px）'
+          f' / 窄屏 {mz["bottom"]:.0f}–{mz["bottom"] + mz["size"]:.0f}px'
+          f'（锚右 {mz["right"]:.0f}–{mz["right"] + mz["size"]:.0f}px）')
     print('=' * 68)
     if not info['css_files']:
         print('  ⚠ [float-zone] 目录内没有 .css 文件，本检查无事可做（不代表通过）')

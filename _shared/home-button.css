@@ -1,10 +1,37 @@
-/** ACG Knowledge Handbook — Home Button Styles */
+/** ACG Knowledge Handbook — Home Button Styles
+ *
+ * ─────────────────────────────────────────────────────────────────────────
+ *  右下角保留区参数：全仓库唯一真源就在这里（下面 :root 的 --reserved-*）。
+ *
+ *  检查脚本不要各自再抄一份数值：
+ *    - agent-kit/.../scripts/check_float_zone.py 解析本文件的 --reserved-*
+ *    - 文档只写「见 _shared/home-button.css 的 --reserved-*」，不再抄十进制
+ *  改动这里之后跑：python3 agent-kit/tools/check_doc_consistency.py
+ *  （它带反向断言：本文件数值一变，它的期望值必须跟着变，否则报红）
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+:root {
+  /* 桌面：按钮本体 */
+  --reserved-bottom: 5.5rem;
+  --reserved-right: 1.5rem;
+  --reserved-size: 48px;
+  /* 与手册自建悬浮元素之间的最小间隙（同列堆叠时用上面那个，堆在下方时用下面那个） */
+  --reserved-gap-above: 10px;
+  --reserved-gap-below: 8px;
+  /* :hover 放大倍数——决定「间隙在悬停时会不会被吃掉」 */
+  --reserved-hover-scale: 1.1;
+  /* 窄屏（max-width:768px）档 */
+  --reserved-bottom-mobile: 4.5rem;
+  --reserved-right-mobile: 1rem;
+  --reserved-size-mobile: 42px;
+}
+
 #home-button {
   position: fixed;
-  bottom: 5.5rem;
-  right: 1.5rem;
-  width: 48px;
-  height: 48px;
+  bottom: var(--reserved-bottom);
+  right: var(--reserved-right);
+  width: var(--reserved-size);
+  height: var(--reserved-size);
   border-radius: 50%;
   background: #1A1A2E;
   color: #fff;
@@ -20,9 +47,10 @@
   text-decoration: none;
 }
 #home-button:hover {
-  transform: scale(1.1);
+  transform: scale(var(--reserved-hover-scale));
   background: #8B0000;
 }
+
 #home-button .home-label {
   position: absolute;
   right: calc(100% + 8px);
@@ -41,5 +69,10 @@
 #home-button:hover .home-label { opacity: 1; }
 
 @media (max-width: 768px) {
-  #home-button { bottom: 4.5rem; right: 1rem; width: 42px; height: 42px; }
+  #home-button {
+    bottom: var(--reserved-bottom-mobile);
+    right: var(--reserved-right-mobile);
+    width: var(--reserved-size-mobile);
+    height: var(--reserved-size-mobile);
+  }
 }

@@ -92,8 +92,26 @@ def load_json(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def save_json(path: Path, payload: object) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def write_if_changed(path: Path, text: str, *, encoding: str = "utf-8") -> bool:
+    """内容没变就不写盘，返回「是否真的写了」。
+
+    为什么必须这样：`inject-home-buttons` 每次都会走一遍全部 137 页，
+    即便内容逐字节相同也会 `write_text`。结果是内容幂等、mtime 全变——
+    git 看起来永远是脏的、编辑器与同步工具被无谓触发，更要紧的是
+    **「文件有没有被改动」这个信号被用坏了**：它本来可以直接回答
+    「这一轮到底做了什么」，现在回答不了。重复运行必须做到零写入。
+    """
+    try:
+        if path.exists() and path.read_text(encoding=encoding) == text:
+            return False
+    except (OSError, UnicodeDecodeError):
+        pass
+    path.write_text(text, encoding=encoding)
+    return True
+
+
+def save_json(path: Path, payload: object) -> bool:
+    return write_if_changed(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
 
 def unique(items: list[str]) -> list[str]:

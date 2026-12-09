@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 <div class="pl-shell">
   <div class="pl-nav-scrim"></div>
   <aside class="pl-rail">
@@ -33,7 +34,7 @@
 <li><a href="references.html"><span class="pl-nav-code">¶</span><span>参考文献</span></a></li>
     </ul>
   </aside>
-  <main class="pl-main">
+  <main id="main" tabindex="-1" class="pl-main">
     <div class="pl-topbar">
       <a class="pl-brand" href="index.html">
         <span class="pl-brand-greek">ΠΛΑＮＨΤΕΣ</span><span class="pl-brand-cn">星空清理者</span>
@@ -59,9 +60,9 @@
         <p>《星空清理者》（プラネテス ΠΛＡＮＨΤΕΣ，希腊语意为「流浪者」）是幸村诚 1999–2004 年连载的硬科幻漫画，2003 年由 Sunrise 改编为 26 话动画，<strong>取材协力 JAXA</strong>，以考究著称：真空中没有声音、变轨需要真实推力、辐射与减压病如实呈现。</p>
         <p style="color:var(--pl-muted)">动画对原作进行了<span class="pl-kw">大幅改编</span>——把主角从星野八郎太改为原作第 2 卷登场的<span class="pl-kw">田名部爱</span>，并新增大量配角与政治线。本手册<strong>以动画为准</strong>，逐话建立三方对照：</p>
         <div class="pl-cols" style="margin-top:1rem">
-          <div class="pl-col pl-col--anime"><h4>动画版 · Anime</h4><p>以动画 26 话剧情与设定为主轴，呈现改编后的叙事。</p></div>
-          <div class="pl-col pl-col--manga"><h4>原作漫画 · Manga</h4><p>对照原作内容，标注动画的关键改编与差异。</p></div>
-          <div class="pl-col pl-col--sci"><h4>航天科学 · Science</h4><p>挖掘每话背后的真实轨道力学、航天工程与生理学。</p></div>
+          <div class="pl-col pl-col--anime"><p class="as-h4">动画版 · Anime</p><p>以动画 26 话剧情与设定为主轴，呈现改编后的叙事。</p></div>
+          <div class="pl-col pl-col--manga"><p class="as-h4">原作漫画 · Manga</p><p>对照原作内容，标注动画的关键改编与差异。</p></div>
+          <div class="pl-col pl-col--sci"><p class="as-h4">航天科学 · Science</p><p>挖掘每话背后的真实轨道力学、航天工程与生理学。</p></div>
         </div>
       </div>
 
@@ -71,28 +72,28 @@
         <a class="pl-vol-card" href="vol-01-debris-section.html">
           <span class="pl-vol-code">01</span>
           <span class="pl-vol-range">Phase 1–7</span>
-          <h3>残骸课入门</h3>
+          <p class="as-h3">残骸课入门</p>
           <p>田名部爱入职、EVA 训练、太空垃圾回收的日常，以及第一次踏上月球。从轨道力学的 ABC 到月球生理学。</p>
         </a>
 
         <a class="pl-vol-card" href="vol-02-orbital-lives.html">
           <span class="pl-vol-code">02</span>
           <span class="pl-vol-range">Phase 8–14</span>
-          <h3>轨道众生</h3>
+          <p class="as-h3">轨道众生</p>
           <p>雷达隐形垃圾、非法倾倒、尤里的罗盘、第三世界的太空梦，直到 Fee 单骑撞向凯斯勒导弹。政治与工程交织的七话。</p>
         </a>
 
         <a class="pl-vol-card" href="vol-03-deep-space-ambition.html">
           <span class="pl-vol-code">03</span>
           <span class="pl-vol-range">Phase 15–21</span>
-          <h3>深空野望</h3>
+          <p class="as-h3">深空野望</p>
           <p>太阳耀斑、核聚变引擎、串联磁镜、宇航员选拔。八郎太被「冯·布劳恩」号点燃，故事从轨道近地走向深空。</p>
         </a>
 
         <a class="pl-vol-card" href="vol-04-the-wanderers.html">
           <span class="pl-vol-code">04</span>
           <span class="pl-vol-range">Phase 22–26</span>
-          <h3>流浪的人</h3>
+          <p class="as-h3">流浪的人</p>
           <p>宇宙防卫战线的恐怖主义、冯·布劳恩号劫持、月面十小时的缺氧徒步。在最硬核的科幻外壳里，落点是最柔软的「爱」。</p>
         </a>
       </div>
@@ -118,9 +119,9 @@ flowchart LR
 
       <h2 class="pl-section-title" data-id="REF-LIB"><span class="pl-tag-code">REF</span>资料入口</h2>
       <div class="pl-aux-grid">
-        <a class="pl-aux-card" href="characters.html"><div class="pl-aux-ico">★</div><h4>人物档案</h4><p>动画 vs 漫画的角色定位与改编</p></a>
-        <a class="pl-aux-card" href="glossary.html"><div class="pl-aux-ico">§</div><h4>术语表</h4><p>凯斯勒综合征、Δv、串联磁镜……</p></a>
-        <a class="pl-aux-card" href="references.html"><div class="pl-aux-ico">¶</div><h4>参考文献</h4><p>原作、动画与航天科学出处</p></a>
+        <a class="pl-aux-card" href="characters.html"><div class="pl-aux-ico">★</div><p class="as-h4">人物档案</p><p>动画 vs 漫画的角色定位与改编</p></a>
+        <a class="pl-aux-card" href="glossary.html"><div class="pl-aux-ico">§</div><p class="as-h4">术语表</p><p>凯斯勒综合征、Δv、串联磁镜……</p></a>
+        <a class="pl-aux-card" href="references.html"><div class="pl-aux-ico">¶</div><p class="as-h4">参考文献</p><p>原作、动画与航天科学出处</p></a>
       </div>
 
       <footer class="pl-footer">

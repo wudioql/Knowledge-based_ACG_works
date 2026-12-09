@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -63,11 +64,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>THE BLUE 篇</h2>
+      <h1>THE BLUE 篇</h1>
       <p>世界级料理大赛"THE BLUE"在京都举行，创真代表远月学园参赛，面对全球顶尖厨师和"黑暗"组织"NOIR"的挑战。这场号称世界最高峰的料理大赛汇集了来自世界各地的年轻天才厨师，其中最令人瞩目的便是以才波朝阳为首的"NOIR"组织——一群以掠夺他人料理技巧为生的黑暗厨师。创真与远月学园的伙伴们携手迎战，经过预选赛、淘汰赛、半决赛的层层考验，最终创真与绘里奈在决赛中展开了对决。最终绘里奈在决赛中击败创真，成为远月学园总帅，而创真则踏上了追寻父亲城一郎脚步的旅程。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>THE BLUE Arc</span>
@@ -1219,7 +1220,7 @@
     </section>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <a href="arc-08-regiment.html" class="nav-prev">上一篇：联队食戟篇</a>
       <a href="arc-10-dessert.html" class="nav-next">下一篇：Le Dessert番外</a>
     </nav>

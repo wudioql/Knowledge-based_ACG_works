@@ -1,0 +1,218 @@
+{
+ "astronomy.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 451
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 358
+  }
+ },
+ "ch1-origin.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 615
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 539
+  }
+ },
+ "ch2a-inheritance.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 615
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 424
+  }
+ },
+ "ch2b-proof.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 617
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 405
+  }
+ },
+ "ch3-liberation.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 915
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 462
+  }
+ },
+ "characters.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 3273
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 214
+  }
+ },
+ "final-echo.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 662
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 358
+  }
+ },
+ "glossary.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 5270
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 157
+  }
+ },
+ "index.html": {
+  ".grid-cards": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1091,
+   "h": 916
+  },
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 451
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 358
+  }
+ },
+ "references.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 387
+  }
+ },
+ "themes.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 421
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 358
+  }
+ },
+ "timeline.html": {
+  ".spread": {
+   "display": "block",
+   "cols": 1,
+   "w": 1091,
+   "h": 451
+  },
+  ".meridian": {
+   "display": "block",
+   "cols": 1,
+   "w": 214,
+   "h": 185
+  }
+ }
+}

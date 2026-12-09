@@ -44,7 +44,8 @@
 
 | 层 | 依赖 | 装不上时 |
 |---|---|---|
-| 静态层（5 个脚本：结构 / 链接 / 索引 / 保留区 / 视觉身份） | 仅 Python 3 标准库 | **没有借口 SKIP**；缺 `python3` 就装 `python3`；视觉身份比对缺兄弟手册时记 SKIP（不是 PASS） |
+| 静态层（4 个计分脚本：结构 / 链接 / 索引 / 保留区） | 仅 Python 3 标准库 | **没有借口 SKIP**；缺 `python3` 就装 `python3` |
+| 视觉身份（12d，提示项） | Node + playwright（必须量渲染后的值） | 缺浏览器或兄弟手册就记 SKIP（不是 PASS）；跑完只报撞位与屏幕距离，**不计分** |
 | 运行时层一：`browser_audit.mjs`（第 13-23 项） | Node 18+ 与 playwright；首次需下载浏览器二进制 | `npx playwright install chromium`；缺系统库再 `npx playwright install-deps chromium`（需 root）；仍不行 → 第 13-23 项记 SKIP 并写进「已知限制」 |
 | 运行时层二：`check_layout_similarity.mjs`（12c） | Node 18+ 与 playwright，外加兄弟手册语料目录 | 缺浏览器或缺语料 → 12c 记 SKIP。**不许退回静态解析**：静态只能证明代码是否同源，判不出视图是否雷同 |
 | 手册产物 | 无 | 原生 HTML/CSS/JS，图表库走 CDN（锁小版本）+ 文字降级 |

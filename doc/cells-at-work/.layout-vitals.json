@@ -1,0 +1,602 @@
+{
+ "baby-vol-01.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4782
+  }
+ },
+ "baby-vol-02.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4249
+  }
+ },
+ "baby-vol-03.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 3293
+  }
+ },
+ "baby-vol-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5204
+  }
+ },
+ "bacteria-vol-01-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4616
+  }
+ },
+ "bacteria-vol-05-07.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 3774
+  }
+ },
+ "black-vol-01.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5082
+  }
+ },
+ "black-vol-02.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5082
+  }
+ },
+ "black-vol-03.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 6888
+  }
+ },
+ "black-vol-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 6381
+  }
+ },
+ "black-vol-05.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 6719
+  }
+ },
+ "black-vol-06.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4894
+  }
+ },
+ "black-vol-07.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5091
+  }
+ },
+ "black-vol-08.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 6719
+  }
+ },
+ "glossary.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2173
+  }
+ },
+ "guidebooks.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 3014
+  }
+ },
+ "illegal-vol-01-02.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2872
+  }
+ },
+ "illegal-vol-03-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2904
+  }
+ },
+ "index.html": {
+  ".volume-grid": {
+   "display": "grid",
+   "cols": 3,
+   "w": 1035,
+   "h": 429
+  },
+  ".specimen-hero": {
+   "display": "grid",
+   "cols": 2,
+   "w": 1088,
+   "h": 480
+  },
+  ".index-hero": {
+   "display": "grid",
+   "cols": 2,
+   "w": 1088,
+   "h": 480
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 6401
+  }
+ },
+ "lady-vol-01.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5007
+  }
+ },
+ "lady-vol-02.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5148
+  }
+ },
+ "lady-vol-03.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5301
+  }
+ },
+ "lady-vol-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5035
+  }
+ },
+ "lady-vol-05.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 5245
+  }
+ },
+ "platelets-vol-01-02.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2828
+  }
+ },
+ "platelets-vol-03-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2900
+  }
+ },
+ "references.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 222
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2835
+  }
+ },
+ "specials.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 222
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2226
+  }
+ },
+ "spin-off-bacteria-neo.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 1949
+  }
+ },
+ "spin-off-cat.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2860
+  }
+ },
+ "spin-off-friends.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2900
+  }
+ },
+ "spin-off-medicine.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2904
+  }
+ },
+ "spin-off-muscle.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2973
+  }
+ },
+ "spin-off-not-at-work.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2735
+  }
+ },
+ "vol-01-basic-defense.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 3546
+  }
+ },
+ "vol-02-crisis-lineage.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4134
+  }
+ },
+ "vol-03-adaptive-immunity.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4106
+  }
+ },
+ "vol-04-barrier-circulation.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4134
+  }
+ },
+ "vol-05-microbiome-cancer.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4723
+  }
+ },
+ "vol-06-modern-medicine.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 4106
+  }
+ },
+ "white-vol-01-02.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 270
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2719
+  }
+ },
+ "white-vol-03-04.html": {
+  ".specimen-hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1088,
+   "h": 299
+  },
+  ".slide-rail": {
+   "display": "block",
+   "cols": 1,
+   "w": 260,
+   "h": 2956
+  }
+ }
+}

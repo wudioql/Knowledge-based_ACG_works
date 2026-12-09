@@ -403,7 +403,10 @@ if (siblings.length === 0) {
 
 let browser;
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--disable-software-rasterizer'],
+  });
 } catch (err) {
   console.error('');
   console.error('  浏览器启动失败 → 12c 记为 SKIP（不是 PASS，也不是 FAIL）。');

@@ -1,0 +1,278 @@
+{
+ "adaptations-compare.html": {
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 380
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 380
+  }
+ },
+ "characters.html": {
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 380
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 380
+  }
+ },
+ "index.html": {
+  ".method-wrap": {
+   "display": "grid",
+   "cols": 2,
+   "w": 1132,
+   "h": 365
+  },
+  ".quicklink-grid": {
+   "display": "grid",
+   "cols": 4,
+   "w": 1132,
+   "h": 70
+  },
+  ".timeline-wrap": {
+   "display": "block",
+   "cols": 1,
+   "w": 1132,
+   "h": 267
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 530
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 530
+  },
+  ".kekkai-rings": {
+   "display": "grid",
+   "cols": 2,
+   "w": 340,
+   "h": 340
+  }
+ },
+ "part-01-young-leaves.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 171,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 488
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 488
+  }
+ },
+ "part-02-summer-dark.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 232,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 457
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 457
+  }
+ },
+ "part-03-deep-autumn.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 232,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 457
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 457
+  }
+ },
+ "part-04-winter-thunder.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 232,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 488
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 488
+  }
+ },
+ "part-05-conflagration.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 232,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 488
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 488
+  }
+ },
+ "part-06-bonfire-in-darkness.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 232,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 488
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 488
+  }
+ },
+ "prequel-zero-year.html": {
+  ".stat-row": {
+   "display": "grid",
+   "cols": 5,
+   "w": 720,
+   "h": 82
+  },
+  ".stat-card": {
+   "display": "block",
+   "cols": 1,
+   "w": 232,
+   "h": 82
+  },
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 551
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 551
+  }
+ },
+ "references.html": {
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 380
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 380
+  }
+ },
+ "worldbuilding-glossary.html": {
+  ".hero": {
+   "display": "block",
+   "cols": 1,
+   "w": 1440,
+   "h": 380
+  },
+  ".hero-inner": {
+   "display": "block",
+   "cols": 1,
+   "w": 1180,
+   "h": 380
+  }
+ }
+}

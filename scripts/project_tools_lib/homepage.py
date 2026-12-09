@@ -22,6 +22,7 @@ from .common import (
     render_links,
     save_json,
     unique,
+    write_if_changed,
 )
 
 
@@ -746,18 +747,20 @@ def build_html(data: dict[str, object], works: list[dict[str, object]], domains:
 </html>"""
 
 
-def write_metrics(metrics: dict[str, object]) -> None:
-    save_json(METRICS_PATH, metrics)
+def write_metrics(metrics: dict[str, object]) -> bool:
+    return save_json(METRICS_PATH, metrics)
 
 
 def cmd_generate() -> int:
     data, works, filters, domains, metrics = build_runtime_data()
     html = build_html(data, works, domains, filters, metrics)
-    OUTPUT_PATH.write_text(html, encoding="utf-8")
-    write_metrics(metrics)
+    # 同 inject：产物没变就不落盘，避免 "verify 每次都在改文件" 的假脏
+    wrote_html = write_if_changed(OUTPUT_PATH, html)
+    wrote_metrics = write_metrics(metrics)
     print(
         f"Generated {OUTPUT_PATH.relative_to(ROOT)} from "
         f"{DATA_PATH.relative_to(ROOT)} + {HANDBOOKS_PATH.relative_to(ROOT)}"
+        f"{'' if wrote_html else '（内容未变，未写盘）'}"
     )
     print(
         f"Metrics: {metrics['totalHandbooks']} handbooks / "

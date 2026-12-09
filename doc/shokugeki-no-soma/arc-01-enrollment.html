@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
   <!-- Site Header -->
   <header class="site-header">
@@ -17,7 +18,7 @@
         <span>食戟之灵 料理全鉴</span>
       </a>
       <button class="nav-toggle" aria-label="菜单">☰</button>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="站内主导航">
         <a href="arc-01-enrollment.html" class="active">入学篇</a>
         <a href="arc-02-training.html">住宿研修</a>
         <a href="arc-03-autumn-election.html">秋季选拔</a>
@@ -52,11 +53,11 @@
     </ul>
   </aside>
 
-  <main class="container">
+  <main id="main" tabindex="-1" class="container">
 
     <!-- Arc Overview -->
     <section class="arc-overview" style="margin-top: 2rem;">
-      <h2>入学篇 / 极星寮篇</h2>
+      <h1>入学篇 / 极星寮篇</h1>
       <p>创真入学远月学园，通过入学考试展示"变身"料理理念。入住极星寮后，与绘里奈、田所惠、一色慧等人相遇。在与水户郁魅的食戟中，以夏里亚宾牛排盖饭证明"庶民料理"也能战胜高级食材。</p>
       <div class="arc-meta">
         <span class="arc-meta-item"><strong>英文标题：</strong>Enrollment Arc / Polar Star Dormitory Arc</span>
@@ -683,7 +684,7 @@
     </section>
 
     <!-- ==================== Chapter Navigation ==================== -->
-    <nav class="chapter-nav">
+    <nav class="chapter-nav" aria-label="章节导航">
       <span></span>
       <a href="arc-02-training.html" class="nav-next">下一篇：住宿研修篇</a>
     </nav>

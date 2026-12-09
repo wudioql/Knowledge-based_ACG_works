@@ -103,7 +103,7 @@
 
 ### 验证计划
 
-静态层（5 个脚本，无条件执行）+ 运行时层（`browser_audit.mjs` 与 `check_layout_similarity.mjs`，都要浏览器；后者还要语料目录）。
+静态层（4 个计分脚本，无条件执行）+ 视觉身份提示项（12d，要浏览器与语料，跑完只报结论不计分）+ 运行时层（`browser_audit.mjs` 与 `check_layout_similarity.mjs`，都要浏览器；后者还要语料目录）。
 缺浏览器或缺语料时那两项记 SKIP，不许退回静态解析代替 12c。见 `references/validation-playbook.md`。
 
 ---

@@ -1,3 +1,18 @@
+/* THEME-SOURCE —— 视觉身份六位的来源（机器可读，由 agent-kit/tools/check_identity_source.py 核对）
+
+   为什么写在这里：12d 只判「六位撞不撞」，它区分不了「有理由的不一样」和「为了不撞而调的数」。
+   这七行是那份理由的存档。改任何一位之前先改这里；只改数字不改理由 = 回到「为差异化而差异化」。
+   格式：键: 值 | 理由（竖线前是 12d 会量到的取值，竖线后是它在作品里对应的具体物）
+
+   metaphor: 病理标本柜与显微镜切片台
+   type-contrast: 约 1.75×（28px/16px，12d 判为最低一档） | 取自标本编号条的小字与切片级大标题并置，看的是「一张切片配一条编号」的对照感，不靠标题撑场面
+   typeface: 无衬线 | 取自标本标签是打字机体、正文是检验报告单的印刷体，两者同族但靠字重与字距区分
+   ground: 浅（#FFFFFF） | 取自标本卡的卡纸色，切片要放在浅底上才看得清染色
+   radius: 大圆 | 取自培养皿与载玻片的圆形边缘，这是这本手册最常出现的形状
+   hue: 品红 | 取自 H&E 染色里被染成紫红的细胞核，也是显微镜下最醒目的一色
+   motion: 过渡 | 取自标本本身不动，只有悬停时切片被推近的过渡感；拒绝入场是为了不打断「静止观察」的语气
+*/
+
 /* ============================================
    工作细胞知识手册 — 临床血液切片与病理报告主题
    独立视觉：动脉玫红主色 + 洁净瓷白玻片 + 纯无衬线临床排版
@@ -151,3 +166,25 @@ pre,code,.mermaid{font-family:ui-monospace,'SFMono-Regular',Consolas,'Noto Sans 
 .chart-box.is-fallback p {
   margin: 0;
 }
+
+/* 跳过导航链接：键盘用户按第一次 Tab 就能直达正文 —— 由 fix_legacy_a11y.py 注入 */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 0.6rem 1rem;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+  left: 0;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 标题跳级修复：这些原本是 h3/h4，视觉不变、语义改为普通块 —— 由 fix_legacy_a11y.py 注入 */
+.as-h3 { font-size: 1.06em; font-weight: 700; line-height: 1.4; margin: 0.6em 0 0.35em; }
+.as-h4 { font-size: 0.96em; font-weight: 700; line-height: 1.4; margin: 0.5em 0 0.3em; letter-spacing: 0.02em; }

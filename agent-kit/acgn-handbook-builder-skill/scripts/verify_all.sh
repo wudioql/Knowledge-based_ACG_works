@@ -43,7 +43,9 @@ AUDITS="${2:-$(default_audits_dir "$DIR")}"
 CORPUS="${3:-${HANDBOOK_CORPUS:-}}"
 mkdir -p "$AUDITS"
 
-PASS=0; FAIL=0; SKIP=0
+# scripts → skill → agent-kit → 仓库根，共三级
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+PASS=0; FAIL=0; SKIP=0; ADVISORY=0
 declare -a LINES
 
 run_static() {
@@ -59,6 +61,21 @@ run_static() {
     else
       FAIL=$((FAIL+1)); LINES+=("FAIL | $name")
     fi
+  fi
+}
+
+# 提示项：跑得出结论，但**不以退出码阻断交付**（如 12d 视觉身份撞位）。
+# 为什么单列而不是并进 PASS：并进 PASS 会让「跑完了」看起来像「合格了」；
+# 并进 FAIL 会用它阻断交付，而它的阈值对整库永不触发、对新本约一半误报。
+run_advisory() {
+  local name="$1"; shift
+  echo ""
+  echo "▶ $name"
+  ADVISORY=$((ADVISORY+1))
+  if "$@"; then
+    LINES+=("提示项 | $name | 已跑完，结论见上方（不计入通过率）")
+  else
+    LINES+=("提示项 | $name | 未跑完（退出码 $?），按 SKIP 口径写明原因")
   fi
 }
 
@@ -82,9 +99,34 @@ run_static "右下角保留区（悬浮元素 vs CI 注入的返回主页按钮�
 
 # 视觉身份（12d）：只读 CSS，不渲染，因此留在静态层——缺浏览器也必须跑得动。
 # 12c 判「版式骨架像不像」，12d 判「视觉身份像不像」；两个都过，两本书并排才既不同构也不同脸。
-run_static "视觉身份指纹（字号反差/接地/主色/圆角/字面/动效 vs 兄弟手册）" \
+# 12d 是**提示项**，不是闸门：它判「六位撞不撞」，阈值 4 对整库永不触发、
+# 对新本约一半误报（见 .agent-audits/identity-review-20261208）。所以它跑完就报，
+# 不以退出码阻断交付；真正的结论要并排看截图 + 屏幕距离。
+run_advisory "视觉身份指纹（提示项：字号反差/接地/主色/圆角/字面/动效 vs 兄弟手册）" \
   python3 "$SCRIPT_DIR/check_visual_identity.py" "$DIR" \
-  ${CORPUS:+--corpus "$CORPUS"} --json "$AUDITS/visual-identity.json"
+  ${CORPUS:+--corpus "$CORPUS"} --json "$AUDITS/visual-identity.json" \
+  --shots "$AUDITS/visual-identity-shots"
+
+# 版面重合度（替代「六位撞位」当主判据，见 agent-kit/tools/check_layout_overlap.mjs 文件头）。
+# 旧判据「与任一本撞 ≥4/6 位」在容量上做不到：6 位里 4 位是常量，只剩 2 位有效、
+# 3 种取值 × 2 = 9 种组合要装 8 本，见底。新判据问的是「有没有哪一对整体重合度过高」。
+# 要 Node + 浏览器 + 兄弟手册做语料；缺任一样记 SKIP，不许退回读源码。
+if [ -n "$CORPUS" ] && command -v node >/dev/null 2>&1; then
+  echo ""
+  echo "▶ 版面重合度（提示项：有没有哪一对整体同构又同脸）"
+  ADVISORY=$((ADVISORY+1))
+  OVERLAP_OUT=$(node "$ROOT_DIR/agent-kit/tools/check_layout_overlap.mjs" "$CORPUS" \
+    --json "$AUDITS/layout-overlap.json" 2>&1)
+  OVERLAP_RC=$?
+  echo "$OVERLAP_OUT" | sed 's/^/  /'
+  case $OVERLAP_RC in
+    0) LINES+=("提示项 | 版面重合度 | 无过度重合（结论见上方轴分布）") ;;
+    1) LINES+=("提示项 | 版面重合度 | 有过度重合的对（不计入通过率，但交付说明要写明怎么处理）") ;;
+    *) SKIP=$((SKIP+1)); ADVISORY=$((ADVISORY-1)); LINES+=("SKIP | 版面重合度 | 退出码 $OVERLAP_RC，原因见上方") ;;
+  esac
+else
+  SKIP=$((SKIP+1)); LINES+=("SKIP | 版面重合度 | 无 node 或无语料目录（不是 PASS）")
+fi
 
 # ---------- 静态层结束：以下是需要真实浏览器的两项 ----------
 # ---------- 运行时层：必须真实浏览器 ----------
@@ -138,9 +180,14 @@ for l in "${LINES[@]}"; do echo "  $l"; done
 echo "----------------------------------------------------------------------"
 TOTAL_RUN=$((PASS+FAIL))
 if [ "$TOTAL_RUN" -gt 0 ]; then
-  echo "  PASS $PASS · FAIL $FAIL · SKIP $SKIP   （通过率按 PASS/(PASS+FAIL) = $PASS/$TOTAL_RUN 计）"
+  echo "  PASS $PASS · FAIL $FAIL · SKIP $SKIP · 提示项 $ADVISORY   （通过率按 PASS/(PASS+FAIL) = $PASS/$TOTAL_RUN 计）"
 else
-  echo "  PASS $PASS · FAIL $FAIL · SKIP $SKIP"
+  echo "  PASS $PASS · FAIL $FAIL · SKIP $SKIP · 提示项 $ADVISORY"
+fi
+if [ "$ADVISORY" -gt 0 ]; then
+  echo ""
+  echo "  说明：$ADVISORY 项是**提示项**，不出现在 PASS/FAIL 里。"
+  echo "        「提示项跑完」不等于「那项通过」——12d 的结论要看撞位明细与并排截图。"
 fi
 if [ "$SKIP" -gt 0 ]; then
   echo ""

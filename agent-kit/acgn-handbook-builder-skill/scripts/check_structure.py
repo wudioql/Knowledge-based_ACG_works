@@ -347,6 +347,33 @@ def visible_text(html: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
+
+# 运行时降级的识别线索：脚本里出现「加载失败 → 隐藏图 → 插入文字」这个意图
+RUNTIME_DEGRADE_RE = re.compile(
+    r"(catch|onerror|error)\s*\([^)]*\)\s*\{[^{}]*(hidden|display\s*=\s*['\"]none|classList\.add\(\s*['\"][^'\"]*fallback)",
+    re.I | re.S,
+)
+DEGRADE_TEXT_RE = re.compile(r"(未就绪|无法渲染|加载失败|离线|请阅下方|文字版|图暂不可用)", re.I)
+
+
+def has_chart_degradation(raw: str) -> bool:
+    """图表是否有「库挂了读者仍能读到内容」的降级路径。
+
+    静态容器只是三种合法形态之一；把判据写死成类名会把「脚本运行时降级」
+    和「图表旁边本来就有说明文字」都误判成缺陷，然后逼着人去插一个 hidden div 骗过脚本。
+    """
+    if "chart-fallback" in raw:
+        return True
+    body = strip_non_content(raw)
+    # ② 运行时降级：页面里既有「失败处理」又有「降级文案」
+    if RUNTIME_DEGRADE_RE.search(raw) and DEGRADE_TEXT_RE.search(body):
+        return True
+    # ③ 相邻说明：图表容器所在小节里已有 figcaption / 说明段
+    if re.search(r"<figcaption\b[^>]*>[^<]{20,}", body, re.I):
+        return True
+    return False
+
+
 def check_page(path: Path, rel: str) -> tuple[list[dict], PageParser]:
     findings: list[dict] = []
     raw = path.read_text(encoding="utf-8", errors="replace")
@@ -482,13 +509,20 @@ def check_page(path: Path, rel: str) -> tuple[list[dict], PageParser]:
     findings.extend(check_cdn_in_html(raw, rel))
 
     # --- 图表需有文字降级 ---
-    if parser.charts and "chart-fallback" not in raw:
+    # 判「库挂掉时读者还能不能读到内容」，所以接受三种等价形态，不写死一种类名：
+    #   ① 静态文字降级容器：.chart-fallback（骨架推荐写法）
+    #   ② 运行时降级：共享脚本在加载失败时把图隐藏并插入可读文字
+    #      （cells-at-work 的 initMermaid().catch(...) 就是这类，源码里没有 .chart-fallback）
+    #   ③ 相邻说明：图表同节内已有 figcaption/说明段，失败时读者仍能读到要点
+    # 只认 ① 会把 ②③ 误报成缺陷——实测 cells-at-work 的 1 条就是这么来的。
+    if parser.charts and not has_chart_degradation(raw):
         findings.append(
             {
-                "level": "FAIL",
+                "level": "WARN",
                 "page": rel,
                 "check": "chart-fallback",
-                "msg": f"有 {len(parser.charts)} 个图表容器但页面无 .chart-fallback 文字降级",
+                "msg": f"有 {len(parser.charts)} 个图表容器，未找到静态/运行时可识别的文字降级"
+                       "（.chart-fallback / 脚本降级 / 图表说明段）",
             }
         )
 
@@ -729,10 +763,209 @@ def check_css(css_files: list[Path], root: Path) -> list[dict]:
     return findings
 
 
+# ───────────────────────────────────────────────────────────────────────────
+# 布局体征快照（.layout-vitals.json）
+#
+# 上面那个孤儿类基线解决不了「规则被删」这种情况：
+# shinsekai 的 .stat-row 早就在基线里（它之前有规则，不是孤儿），
+# 后来我把规则删了，基线里当然查不到——检查一片绿，事故就漏过去了。
+#
+# 换个方向：不看「有没有规则」，看「元素算出来的样子对不对」。
+# 把每个手册里几类关键容器的计算样式（display / 列数 / 尺寸）存档，
+# 之后任何一次改动让它们变样，就报 FAIL。
+# 这条能直接抓住「四个并排方块塌成纵向堆叠」——display 从 grid 变 block、
+# 子元素宽度从 171px 变成整行。
+# ───────────────────────────────────────────────────────────────────────────
+VITALS_SELECTORS = [
+    # 指标条（章节页 / 首页都有，是最容易被误删的一类）
+    ".stat-row", ".stat-card",
+    # 卡片网格：各本的命名不同，全部列出——漏掉哪个，哪本就量不到体征
+    ".panel-grid", ".arc-grid", ".cuisine-grid", ".grid-cards", ".volume-grid",
+    ".feature-row", ".method-wrap", ".quicklink-grid", ".timeline-wrap",
+    # 首屏容器
+    ".hero", ".hero-inner", ".spread", ".specimen-hero", ".index-hero",
+    ".record-hero", ".record-sheet", ".kekkai-rings", ".pl-panel",
+    # 侧栏 / 导航栏
+    ".slide-rail", ".pl-rail", ".meridian",
+]
+def collect_layout_vitals(root: Path, pages: list[str] | None = None) -> dict:
+    """用浏览器量关键容器的计算样式。没有浏览器就返回空（不产出假结论）。
+
+    必须扫**所有**页面，不能只看 index.html：
+    .stat-row 是章节页的东西，index 上根本没有，只扫首页会量到空。
+    第一版就犯了这个错，结果是「量不到体征 → 跳过」，
+    事故（四个方块塌成纵向堆叠）恰好就发生在章节页上。
+    """
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        return {}
+    targets = pages or sorted(p.name for p in root.glob("*.html"))
+    PW = str((root.parent.parent / "node_modules" / "playwright").resolve())
+    script = r"""
+const { chromium } = require(process.argv[4]);
+const sels = JSON.parse(process.argv[2]);
+const targets = JSON.parse(process.argv[3]);
+(async () => {
+  const b = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+    args: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-software-rasterizer'],
+  });
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const all = {};
+  for (const t of targets) {
+    await p.goto(process.argv[5] + t, { waitUntil: 'load' });
+    await p.waitForTimeout(120);
+    const res = await p.evaluate((sels) => {
+      const out = {};
+      for (const s of sels) {
+        const el = document.querySelector(s);
+        if (!el) continue;
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        out[s] = { display: cs.display,
+                   cols: (cs.gridTemplateColumns || 'none').split(' ').filter(Boolean).length,
+                   w: Math.round(r.width), h: Math.round(r.height) };
+      }
+      return out;
+    }, sels);
+    if (Object.keys(res).length) all[t] = res;
+  }
+  console.log(JSON.stringify(all));
+  await b.close();
+})();
+"""
+    # 必须写成临时脚本文件再执行。`node -e` 下 process.argv 的索引与文件模式不同，
+    # 实测错位成「JSON.parse 读到了换行」——踩过一次，别改回 -e。
+    import tempfile
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".cjs", delete=False, encoding="utf-8") as fh:
+            fh.write(script)
+            js_path = fh.name
+        out = subprocess.run(
+            [node, js_path, str(__import__("json").dumps(VITALS_SELECTORS)),
+             str(__import__("json").dumps(targets)), PW,
+             f"http://127.0.0.1:8080/doc/{root.name}/"],
+            capture_output=True, text=True, timeout=180)
+        Path(js_path).unlink(missing_ok=True)
+        if out.returncode == 0 and out.stdout.strip():
+            import json as _json
+            return _json.loads(out.stdout.strip().splitlines()[-1])
+    except Exception:
+        return {}
+    return {}
+
+
+def check_layout_vitals(root: Path, vitals_file: Path) -> list[dict]:
+    findings: list[dict] = []
+    if not vitals_file.exists():
+        return findings
+    import json as _json
+    base = _json.loads(vitals_file.read_text(encoding="utf-8"))
+    now = collect_layout_vitals(root, sorted(base.keys()))
+    if not now:
+        findings.append({"level": "SKIP", "page": str(root.name), "check": "layout-vitals",
+                         "msg": "没有浏览器或无站点服务，跳过布局体征比对（不是 PASS）"})
+        return findings
+    for page, sels in base.items():
+        for sel, want in sels.items():
+            got = now.get(page, {}).get(sel)
+            if got is None:
+                findings.append({"level": "FAIL", "page": f"{root.name}/{page}", "check": "layout-vitals",
+                                 "msg": f"{sel} 曾经存在于该页，现在找不到了"})
+                continue
+            if got["display"] != want["display"] or abs(got["w"] - want["w"]) > 40:
+                findings.append({"level": "FAIL", "page": f"{root.name}/{page}", "check": "layout-vitals",
+                                 "msg": f"{sel} 布局变了：display {want['display']}→{got['display']}，"
+                                        f"宽度 {want['w']}→{got['w']}px。确定是有意改动就重跑 --write-layout-vitals"})
+    return findings
+
+
+def check_orphan_classes(root: Path, css_files: list[Path]) -> list[dict]:
+    """HTML 里用到的 class，在样式表里找不到任何规则。
+
+    为什么要有这一条：2026-12 改 shinsekai-yori 首页首屏时，
+    我把 .stat-row / .stat-card 整段 CSS 换成了新的 .kekkai-rings，
+    但 .stat-row 不是首页专用——7 个章节页都在用。删掉之后它们
+    失去 display:grid，四个数字块塌成一行一个的纵向堆叠，
+    屏幕上是「数字变成竖排、右侧一大片空白」。
+    静态检查当时全绿，因为这些检查只看 HTML、不看「CSS 删了会不会影响别的页面」。
+
+    判据：只报「用了但一个规则都没有」的类。CSS 里有一半规则（比如只在
+    hover 或 media query 里出现）也算存在——那种情况不会导致布局塌陷。
+    另外排除常见工具类与状态类（is-*、has-* 等由 JS 切换的钩子）。
+    """
+    findings: list[dict] = []
+    if not css_files:
+        return findings
+    css_text = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in css_files)
+    # 必须把页面内联的 <style> 也算进来。第一次写这条检查时漏了这一步，
+    # 结果是假阳性一片：shinsekai-yori 报出 23 个孤儿类，其中 quicklink-grid、
+    # method-wrap、timeline-* 全都写在 index.html 的内联 <style> 里，
+    # 实测 display 分别是 grid / grid / block——样式好好地在，只是不在 style.css 里。
+    inline = []
+    for page in sorted(root.glob("*.html")):
+        raw = page.read_text(encoding="utf-8", errors="replace")
+        inline.extend(re.findall(r"<style[^>]*>(.*?)</style>", raw, re.S | re.I))
+    defined = set(re.findall(r"\.([A-Za-z][A-Za-z0-9_-]{2,})", css_text + "\n" + "\n".join(inline)))
+
+    IGNORE_PREFIX = ("is-", "has-", "js-", "no-")
+    used: dict[str, list[str]] = {}
+    for page in sorted(root.glob("*.html")):
+        raw = page.read_text(encoding="utf-8", errors="replace")
+        for attr in re.findall(r'class="([^"]+)"', raw):
+            for cls in attr.split():
+                if len(cls) < 3 or cls.startswith(IGNORE_PREFIX):
+                    continue
+                used.setdefault(cls, []).append(page.name)
+
+    orphan = {c: v for c, v in used.items() if c not in defined}
+
+    # 真孤儿 vs 历史遗留：只有「曾经有规则、现在没了」才是事故。
+    # 大量孤儿是历史遗留——比如 .specimen-body 从来就没写过规则，
+    # 它是个裸 div，display:block 本来就够用，删不删都一样。
+    # 所以用一份基线存档区分：基线内的静默（它一直如此），
+    # 基线外新增的才升级为 FAIL ——「新加了一个用了却没定义样式的类」
+    # 或「删掉了一个别人还在用的类的规则」都会命中这一条。
+    baseline_file = root / ".orphan-baseline"
+    known = set()
+    if baseline_file.exists():
+        known = {ln.strip() for ln in baseline_file.read_text(encoding="utf-8").splitlines()
+                 if ln.strip() and not ln.startswith("#")}
+
+    fresh = {c: v for c, v in orphan.items() if c not in known}
+    legacy = {c: v for c, v in orphan.items() if c in known}
+
+    # 基线内的历史遗留不单独报 WARN：它们已确认无样式也不影响布局（多是不需要
+    # 样式的裸 div）。报了只会让「零 FAIL 零 WARN」的门禁无法通过，而它并不指任何问题。
+    # 需要看清单时用 --list-orphans。
+    # 没有基线文件时降级为 WARN：新手册第一次跑不该被一堆历史遗留挡在门外，
+    # 但也不该静默——WARN 会出现在报告里，看到后跑 --write-orphan-baseline 定基线。
+    # 有基线之后，基线外新增的才是 FAIL（那时「新加一个没样式的类」就是真问题）。
+    level = "FAIL" if baseline_file.exists() else "WARN"
+    for cls, files in sorted(fresh.items()):
+        findings.append({
+            "level": level,
+            "page": str(root.name),
+            "check": "orphan-class",
+            "msg": f'.{cls} 在 {len(files)} 个页面里被使用，但没有任何样式规则'
+                   f'（{sorted(set(files))[0]} 等）。要么补样式，要么确认它是有意的裸元素——'
+                   f'确认无误后跑 check_structure.py <dir> --write-orphan-baseline 存档',
+        })
+    return findings
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="ACGN 手册静态结构检查")
     ap.add_argument("dir", help="手册目录")
     ap.add_argument("--json", help="把结果写成 JSON")
+    ap.add_argument("--write-orphan-baseline", action="store_true",
+                    help="把当前孤儿类存档为基线（确认它们无样式也不影响布局时用）")
+    ap.add_argument("--write-layout-vitals", action="store_true",
+                    help="把当前布局体征（关键容器的 display/列数/宽度）存档")
+    ap.add_argument("--list-orphans", action="store_true",
+                    help="只列出孤儿类（含已存档的历史遗留），方便核对")
     args = ap.parse_args()
 
     root = Path(args.dir).resolve()
@@ -744,6 +977,40 @@ def main() -> int:
     if not pages:
         print(f"[错误] {root} 下没有 .html 页面", file=sys.stderr)
         return 2
+
+    if args.write_layout_vitals:
+        import json as _json
+        v = collect_layout_vitals(root)
+        if not v:
+            print("[错误] 量不到布局体征：需要 node + playwright，且本地 8080 有站点服务", file=sys.stderr)
+            return 2
+        (root / ".layout-vitals.json").write_text(_json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"布局体征已写入 doc/{root.name}/.layout-vitals.json（{sum(len(x) for x in v.values())} 个选择器）")
+        return 0
+
+    if args.write_orphan_baseline:
+        css_files_ = sorted((root / "_shared").glob("*.css")) if (root / "_shared").is_dir() else []
+        css_all = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in css_files_)
+        inline_all = []
+        for page in pages:
+            inline_all.extend(re.findall(r"<style[^>]*>(.*?)</style>",
+                                         page.read_text(encoding="utf-8", errors="replace"), re.S | re.I))
+        defined_all = set(re.findall(r"\.([A-Za-z][A-Za-z0-9_-]{2,})", css_all + "\n" + "\n".join(inline_all)))
+        used_all: dict[str, list[str]] = {}
+        for page in pages:
+            for attr in re.findall(r'class="([^"]+)"', page.read_text(encoding="utf-8", errors="replace")):
+                for cls in attr.split():
+                    if len(cls) >= 3 and not cls.startswith(("is-", "has-", "js-", "no-")):
+                        used_all.setdefault(cls, []).append(page.name)
+        orphans = sorted(c for c in used_all if c not in defined_all)
+        bl = root / ".orphan-baseline"
+        bl.write_text(
+            "# 孤儿类基线：这些 class 在 HTML 里被使用，但样式表（含内联 <style>）里没有规则。\n"
+            "# 存档意味着「已确认它们无样式也不影响布局」（多是裸 div，浏览器默认值够用）。\n"
+            "# 本文件由 check_structure.py --write-orphan-baseline 生成，新增孤儿会 FAIL。\n"
+            + "\n".join(orphans) + "\n", encoding="utf-8")
+        print(f"孤儿类基线已写入 {bl}（{len(orphans)} 个）")
+        return 0
 
     all_findings: list[dict] = []
     all_ids: dict[str, list[str]] = {}
@@ -799,6 +1066,8 @@ def main() -> int:
         )
     else:
         all_findings.extend(check_css(css_files, root))
+        all_findings.extend(check_orphan_classes(root, css_files))
+        all_findings.extend(check_layout_vitals(root, root / '.layout-vitals.json'))
         # 常驻顶栏 ↔ 滚动偏移：样式来自 CSS 文件与页内 <style>，脚本只看有没有自己调滚动
         sheet = "\n".join(f.read_text(encoding="utf-8", errors="replace") for f in css_files)
         inline = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", "\n".join(raws.values()), re.S | re.I))

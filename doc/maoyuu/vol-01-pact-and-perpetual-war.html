@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="_shared/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
 
 <!-- 左上「作品大标题」（手写 · 非CI注入 · 回本作首页） -->
 <header class="brand">
@@ -37,7 +38,7 @@
   </aside>
 
   <!-- ===== 对开页正文 ===== -->
-  <main class="folio">
+  <main id="main" tabindex="-1" class="folio">
 
     <section class="spread" id="overview">
       <div class="spread__eyebrow">MAIN SERIES · VOLUME 1 · 2010.12.29 刊</div>
@@ -74,18 +75,18 @@
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>“战争是必要的恶”</h4>
+          <p class="as-h4">“战争是必要的恶”</p>
           <p>魔王以曲线图向勇者论证：战争带来特需、统合了人类、维系了魔族团结；贸然终战将引发更惨烈的内战。勇者由此明白自己只是“工具”。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>“战争即和平”与破窗谬误</h4>
+          <p class="as-h4">“战争即和平”与破窗谬误</p>
           <p>奥威尔《1984》(1949) 的“永久战争”维持等级统治；巴斯夏《看得见与看不见的》(1850) 的<strong>破窗谬误</strong>拆穿“战争拉动经济”的幻觉；霍布斯《利维坦》(1651) 论外部敌人之于内部统合。</p>
           <a class="ref" href="references.html#orwell">→ 参考：破窗谬误／永久战争</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>十字军与冷战</h4>
+          <p class="as-h4">十字军与冷战</p>
           <p>1095年乌尔班二世发起<strong>十字军</strong>，将欧洲内部张力导向外部“异教徒”；20世纪<strong>冷战</strong>以“共同敌人”支撑军备与统制。1961年艾森豪威尔告别演说警示的“军工复合体”，正是魔王所洞察的机器。</p>
         </div>
       </div>
@@ -117,18 +118,18 @@
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>“人多则乱，乱则战”</h4>
+          <p class="as-h4">“人多则乱，乱则战”</p>
           <p>魔王解释：人魔之战本质是食粮争夺的延伸。前线伤亡恰好“消化”了过剩人口，形成“战争—减口—再生产”的残酷循环。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>马尔萨斯《人口论》</h4>
+          <p class="as-h4">马尔萨斯《人口论》</p>
           <p>马尔萨斯《人口原理论》(1798) 提出<strong>积极抑制</strong>（饥荒/战争/瘟疫）与<strong>预防性抑制</strong>；反面意见见博塞鲁普《农业增长的条件》(1965)——人口压力反而<strong>驱动</strong>农业集约化。</p>
           <a class="ref" href="references.html#malthus">→ 参考：人口论</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>黑死病与大饥荒</h4>
+          <p class="as-h4">黑死病与大饥荒</p>
           <p>1315–1317年<strong>欧洲大饥荒</strong>、1347–1351年<strong>黑死病</strong>，被经济史家视为对中世纪人口过载的剧烈矫正（“马尔萨斯校正”），随后工资上涨、农奴制松动——正是“减口”后的连锁反应。</p>
         </div>
       </div>
@@ -153,18 +154,18 @@
       <div class="ledger__grid">
         <div class="ledger__cell is-fiction">
           <div class="ledger__label">小说情节</div>
-          <h4>冬越村的“红之学士”农法</h4>
+          <p class="as-h4">冬越村的“红之学士”农法</p>
           <p>魔王在冬之国推广土豆种植与轮作，整顿废弃农庄，把食粮自给率从依赖中央进口扭转为盈余，村庄随之繁荣、人口回流。</p>
         </div>
         <div class="ledger__cell is-theory">
           <div class="ledger__label">学术原著 / 理论</div>
-          <h4>英国农业革命</h4>
+          <p class="as-h4">英国农业革命</p>
           <p><strong>诺福克四圃轮作</strong>（小麦→芜菁→三叶草→大麦/燕麦）：汤森子爵的“芜菁汤森”、杰思罗·图尔(1731)条播机与马锄；圈地运动与农业商业化。农业剩余被视为工业化的前提。</p>
           <a class="ref" href="references.html#agri">→ 参考：英国农业革命</a>
         </div>
         <div class="ledger__cell is-history">
           <div class="ledger__label">真实历史事件</div>
-          <h4>哥伦布大交换与土豆入欧</h4>
+          <p class="as-h4">哥伦布大交换与土豆入欧</p>
           <p>1492年<strong>哥伦布大交换</strong>将美洲的土豆、玉米、番薯带回旧大陆，于17–18世纪陆续养活欧洲；普鲁士<strong>腓特烈大王</strong>强推土豆，使其成为“救命粮”。高产作物在现实中确曾推迟马尔萨斯相交。</p>
         </div>
       </div>
@@ -184,7 +185,7 @@
       商品经济雏形。这是从“生存”迈向“繁荣”的关键一跃。
     </p>
     <div class="kp">
-      <div class="kp__head"><span class="tag t-econ">经济</span><h3 class="kp__name" style="margin:0">分工与市场范围</h3></div>
+      <div class="kp__head"><span class="tag t-econ">经济</span><p class="as-h3" class="kp__name" style="margin:0">分工与市场范围</p></div>
       <p class="kp__body">
         亚当·斯密《国富论》(1776) 开篇即论<strong>分工</strong>，并指出分工受市场广度限制；扩大市场（运输改善、贸易自由化）
         能深化分工、提升生产率。魔王的“罗盘＋道路＋航运”改革，本质是把<strong>市场半径</strong>向外推。
@@ -204,11 +205,11 @@
       <cite>—— 红之学士（魔王）的精神内核 · 对照古腾堡以降的“知识民主化”</cite>
     </div>
     <div class="kp">
-      <div class="kp__head"><span class="tag t-hist">历史</span><span class="tag t-phil">思想</span><h3 class="kp__name" style="margin:0">印刷术与知识革命</h3></div>
+      <div class="kp__head"><span class="tag t-hist">历史</span><span class="tag t-phil">思想</span><p class="as-h3" class="kp__name" style="margin:0">印刷术与知识革命</p></div>
       <p class="kp__body">
         约1440年<strong>古腾堡</strong>在欧洲普及金属活字印刷，直接催生<strong>宗教改革</strong>（路德九十五条论纲借印刷传遍欧陆）、
         <strong>科学革命</strong>与<strong>启蒙运动</strong>。印刷使信息复制成本暴跌，可类比为前现代的“互联网”。
-        魔王推广活字，正复刻了这一历史杠杆。（本主题将在第4卷“识读与教育”深入展开）
+        魔王推广活字，正复刻了这一历史杠杆。（本主题将在<a href="vol-04-hands-and-famine.html">第4卷“识读与教育”</a>深入展开）
       </p>
     </div>
 
